@@ -1,0 +1,32 @@
+name: MINI-KUZAI - Runner Diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: System inventory
+        run: |
+          echo "=== SYSTEM ==="
+          hostname
+          cat /etc/os-release
+          uname -a
+
+          echo "=== CPU ==="
+          lscpu
+
+          echo "=== RAM ==="
+          free -h
+
+          echo "=== STORAGE ==="
+          df -h
+
+          echo "=== PYTHON ==="
+          python3 --version
