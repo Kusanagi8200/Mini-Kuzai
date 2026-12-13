@@ -136,6 +136,90 @@ class PublicCPUSafetyTests(unittest.TestCase):
         self.assertIn('"2094af213be902b537e244e83d63c999712a636b"', source)
         self.assertIn('"697f9761a60be07f21999457be9e0b74455304e8"', source)
 
+    def test_11_v84_readiness_is_stdlib_only_and_no_model_access(self):
+        import ast
+        path = ROOT / "tools/public-audits/phase03_v84_cpu_readiness_001.py"
+        self.assertTrue(path.is_file())
+        self.assertFalse(path.is_symlink())
+        source = path.read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                self.assertNotIn("torch", [alias.name for alias in node.names])
+            if isinstance(node, ast.ImportFrom):
+                self.assertNotEqual(node.module, "torch")
+        for forbidden in (
+            "torch.load(", "torch.save(", "optimizer.step(",
+            "scheduler.step(", ".backward(", "build_blind(",
+            "load_blind(", "nvidia-smi", "git push", "git commit",
+            "weights_only=False", "subprocess.Popen(",
+        ):
+            self.assertNotIn(forbidden, source)
+        self.assertIn('BEFORE =', source.replace("before =", "BEFORE ="))
+        self.assertIn("if before != after:", source)
+        self.assertIn("V84_PREFLIGHT_HISTORIC_SHA_PIN", source)
+        self.assertIn('"automation/science/authorizations/V84-execute.json"', source)
+
+    def test_12_v84_readiness_registered_in_gogit_schema(self):
+        import ast
+        audit = ROOT / "tools/public-audits/phase03_v84_cpu_readiness_001.py"
+        gogit = (ROOT / "tools/gogit_public.py").read_text(encoding="utf-8")
+        ast.parse(audit.read_text(encoding="utf-8"))
+        tree = ast.parse(gogit)
+        keys = None
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(
+                isinstance(target, ast.Name) and target.id == "METRIC_KEYS"
+                for target in node.targets
+            ):
+                keys = ast.literal_eval(node.value)
+        self.assertIsInstance(keys, set)
+        required = {
+            "SEMANTIC_VALIDATION_COMPLETE",
+            "TRAINING_AUTHORIZED",
+            "TRAINING_STARTED",
+            "V84_PREFLIGHT_PASS",
+            "V84_PREFLIGHT_CPU_ONLY",
+            "V84_PREFLIGHT_START_RECEIPT",
+            "V84_PREFLIGHT_SOURCES_PIN",
+            "V84_PREFLIGHT_CHECKPOINTS",
+            "V84_PREFLIGHT_CHECKPOINT_HASHES",
+            "V84_PREFLIGHT_HASH_STABLE",
+            "V84_PREFLIGHT_HISTORIC_SHA_PIN",
+            "V84_PREFLIGHT_EXEC_PERMIT",
+            "V84_PREFLIGHT_BLIND_ACCESS",
+            "V84_PREFLIGHT_SCIENTIFIC_EXECUTION",
+        }
+        self.assertTrue(required <= keys)
+        self.assertIn('return SOURCE_PHASE03_V84_PREFLIGHT', gogit)
+        self.assertIn(
+            'if tracked == "tools/public-audits/phase03_v84_cpu_readiness_001.py":',
+            gogit,
+        )
+
+    def test_13_v84_readiness_pins_current_implementation_and_protocol(self):
+        import subprocess
+        source = (
+            ROOT / "tools/public-audits/phase03_v84_cpu_readiness_001.py"
+        ).read_text(encoding="utf-8")
+        pinned = {
+            "tools/v84_matched_flip_set_control.py":
+                "5a76022f66c14d33a04105511a177af30390081d",
+            "tools/v84_matched_flip_aggregate.py":
+                "cc0cdcf08cc83155fc0367bc0847c95bed923cee",
+            "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md":
+                "52c6508be57bdc1f940cea04b8494681686705ea",
+        }
+        for name, sha in pinned.items():
+            with self.subTest(name=name):
+                path = ROOT / name
+                actual = subprocess.run(
+                    ["git", "hash-object", "--", str(path)],
+                    capture_output=True, text=True, check=True,
+                ).stdout.strip()
+                self.assertEqual(actual, sha)
+                self.assertIn(sha, source)
+
 
 if __name__ == "__main__":
     unittest.main()
