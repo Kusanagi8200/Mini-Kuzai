@@ -173,10 +173,10 @@ class V84PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="v84-synthetic-loader-") as tmp:
             surrogate = Path(tmp) / "synthetic_science.py"
             surrogate.write_text(
-                "def compute():\\n"
-                "    import sys\\n"
-                + "    assert " + repr(str(TOOLS)) + " in sys.path\\n"
-                + "    return " + repr(self.aggregate) + "\\n",
+                "def compute():\n"
+                "    import sys\n"
+                + "    assert " + repr(str(TOOLS)) + " in sys.path\n"
+                + "    return " + repr(self.aggregate) + "\n",
                 encoding="utf-8",
             )
             stdout = io.StringIO()
@@ -209,9 +209,9 @@ class V84PublicationTests(unittest.TestCase):
         parser = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(parser)
         for malformed in (
-            producer.MARKER + "\\nPRIVATE_TOKEN: 3\\n",
-            producer.MARKER + "\\nV84_PASS: true\\n",
-            producer.MARKER + "\\n" + producer.MARKER + "\\n",
+            producer.MARKER + "\nPRIVATE_TOKEN: 3\n",
+            producer.MARKER + "\nV84_PASS: true\n",
+            producer.MARKER + "\n" + producer.MARKER + "\n",
         ):
             with self.subTest(malformed=malformed):
                 with self.assertRaises(RuntimeError):
