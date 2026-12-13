@@ -30,19 +30,28 @@ Do not rerun this exact command --> the historical STEP_ID already exists and th
 
 Each completed run commits and pushes four **public numerical report** files when checks pass. No manual git add, commit or push is needed. Every new run requires a new, unique STEP_ID.
 
-## Current status - 2026-11-14
+## Current status - 2026-12-13
 
 GOGIT publishes public, allowlisted numerical audit reports after local verification.
 
 The latest **scientific** immutable step is -->
 
-`PHASE03-SMOLTALK-V83-POST-V81-REFITTED-COORDINATE-CONTEXT-ORDER-001`
+`PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001`
 
 Primary report -->
 
-`reports/assistant-results/history/PHASE03-SMOLTALK-V83-POST-V81-REFITTED-COORDINATE-CONTEXT-ORDER-001.json`
+`reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json`
 
-Verified V83 closure -->
+V84 compared the OLD and TRAIN-refitted diagnostic coordinates on the same frozen final V81 checkpoint and 9,170 VALIDATION lexical positions. The prediction/sign aggregate partitions were identical: 6 common, 32 OLD-only, 28 REFIT-only and 9,104 neither. OLD and REFIT totals were 38 and 34 respectively; the union was 66 and Jaccard overlap was 9.09%. Four REFIT events were within both the 1e-4 and 1e-3 boundary bands; none of the six common events qualified in both arms. V82/V83 replays, two identical independent V84 passes and checkpoint SHA-256 integrity passed. This is coordinate-dependent numerical sensitivity only; it is not evidence of reasoning, semantics or training readiness. Prediction and sign statistics are not independent evidence.
+
+- GitHub FINAL --> [Discussion #22 comment #20366053](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366053)
+- YouTube --> [PUBLIC / 6480xCb1-9E](https://www.youtube.com/shorts/6480xCb1-9E)
+- LinkedIn native video --> `urn:li:ugcPost:7537892533402550273`
+- GitHub media fallback --> [Discussion #22 comment #20366318](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366318)
+- [Cross-channel media receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V84-final.json) --> committed
+- [Automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
+
+Historical verified V83 closure -->
 
 - report --> PASS
 - training started --> 0
@@ -84,10 +93,11 @@ Recent completed scientific stages -->
 | V81 BOUNDED V62 CONTINUATION | Closed at 136 steps / 1,181,302 exposure tokens; best validation loss 4.030447 |
 | V82 POST-CONTINUATION CONTEXT-ORDER REPLICATION | Read-only control; prediction/sign changes increased from 5 to 38 across the frozen diagnostic |
 | V83 POST-V81 REFITTED-COORDINATE CONTROL | Read-only TRAIN-only coordinate refit on the same final checkpoint; prediction/sign changes persist at 34 / 34 |
+| V84 MATCHED FLIP-SET CONTROL | 38 OLD, 34 REFIT, 6 common out of 66 affected positions; 9,170 total, two identical passes |
 
-V83 is scientifically and operationally closed. V84 has not started. No further training is authorized and BLIND remains closed. `START-DEV-FLOW V84` must be explicitly requested before V84 scientific work begins.
+V84 is scientifically and operationally closed. V85 has not started. Explicit `START-DEV-FLOW V85` is required before scientific work. Further training is not authorized and BLIND remains closed.
 
-GOGIT's process execution budget remains **300 seconds**, and the parser rejects more than **30 metrics per publication**. V66 therefore published two validated 30-field reports with three repeated safety fields, preserving 57 unique fields. V67 through V73 have each published exactly 30 allowlisted numerical metrics; no training or semantic validation follows from these read-only diagnostics. The 155-second V64 stage profiler is a separate worker with its own internal limit, not a change to GOGIT.
+GOGIT's default process execution budget is **300 seconds**; the reviewed V84 scientific producer has an explicit **3,600-second** timeout override, and the parser rejects more than **30 metrics per publication**. V66 therefore published two validated 30-field reports with three repeated safety fields, preserving 57 unique fields. V67 through V73 have each published exactly 30 allowlisted numerical metrics; no training or semantic validation follows from these read-only diagnostics. The 155-second V64 stage profiler is a separate worker with its own internal limit, not a change to GOGIT.
 
 Read `reports/assistant-results/latest.json` for the latest published numeric report and `reports/assistant-results/history/` for immutable previous steps. Never overwrite an existing STEP_ID.
 
