@@ -54,6 +54,27 @@ Historical TRAIN builder invariants --> 345 segments and 295416 unique training 
 7. GOGIT --> runner permissions contents:read; no write secrets or direct publication. Each artifact binds step, source SHA, run ID and attempt, split/manifest identity, dependency digests, execution environment, result schema, wall time and resource usage. Archive aggregate JSON and SHA-256, validate job success, artifact ownership, expected schema and digest before importing. Keep immutable history and latest pointer under reviewed publication procedure. Reject missing/expired/duplicate artifacts and unknown fields. Retain interim artifacts briefly (proposed 14 days), persist only approved evidence.
 8. Scientific protocol proposal --> review objective, scope, equivalence criteria and actual capacity. Separate explicit START-DEV-FLOW V85 authorization before any scientific execution. Subsequent training requires its own separate permission.
 
+## Hosted CPU engineering preflight - PASS (2026-12-13)
+
+- [GitHub Actions run 49130368583](https://github.com/Kusanagi8200/Mini-Kuzai/actions/runs/49130368583) --> five successful jobs, four independent CPU shards and one aggregate job
+- tested commit --> `962a70ef0f4820008ffa855965fc1e92340717d1`
+- four runner execution intervals overlap in job logs, each runner reports four available vCPUs and Python 3.12.3 on x86_64
+- measured RAM per runner --> 16078392 to 16367496 KiB total
+- measured free storage per runner --> 90986110976 to 94430760960 bytes at preflight time, not a guaranteed disk allocation
+- 16384 synthetic records, 4096 per shard, four exact cache save/delete/restore checks, four independent reference comparisons and four repeated calculations
+- merged integer reductions and histogram match the serial reference
+- five downloaded ZIP SHA-256 digests verified against GitHub metadata; the summary's four lane SHA-256 values match the downloaded lane JSON bytes
+- [archived original aggregate report](../reports/assistant-results/history/V85-HOSTED-CPU-PREFLIGHT-001.json)
+- aggregate JSON SHA-256 --> `bdd680bc5791519b4f23d837bc6d9095821a1d09018309c6e70c33751e1278de`
+- summary artifact ID --> 16682249061
+- summary ZIP SHA-256 --> `7e1355f94220d650364afeb57ba5748fa8423ebc75ee97e92e1c9faae0c2baad`
+- lane artifact IDs in order --> 16683051022, 16683220976, 16682418568, 16682982049
+- artifact retention --> 14 days; permanent aggregate evidence committed on the preparation branch, no change to the authoritative scientific latest report
+
+Scope --> synthetic integer workload only. No scientific corpus processing, no checkpoint access, no training or BLIND. These timings do not benchmark scientific throughput. The cache keys deliberately isolate each run and attempt: this proves a hosted cache round trip, not cross-run production cache reuse. A production adapter requires independently validated content-addressed keys and cross-run tests. The runner emitted non-fatal Node.js 20 deprecation warnings for v4 actions; migrate and retest those action dependencies before freezing the production workflow.
+
+The FHC2 metadata inventory and account/Actions settings were reviewed locally. Actual budgets and capacity beyond the four tested concurrent runners remain unverified. Local account details are not reproduced here.
+
 ## Acceptance and unresolved decisions
 
 - CPU-only code/tests must not import or open BLIND, checkpoint, or unapproved data.
