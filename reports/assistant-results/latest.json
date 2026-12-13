@@ -9,10 +9,10 @@
     "CI_CPU_MATRIX_PASS": 1,
     "CI_CPU_PROVENANCE_PASS": 1,
     "CI_CPU_REVISION_CONSISTENT": 1,
-    "CI_CPU_RUN_ID": 49106359922,
+    "CI_CPU_RUN_ID": 49106904567,
     "CI_CPU_TESTS_ERRORS": 0,
     "CI_CPU_TESTS_FAILED": 0,
-    "CI_CPU_TESTS_RUN": 21,
+    "CI_CPU_TESTS_RUN": 26,
     "CI_CPU_TESTS_SKIPPED": 0,
     "CI_CPU_TRAINING_AUTHORIZED": 0,
     "CI_CPU_TRAINING_STARTED": 0,
@@ -29,6 +29,6 @@
   "semantic_validation_complete": false,
   "source": "Mini-Kuzai verified GitHub Actions CPU matrix from explicitly selected run ID",
   "status": "PUBLIC_AGGREGATE_REVIEW_ONLY",
-  "step_id": "PHASE03-SMOLTALK-V84-CPU-STRUCTURE-RUN-49106359922-001",
+  "step_id": "PHASE03-SMOLTALK-V84-PROTOCOL-FREEZE-CPU-RUN-49106904567-001",
   "training_authorized": false
 }
