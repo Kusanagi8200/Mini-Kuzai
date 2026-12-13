@@ -28,6 +28,7 @@ LANES = {
         "test_ci_public_safety_001.py",
         "test_v84_runtime_approval_001.py",
         "test_v84_execution_request_001.py",
+        "test_v84_approved_readonly_preflight_001.py",
     ),
 }
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
