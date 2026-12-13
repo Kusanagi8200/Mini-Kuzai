@@ -1,0 +1,130 @@
+name: V85 hosted CPU preflight
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - ".github/workflows/v85-hosted-cpu-preflight.yml"
+      - "tools/v85_hosted_cpu_preflight.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v85-hosted-cpu-preflight-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  shards:
+    name: CPU shard ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/v85_hosted_cpu_preflight.py
+          sparse-checkout-cone-mode: false
+
+      - name: Record environment and prepare synthetic shard
+        env:
+          LANE: ${{ matrix.lane }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-files -m | wc -l)" -eq 0
+          python3 --version
+          nproc
+          python3 tools/v85_hosted_cpu_preflight.py prepare --lane "$LANE" \
+            --cache "$RUNNER_TEMP/v85-cache" --proof "$RUNNER_TEMP/v85-proof.json"
+
+      - name: Save synthetic-only cache
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/v85-cache
+          key: v85-synthetic-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+
+      - name: Remove original synthetic cache file
+        run: |
+          set -euo pipefail
+          rm -- "$RUNNER_TEMP/v85-cache/shard.json"
+          test ! -e "$RUNNER_TEMP/v85-cache/shard.json"
+
+      - name: Restore exact synthetic cache
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/v85-cache
+          key: v85-synthetic-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          fail-on-cache-miss: true
+
+      - name: Verify cache SHA256 and independent repeated calculation
+        env:
+          LANE: ${{ matrix.lane }}
+          CACHE_HIT: ${{ steps.restore.outputs.cache-hit }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          python3 tools/v85_hosted_cpu_preflight.py verify --lane "$LANE" \
+            --cache "$RUNNER_TEMP/v85-cache" --proof "$RUNNER_TEMP/v85-proof.json" \
+            --output "$RUNNER_TEMP/lane-$LANE.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v85-cpu-lane-${{ matrix.lane }}
+          path: ${{ runner.temp }}/lane-${{ matrix.lane }}.json
+          retention-days: 14
+          if-no-files-found: error
+
+  aggregate:
+    name: Verify four CPU shards and aggregate evidence
+    needs: shards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/v85_hosted_cpu_preflight.py
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v85-cpu-lane-*
+          path: ${{ runner.temp }}/v85-lanes
+          merge-multiple: true
+
+      - name: Validate source and aggregate against serial reference
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 tools/v85_hosted_cpu_preflight.py aggregate \
+            --directory "$RUNNER_TEMP/v85-lanes" \
+            --output "$RUNNER_TEMP/v85-hosted-cpu-preflight.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v85-hosted-cpu-preflight.json.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v85-cpu-preflight-summary
+          path: |
+            ${{ runner.temp }}/v85-hosted-cpu-preflight.json
+            ${{ runner.temp }}/v85-hosted-cpu-preflight.json.sha256
+          retention-days: 14
+          if-no-files-found: error
