@@ -22,7 +22,7 @@ LABELS = ("1E5", "1E4", "1E3")
 FAMILIES = ("PRED", "SIGN")
 ARMS = ("OLD", "REFIT", "BOTH")
 
-# 5 safety fields + 25 aggregate counters = 30 allowed numeric metrics.
+# 6 status/coverage fields + 24 partition/threshold counters = 30 metrics.
 # NEITHER is fully determined by coverage and the other partition cells.
 PUBLIC_KEYS = (
     "SEMANTIC_VALIDATION_COMPLETE",
