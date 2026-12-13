@@ -174,13 +174,18 @@ SOURCE_PHASE03_CI_CPU_DYNAMIC = (
 SOURCE_PHASE03_V84_PREFLIGHT = (
     "Mini-Kuzai V84 local read-only integrity and implementation readiness gate"
 )
+SOURCE_PHASE03_V84_SCIENCE = (
+    "Mini-Kuzai V84 frozen final-checkpoint VALIDATION-only matched flip aggregates"
+)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 DEFAULT_AUDIT_TIMEOUT_SECONDS = 300
 AUDIT_TIMEOUT_OVERRIDES = {
     "tools/public-audits/phase03_v82_post_continuation_context_order_replication_001.py": 600,
     "tools/public-audits/phase03_v83_post_v81_refitted_coordinate_context_order_001.py": 900,
+    "tools/public-audits/phase03_v84_scientific_aggregate_001.py": 3600,
 }
 METRIC_KEYS = {
+    "V84_PASS", "V84_BLIND_ACCESS", "V84_VAL_LEXICAL", "V84_PRED_BOTH", "V84_PRED_OLD_ONLY", "V84_PRED_REFIT_ONLY", "V84_SIGN_BOTH", "V84_SIGN_OLD_ONLY", "V84_SIGN_REFIT_ONLY", "V84_PRED_OLD_WITHIN_1E5", "V84_PRED_OLD_WITHIN_1E4", "V84_PRED_OLD_WITHIN_1E3", "V84_PRED_REFIT_WITHIN_1E5", "V84_PRED_REFIT_WITHIN_1E4", "V84_PRED_REFIT_WITHIN_1E3", "V84_PRED_BOTH_WITHIN_1E5", "V84_PRED_BOTH_WITHIN_1E4", "V84_PRED_BOTH_WITHIN_1E3", "V84_SIGN_OLD_WITHIN_1E5", "V84_SIGN_OLD_WITHIN_1E4", "V84_SIGN_OLD_WITHIN_1E3", "V84_SIGN_REFIT_WITHIN_1E5", "V84_SIGN_REFIT_WITHIN_1E4", "V84_SIGN_REFIT_WITHIN_1E3", "V84_SIGN_BOTH_WITHIN_1E5", "V84_SIGN_BOTH_WITHIN_1E4", "V84_SIGN_BOTH_WITHIN_1E3",
     "V84_PREFLIGHT_PASS", "V84_PREFLIGHT_CPU_ONLY",
     "V84_PREFLIGHT_START_RECEIPT", "V84_PREFLIGHT_V83_FINAL",
     "V84_PREFLIGHT_V82_REPORT", "V84_PREFLIGHT_V83_REPORT",
@@ -2410,6 +2415,8 @@ def source_for_audit(tracked):
         return SOURCE_PHASE03_CI_CPU_DYNAMIC
     if tracked == "tools/public-audits/phase03_v84_cpu_readiness_001.py":
         return SOURCE_PHASE03_V84_PREFLIGHT
+    if tracked == "tools/public-audits/phase03_v84_scientific_aggregate_001.py":
+        return SOURCE_PHASE03_V84_SCIENCE
     return SOURCE
 
 
