@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "step": "V84",
+  "review_id": "PHASE03-V84-READONLY-EXECUTION-REVIEW-001",
+  "status": "REVIEW_PENDING_NOT_APPROVED",
+  "authorization_granted": false,
+  "scientific_execution_permitted": false,
+  "scientific_execution_started": false,
+  "training_authorized": false,
+  "checkpoint_write_authorized": false,
+  "blind_access_authorized": false,
+  "semantic_validation_complete": false,
+  "target": "fhc2",
+  "future_scope": "READ_ONLY_FINAL_CHECKPOINT_VALIDATION",
+  "proposed_permit_path": "automation/science/authorizations/V84-execute.json",
+  "actual_permit_present": false,
+  "protocol_blob": "52c6508be57bdc1f940cea04b8494681686705ea",
+  "scientific_source_blob": "5a76022f66c14d33a04105511a177af30390081d",
+  "last_verified_readiness_step": "PHASE03-SMOLTALK-V84-READONLY-READINESS-001",
+  "readiness_report_blob": "48f481f1a19d4f453a8e20245af48d6616645dbc",
+  "readiness_checkpoint_sha256_historically_pinned": false,
+  "scientific_gogit_metric_schema_ready": false,
+  "future_approval_required": true,
+  "open_review_gates": [
+    "SCIENTIFIC_DIAGNOSTIC_SIGN_TOP1_DEPENDENCE",
+    "GOGIT_V84_NUMERIC_ALLOWLIST_AND_PRODUCER",
+    "CI_PERMIT_TRANSITION_WITHOUT_REMOVING_FAIL_CLOSED_GUARDS",
+    "FHC2_CHECKPOINT_SHA256_BEFORE_AFTER_AND_REPLAY",
+    "SPLIT_AND_PRIVATE_DATA_BOUNDARY",
+    "EXPLICIT_OPERATOR_APPROVAL"
+  ]
+}
