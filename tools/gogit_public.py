@@ -162,6 +162,9 @@ SOURCE_PHASE03_V83_PREFLIGHT = (
 SOURCE_PHASE03_V83_FINAL_PREFLIGHT = (
     "Mini-Kuzai V83 FINAL DEV-FLOW read-only preflight"
 )
+SOURCE_PHASE03_REPRISE_FHC2 = (
+    "Mini-Kuzai FHC2 read-only checkpoint and CUDA integrity recovery gate"
+)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 DEFAULT_AUDIT_TIMEOUT_SECONDS = 300
 AUDIT_TIMEOUT_OVERRIDES = {
@@ -169,6 +172,25 @@ AUDIT_TIMEOUT_OVERRIDES = {
     "tools/public-audits/phase03_v83_post_v81_refitted_coordinate_context_order_001.py": 900,
 }
 METRIC_KEYS = {
+    "REPRISE_PASS",
+    "REPRISE_CHECKPOINT_FILES",
+    "REPRISE_CHECKPOINT_METADATA",
+    "REPRISE_HASHES_COMPUTED",
+    "REPRISE_HASHES_STABLE",
+    "REPRISE_SHA256_PINNED",
+    "REPRISE_CHECKPOINT_DISTINCT",
+    "REPRISE_TRAINING_LOCK",
+    "REPRISE_MANIFEST",
+    "REPRISE_SUMMARY",
+    "REPRISE_V83_REPORT",
+    "REPRISE_V83_FINAL_RECEIPT",
+    "REPRISE_V84_NOT_STARTED",
+    "REPRISE_GPU_AVAILABLE",
+    "REPRISE_CUDA_BF16",
+    "REPRISE_NVIDIA_SMI",
+    "REPRISE_GPU_MEMORY_MIB",
+    "REPRISE_GPU_COUNT",
+    "REPRISE_BLIND_ACCESS",
     "TOTAL_SOURCE", "TOTAL_CANDIDATS", "SMOL_MAGPIE", "TWO_ANCHORED",
     "PARTIAL_ANCHOR", "LOW_LEXICAL_ANCHOR", "REVIEWED",
     "RETAINED", "HELD", "REJECTED", "FACTCHECK_PENDING",
@@ -2344,6 +2366,8 @@ def source_for_audit(tracked):
         return SOURCE_PHASE03_V83_PREFLIGHT
     if tracked == "tools/public-audits/phase03_v83_final_preflight_001.py":
         return SOURCE_PHASE03_V83_FINAL_PREFLIGHT
+    if tracked == "tools/public-audits/phase03_reprise_fhc2_integrity_001.py":
+        return SOURCE_PHASE03_REPRISE_FHC2
     return SOURCE
 
 
