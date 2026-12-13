@@ -16,7 +16,7 @@ It is not built from pretrained weights and is not presented as a production cha
 
 The current trained state remains on the **V62 run lineage**, but V81 explicitly resumed the frozen cycle-2 checkpoint and completed the remaining authorized initial-window budget. The continuation is now closed and no further optimizer step is authorized.
 
-## Current checkpoint - 2026-11-14
+## Current checkpoint - 2026-12-13
 
 | Component | Verified state |
 | --- | --- |
@@ -30,12 +30,12 @@ The current trained state remains on the **V62 run lineage**, but V81 explicitly
 | Final exposure tokens | **1,181,302** |
 | Best validation loss | **4.030447** |
 | V81 unused exposure budget | **362 tokens** |
-| Latest scientific step | **V83 CLOSED** |
+| Latest scientific step | **V84 CLOSED** |
 | Training authorization | **0 / NOT AUTHORIZED** |
 | BLIND access | **CLOSED** |
-| V83 semantic claim | **0 / NONE** |
-| V83 media flow | **CLOSED / TRI-CHANNEL VERIFIED** |
-| Next step | **V84 NOT STARTED / START-DEV-FLOW required** |
+| V84 semantic claim | **0 / NONE** |
+| V84 media flow | **CLOSED / TRI-CHANNEL VERIFIED** |
+| Next step | **V85 NOT STARTED / START-DEV-FLOW required** |
 
 ## Development phases
 
@@ -65,6 +65,7 @@ Historical detailed chronology remains available in [README-DETAILED-20261031T19
 | **V81** | Explicitly authorized bounded continuation of the frozen V62 run lineage to the remaining initial-window exposure limit; final state closed at 136 steps / 1,181,302 tokens |
 | **V82** | Read-only post-continuation replication of the frozen context-order diagnostic; prediction/sign changes increased from 5 to 38 without training or BLIND access |
 | **V83** | Read-only final-checkpoint TRAIN-only refit of the diagnostic coordinate; context-order prediction/sign changes remain 34 / 34 after refit, versus 38 / 38 in the inherited coordinate |
+| **V84** | Matched-position OLD/REFIT diagnostic control; 6 common of 66 affected positions on the same frozen final checkpoint |
 
 ## V81 verified result
 
@@ -154,6 +155,17 @@ Primary evidence -->
 - [V83 FINAL receipt](automation/dev-flow/receipts/V83-final.json)
 - [Discussion #15](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/15)
 
+## V84 verified result
+
+V84 compared the OLD and TRAIN-refitted diagnostic coordinates on the same frozen final V81 checkpoint and 9,170 VALIDATION lexical positions. The prediction/sign aggregate partitions were identical: 6 common, 32 OLD-only, 28 REFIT-only and 9,104 neither. OLD and REFIT totals were 38 and 34 respectively; the union was 66 and Jaccard overlap was 9.09%. Four REFIT events were within both the 1e-4 and 1e-3 boundary bands; none of the six common events qualified in both arms. V82/V83 replays, two identical independent V84 passes and checkpoint SHA-256 integrity passed. This is coordinate-dependent numerical sensitivity only; it is not evidence of reasoning, semantics or training readiness. Prediction and sign statistics are not independent evidence.
+
+Primary evidence -->
+
+- [Frozen V84 protocol](phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md)
+- [V84 scientific GOGIT](reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json)
+- [V84 FINAL receipt](automation/dev-flow/receipts/V84-final.json)
+- [Discussion #22](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22)
+
 ## DEV-FLOW publication system
 
 Mini-Kuzai separates scientific authority from communication publication.
@@ -198,6 +210,15 @@ For V83 -->
 - cross-channel media receipt --> `Mini-Kuzai_YOUTUBE/automation/publication-receipts/V83-final.json`
 - automatic closure GOGIT --> `V83-FINAL-DEV-FLOW-AUTO-VERIFY-001` / **PASS**
 
+For V84 -->
+
+- GitHub FINAL --> [Discussion #22 comment #20366053](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366053)
+- YouTube --> [PUBLIC / 6480xCb1-9E](https://www.youtube.com/shorts/6480xCb1-9E)
+- LinkedIn native video --> `urn:li:ugcPost:7537892533402550273`
+- GitHub media fallback --> [Discussion #22 comment #20366318](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366318)
+- [Cross-channel media receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V84-final.json) --> committed
+- [Automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
+
 A downstream communication failure never invalidates the underlying scientific result.
 
 ## Cross-channel media flow - validated before V81
@@ -240,7 +261,9 @@ scientific GOGIT PASS
 
 The reconciler is bounded and stops on unknown failures. It may only auto-recover known idempotent states. Media publication remains independent from scientific validity.
 
-V83 is scientifically and operationally closed. V84 has not started. The next boundary is explicit `START-DEV-FLOW V84`.
+V84 is scientifically and operationally closed. V85 has not started. Explicit `START-DEV-FLOW V85` is required before scientific work. Further training is not authorized and BLIND remains closed.
+
+Proposed next work (not a frozen scientific protocol) --> open-science publication of audited non-sensitive research artifacts subject to licensing and split protection; GitHub Actions CPU preparation and deterministic tokenizer/cache equivalence evaluation; contextualized, fact-checked platform-specific media summaries. No V84 historical evidence is to be rewritten.
 
 ## Safety boundary
 

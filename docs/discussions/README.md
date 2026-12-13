@@ -1,6 +1,6 @@
 # `Mini-Kuzai GitHub Discussions / DEV-FLOW`
 
-Status --> **V74-V83 CLOSED / V83 SCIENTIFIC + TRI-CHANNEL MEDIA FINAL VERIFIED**
+Status --> **V74-V84 CLOSED / V84 SCIENTIFIC + TRI-CHANNEL MEDIA FINAL VERIFIED**
 
 This directory documents the public GitHub Discussions publication history used by Mini-Kuzai.
 
@@ -21,6 +21,7 @@ GitHub Discussions are communication records. Scientific authority remains in th
 | [#13](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/13) | V81 bounded V62 continuation | START + FINAL + downstream media completed |
 | [#14](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/14) | V82 post-continuation context-order replication | START + FINAL + downstream media completed |
 | [#15](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/15) | V83 post-V81 refitted-coordinate context-order control | START + FINAL + downstream media + automatic closure GOGIT completed |
+| [#22](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22) | V84 matched OLD/REFIT flip-set stability control | START + FINAL + downstream media + automatic closure GOGIT completed |
 
 ## `V80 closure`
 
@@ -175,7 +176,24 @@ Verified downstream media -->
 
 V83 is scientifically and operationally closed.
 
-Next boundary --> explicit operator launch of `START-DEV-FLOW V84`. V84 has not started.
+## `V84 closure`
+
+- scientific GOGIT --> `PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001`
+- FINAL receipt --> `automation/dev-flow/receipts/V84-final.json`
+- validation lexical positions --> 9,170
+- OLD / REFIT changes --> 38 / 34
+- common / OLD-only / REFIT-only / neither --> 6 / 32 / 28 / 9,104
+- Jaccard overlap --> 9.09%
+- new training, BLIND access and semantic claims --> none
+
+- GitHub FINAL --> [Discussion #22 comment #20366053](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366053)
+- YouTube --> [PUBLIC / 6480xCb1-9E](https://www.youtube.com/shorts/6480xCb1-9E)
+- LinkedIn native video --> `urn:li:ugcPost:7537892533402550273`
+- GitHub media fallback --> [Discussion #22 comment #20366318](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366318)
+- [Cross-channel media receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V84-final.json) --> committed
+- [Automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
+
+V84 is scientifically and operationally closed. V85 has not started. Explicit `START-DEV-FLOW V85` is required before scientific work. Further training is not authorized and BLIND remains closed.
 
 ## `Historical source files`
 
