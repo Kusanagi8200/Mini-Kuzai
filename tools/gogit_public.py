@@ -174,6 +174,24 @@ SOURCE_PHASE03_CI_CPU_DYNAMIC = (
 SOURCE_PHASE03_V84_PREFLIGHT = (
     "Mini-Kuzai V84 local read-only integrity and implementation readiness gate"
 )
+SOURCE_PHASE03_V84_APPROVED_PREFLIGHT = (
+    "Mini-Kuzai V84 approved read-only FHC2 preflight"
+)
+V84_APPROVED_PREFLIGHT_AUDIT = "tools/public-audits/phase03_v84_approved_readonly_preflight_001.py"
+V84_APPROVED_PREFLIGHT_STEP = "PHASE03-SMOLTALK-V84-APPROVED-READONLY-PREFLIGHT-001"
+V84_APPROVED_PREFLIGHT_METRICS = {
+    "V84_CURRENT_PREFLIGHT_PASS": 1,
+    "V84_APPROVAL_PAIR_VALID": 1,
+    "V84_CURRENT_SOURCE_PINS": 13,
+    "V84_CHECKPOINT_SHA256_STABLE": 1,
+    "V84_FROZEN_REPORTS_VALID": 1,
+    "V84_TRAINING_STARTED": 0,
+    "V84_BLIND_ACCESS": 0,
+    "V84_SCIENTIFIC_EXECUTION_STARTED": 0,
+    "SEMANTIC_VALIDATION_COMPLETE": 0,
+    "TRAINING_AUTHORIZED": 0,
+    "TRAINING_STARTED": 0,
+}
 SOURCE_PHASE03_V84_SCIENCE = (
     "Mini-Kuzai V84 frozen final-checkpoint VALIDATION-only matched flip aggregates"
 )
@@ -183,9 +201,14 @@ AUDIT_TIMEOUT_OVERRIDES = {
     "tools/public-audits/phase03_v82_post_continuation_context_order_replication_001.py": 600,
     "tools/public-audits/phase03_v83_post_v81_refitted_coordinate_context_order_001.py": 900,
     "tools/public-audits/phase03_v84_scientific_aggregate_001.py": 3600,
+    V84_APPROVED_PREFLIGHT_AUDIT: 900,
 }
 METRIC_KEYS = {
     "V84_PASS", "V84_BLIND_ACCESS", "V84_VAL_LEXICAL", "V84_PRED_BOTH", "V84_PRED_OLD_ONLY", "V84_PRED_REFIT_ONLY", "V84_SIGN_BOTH", "V84_SIGN_OLD_ONLY", "V84_SIGN_REFIT_ONLY", "V84_PRED_OLD_WITHIN_1E5", "V84_PRED_OLD_WITHIN_1E4", "V84_PRED_OLD_WITHIN_1E3", "V84_PRED_REFIT_WITHIN_1E5", "V84_PRED_REFIT_WITHIN_1E4", "V84_PRED_REFIT_WITHIN_1E3", "V84_PRED_BOTH_WITHIN_1E5", "V84_PRED_BOTH_WITHIN_1E4", "V84_PRED_BOTH_WITHIN_1E3", "V84_SIGN_OLD_WITHIN_1E5", "V84_SIGN_OLD_WITHIN_1E4", "V84_SIGN_OLD_WITHIN_1E3", "V84_SIGN_REFIT_WITHIN_1E5", "V84_SIGN_REFIT_WITHIN_1E4", "V84_SIGN_REFIT_WITHIN_1E3", "V84_SIGN_BOTH_WITHIN_1E5", "V84_SIGN_BOTH_WITHIN_1E4", "V84_SIGN_BOTH_WITHIN_1E3",
+    "V84_CURRENT_PREFLIGHT_PASS", "V84_APPROVAL_PAIR_VALID",
+    "V84_CURRENT_SOURCE_PINS", "V84_CHECKPOINT_SHA256_STABLE",
+    "V84_FROZEN_REPORTS_VALID", "V84_TRAINING_STARTED",
+    "V84_SCIENTIFIC_EXECUTION_STARTED",
     "V84_PREFLIGHT_PASS", "V84_PREFLIGHT_CPU_ONLY",
     "V84_PREFLIGHT_START_RECEIPT", "V84_PREFLIGHT_V83_FINAL",
     "V84_PREFLIGHT_V82_REPORT", "V84_PREFLIGHT_V83_REPORT",
@@ -2413,6 +2436,8 @@ def source_for_audit(tracked):
         return SOURCE_PHASE03_CI_CPU_MATRIX
     if tracked == "tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py":
         return SOURCE_PHASE03_CI_CPU_DYNAMIC
+    if tracked == V84_APPROVED_PREFLIGHT_AUDIT:
+        return SOURCE_PHASE03_V84_APPROVED_PREFLIGHT
     if tracked == "tools/public-audits/phase03_v84_cpu_readiness_001.py":
         return SOURCE_PHASE03_V84_PREFLIGHT
     if tracked == "tools/public-audits/phase03_v84_scientific_aggregate_001.py":
@@ -2781,6 +2806,14 @@ def numeric_metrics(raw):
     return dict(sorted(metrics.items()))
 
 
+def validate_v84_approved_preflight(step, tracked, metrics=None):
+    if (step == V84_APPROVED_PREFLIGHT_STEP) != (tracked == V84_APPROVED_PREFLIGHT_AUDIT):
+        raise RuntimeError("Approved V84 preflight step/producer mismatch")
+    if tracked == V84_APPROVED_PREFLIGHT_AUDIT and metrics is not None:
+        if metrics != V84_APPROVED_PREFLIGHT_METRICS:
+            raise RuntimeError("Approved V84 preflight metrics contract rejected")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Run a vetted public Phase 03 audit, commit and push numeric reports"
@@ -2793,6 +2826,7 @@ def main():
     try:
         require_clean_synchronized()
         audit_path, tracked = checked_audit(args.audit)
+        validate_v84_approved_preflight(args.step, tracked)
         history = REPORTS / "history"
         out_json = history / (args.step + ".json")
         out_txt = history / (args.step + ".txt")
@@ -2828,6 +2862,7 @@ def main():
                 + safe_detail
             )
         metrics = numeric_metrics(execution.stdout)
+        validate_v84_approved_preflight(args.step, tracked, metrics)
         training_authorized = metrics.get("TRAINING_AUTHORIZED") == 1
         report = {
             "step_id": args.step,
