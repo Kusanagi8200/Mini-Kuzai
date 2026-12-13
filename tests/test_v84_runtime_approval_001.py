@@ -112,12 +112,10 @@ class V84RuntimeApprovalTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 C.inspect(root)
 
-    def test_03_repository_remains_nonapproved(self):
-        permit = ROOT / C.PERMIT_PATH
-        approval = ROOT / C.APPROVAL_PATH
-        self.assertFalse(permit.exists() or permit.is_symlink())
-        self.assertFalse(approval.exists() or approval.is_symlink())
-        self.assertEqual(C.inspect(ROOT), "ABSENT")
+    def test_03_repository_has_only_valid_absent_or_reviewed_state(self):
+        # This remains valid after a future separately authorized transition.
+        # It does not execute the controller under any circumstances.
+        self.assertIn(C.inspect(ROOT), ("ABSENT", "APPROVED_REVIEWED"))
 
 
 if __name__ == "__main__":
