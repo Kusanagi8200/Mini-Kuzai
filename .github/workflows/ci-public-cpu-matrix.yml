@@ -13,6 +13,7 @@ on:
       - "tools/v84_matched_flip_aggregate.py"
       - "tools/v84_permit_transition_contract.py"
       - "tests/test_v84_runtime_approval_001.py"
+      - "tests/test_v84_execution_request_001.py"
       - "tools/public-audits/phase03_v84_scientific_aggregate_001.py"
       - "tests/test_v84_scientific_gogit_projection_001.py"
       - "tools/v84_matched_flip_set_control.py"
