@@ -466,9 +466,9 @@ V80 closure --> the exact V79 comparison was replayed against frozen decision-bo
 
 V81 closure --> the frozen V62 cycle-2 checkpoint was resumed under an explicit bounded continuation authorization. The unchanged frozen trainer stopped at the maximum authorized exposure boundary after 136 optimizer steps and 1,181,302 exposure tokens. Best validation loss improved from 4.732514 to 4.030447. The window is closed, 362 exposure tokens remain unusable below the ceiling, BLIND was not accessed, and no further training is authorized.
 
-## Current status - 2026-11-14
+## Current status - 2026-12-13
 
-**V83 --> SCIENTIFIC CLOSED / GITHUB FINAL PUBLISHED / YOUTUBE FINAL PUBLIC / LINKEDIN NATIVE VIDEO PUBLISHED / CROSS-CHANNEL MEDIA RECEIPT COMMITTED / AUTOMATIC CLOSURE GOGIT PASS. V84 --> NOT STARTED / START-DEV-FLOW REQUIRED.**
+**V84 --> SCIENTIFIC CLOSED / GITHUB FINAL PUBLISHED / YOUTUBE FINAL PUBLIC / LINKEDIN NATIVE VIDEO PUBLISHED / CROSS-CHANNEL MEDIA RECEIPT COMMITTED / AUTOMATIC CLOSURE GOGIT PASS. V85 --> NOT STARTED / START-DEV-FLOW REQUIRED.**
 
 ```text
 Primary project axis       --> COGNITIVE AND CREATIVE PERSONA
@@ -501,11 +501,21 @@ V83 YouTube FINAL          --> PUBLIC / iNYNmxaNKbQ
 V83 LinkedIn native media  --> PUBLISHED / urn:li:ugcPost:7527431180539867136
 V83 GitHub media fallback  --> Discussion #15 comment #19617184
 V83 closure GOGIT          --> PASS
+V84 matched OLD/REFIT      --> 38 / 34
+V84 common / OLD-only / REFIT-only --> 6 / 32 / 28
+V84 neither / coverage     --> 9104 / 9170
+V84 Jaccard overlap        --> 9.09%
+V84 repeatability / checkpoint integrity --> PASS
+V84 GitHub FINAL           --> Discussion #22 comment #20366053
+V84 YouTube FINAL          --> PUBLIC / 6480xCb1-9E
+V84 LinkedIn native media  --> PUBLISHED / urn:li:ugcPost:7537892533402550273
+V84 GitHub media fallback  --> Discussion #22 comment #20366318
+V84 closure GOGIT          --> PASS
 New training authorized    --> NO
 BLIND access               --> NO
 Semantic validation        --> NOT COMPLETE
 Semantic claim             --> NO
-Next scientific step       --> V84 NOT STARTED / START REQUIRED
+Next scientific step       --> V85 NOT STARTED / START REQUIRED
 ```
 
 The current scientific conclusion remains narrow.
@@ -525,7 +535,21 @@ V83 closure evidence -->
 - cross-channel media receipt --> `Mini-Kuzai_YOUTUBE/automation/publication-receipts/V83-final.json`
 - automatic closure GOGIT --> `V83-FINAL-DEV-FLOW-AUTO-VERIFY-001` / PASS
 
-The next scientific step is V84. It has not started. The operator must be explicitly warned that `START-DEV-FLOW V84` is required before V84 implementation, preflight or scientific evaluation begins.
+V84 compared the OLD and TRAIN-refitted diagnostic coordinates on the same frozen final V81 checkpoint and 9,170 VALIDATION lexical positions. The prediction/sign aggregate partitions were identical: 6 common, 32 OLD-only, 28 REFIT-only and 9,104 neither. OLD and REFIT totals were 38 and 34 respectively; the union was 66 and Jaccard overlap was 9.09%. Four REFIT events were within both the 1e-4 and 1e-3 boundary bands; none of the six common events qualified in both arms. V82/V83 replays, two identical independent V84 passes and checkpoint SHA-256 integrity passed. This is coordinate-dependent numerical sensitivity only; it is not evidence of reasoning, semantics or training readiness. Prediction and sign statistics are not independent evidence.
+
+V84 closure evidence -->
+
+- [V84 frozen protocol](MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md)
+- [V84 scientific GOGIT](../reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json)
+- [V84 FINAL receipt](../automation/dev-flow/receipts/V84-final.json)
+- GitHub FINAL --> [Discussion #22 comment #20366053](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366053)
+- YouTube --> [PUBLIC / 6480xCb1-9E](https://www.youtube.com/shorts/6480xCb1-9E)
+- LinkedIn native video --> `urn:li:ugcPost:7537892533402550273`
+- GitHub media fallback --> [Discussion #22 comment #20366318](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366318)
+- [Cross-channel media receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V84-final.json) --> committed
+- [Automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
+
+V84 is scientifically and operationally closed. V85 has not started. Explicit `START-DEV-FLOW V85` is required before scientific work. Further training is not authorized and BLIND remains closed.
 
 Immutable V81 closure evidence -->
 
@@ -536,7 +560,7 @@ Immutable V81 closure evidence -->
 
 ## Historical checkpoint chronology - V53 to V59
 
-The following corpus and mixture narrative is preserved as a historical sequence. The verified current status is the V83 closure above.
+The following corpus and mixture narrative is preserved as a historical sequence. The verified current status is the V84 closure above.
 
 
 V53 closed canonical TRAIN at 107 records across all 29 TRAIN semantic groups.
