@@ -146,6 +146,9 @@ def imported(name: str, path: Path):
 
 
 def matched_pass(V83, baseline: dict) -> dict[str, int]:
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
     import torch
     from mini_kuzai import phase03_v62_trainer as T
     from v84_matched_flip_aggregate import (
@@ -342,8 +345,15 @@ def compute() -> dict[str, int]:
     V83 = imported("v84_frozen_v83", V83_SOURCE)
     baseline = read_json(V83_REPORT)["metrics"]
 
-    # Independently reproduce the complete reviewed V83 public aggregate
-    # before introducing any new matched-position statistic.
+    # Full V82 and V83 replay gates must pass before matched-set counting.
+    V82 = imported("v84_frozen_v82_full", V83.V82_SOURCE)
+    v82_metrics, v82_cycle2_sha, v82_final_sha = V82.compute()
+    if not (
+        v82_metrics == read_json(V82_REPORT)["metrics"]
+        and v82_cycle2_sha == before["cycle2"]
+        and v82_final_sha == before["final"]
+    ):
+        raise RuntimeError("V84 V82 independent baseline replay failed")
     replay, replay_fingerprints = V83.compute()
     if replay != baseline or replay_fingerprints != before:
         raise RuntimeError("V84 V83 independent baseline replay failed")
