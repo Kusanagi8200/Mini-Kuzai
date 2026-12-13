@@ -13,6 +13,8 @@ on:
       - "tools/public-audits/phase03_reprise_fhc2_integrity_001.py"
       - "reports/assistant-results/history/**"
       - "automation/dev-flow/receipts/V83-final.json"
+      - "tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py"
+      - "tests/test_ci_cpu_gogit_dynamic_001.py"
 
 permissions:
   contents: read
@@ -76,6 +78,15 @@ jobs:
           python3 tools/ci_public_cpu_matrix.py aggregate \
             --directory reports/ci-cpu \
             --output reports/ci-cpu/aggregate.json
+
+      - name: Validate dynamic GOGIT importer without network or publication
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -m unittest discover \
+            -s tests \
+            -p 'test_ci_cpu_gogit_dynamic_001.py' \
+            -v
 
       - name: Upload numeric summary for later GOGIT review
         uses: actions/upload-artifact@v4
