@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "step": "V84",
+  "status": "APPROVED",
+  "authorization_command": "AUTHORIZE-V84-READONLY-EXECUTION",
+  "scope": "READ_ONLY_FINAL_CHECKPOINT_VALIDATION",
+  "explicit_operator_authorization": true,
+  "training_authorized": false,
+  "blind_access_authorized": false,
+  "checkpoint_write_authorized": false,
+  "protocol_blob": "52c6508be57bdc1f940cea04b8494681686705ea",
+  "source_blob": "caffaad634076f2a9868fe388f745969e0099a1c",
+  "permit_blob": "7bdb401313179810ea9cecc48201ec0a07f44d93"
+}
