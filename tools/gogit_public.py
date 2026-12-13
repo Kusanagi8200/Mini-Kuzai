@@ -168,6 +168,9 @@ SOURCE_PHASE03_REPRISE_FHC2 = (
 SOURCE_PHASE03_CI_CPU_MATRIX = (
     "Mini-Kuzai GitHub Actions CPU matrix run 49104066006, PR 18, verified public artifacts"
 )
+SOURCE_PHASE03_CI_CPU_DYNAMIC = (
+    "Mini-Kuzai verified GitHub Actions CPU matrix from explicitly selected run ID"
+)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 DEFAULT_AUDIT_TIMEOUT_SECONDS = 300
 AUDIT_TIMEOUT_OVERRIDES = {
@@ -175,6 +178,7 @@ AUDIT_TIMEOUT_OVERRIDES = {
     "tools/public-audits/phase03_v83_post_v81_refitted_coordinate_context_order_001.py": 900,
 }
 METRIC_KEYS = {
+    "CI_CPU_RUN_ID",
     "CI_CPU_MATRIX_PASS",
     "CI_CPU_LANES",
     "CI_CPU_TESTS_RUN",
@@ -2231,6 +2235,7 @@ METRIC_KEYS = {
 STEP_RE = re.compile(r"PHASE03-SMOLTALK-[A-Z0-9][A-Z0-9-]{3,80}\Z")
 METRIC_RE = re.compile(r"([A-Z][A-Z0-9_]+):\s*([0-9]+)\Z")
 METRIC_MAX_OVERRIDES = {
+    "CI_CPU_RUN_ID": 10_000_000_000_000_000,
     "V79_ALPHA_MAX_ABS_NANO": 2_000_000_000,
     "V80_BOUNDARY_MAX_NANO_CHANGED": 2_000_000_000,
     "V80_BOUNDARY_MEAN_NANO_CHANGED": 2_000_000_000,
@@ -2389,6 +2394,8 @@ def source_for_audit(tracked):
         return SOURCE_PHASE03_REPRISE_FHC2
     if tracked == "tools/public-audits/phase03_ci_cpu_matrix_evidence_001.py":
         return SOURCE_PHASE03_CI_CPU_MATRIX
+    if tracked == "tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py":
+        return SOURCE_PHASE03_CI_CPU_DYNAMIC
     return SOURCE
 
 
