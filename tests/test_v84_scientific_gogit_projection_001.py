@@ -162,5 +162,61 @@ class V84PublicationTests(unittest.TestCase):
         self.assertIs(review["scientific_execution_started"], False)
 
 
+    def test_10_real_loader_path_and_gogit_parser_with_synthetic_only(self):
+        import contextlib
+        import io
+        import tempfile
+        from unittest.mock import patch
+
+        # The surrogate source imports no Torch and never touches checkpoints.
+        # Verify the same by-path loader used by the actual public audit.
+        with tempfile.TemporaryDirectory(prefix="v84-synthetic-loader-") as tmp:
+            surrogate = Path(tmp) / "synthetic_science.py"
+            surrogate.write_text(
+                "def compute():\\n"
+                "    import sys\\n"
+                + "    assert " + repr(str(TOOLS)) + " in sys.path\\n"
+                + "    return " + repr(self.aggregate) + "\\n",
+                encoding="utf-8",
+            )
+            stdout = io.StringIO()
+            saved_path = sys.path[:]
+            try:
+                sys.path[:] = [p for p in sys.path if p != str(TOOLS)]
+                with patch.object(producer, "CONTROL", surrogate):
+                    with contextlib.redirect_stdout(stdout):
+                        producer.main()
+            finally:
+                sys.path[:] = saved_path
+
+        output = stdout.getvalue()
+        self.assertEqual(output.count(producer.MARKER), 1)
+        spec = importlib.util.spec_from_file_location("v84_gogit_parser_test", GOGIT)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        parser = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(parser)
+        self.assertEqual(
+            parser.numeric_metrics(output),
+            producer.public_metrics(self.aggregate),
+        )
+        self.assertEqual(len(output.strip().splitlines()), 31)
+
+    def test_11_reject_non_numeric_and_extra_marker_in_gogit(self):
+        spec = importlib.util.spec_from_file_location("v84_gogit_rejection_test", GOGIT)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        parser = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(parser)
+        for malformed in (
+            producer.MARKER + "\\nPRIVATE_TOKEN: 3\\n",
+            producer.MARKER + "\\nV84_PASS: true\\n",
+            producer.MARKER + "\\n" + producer.MARKER + "\\n",
+        ):
+            with self.subTest(malformed=malformed):
+                with self.assertRaises(RuntimeError):
+                    parser.numeric_metrics(malformed)
+
+
 if __name__ == "__main__":
     unittest.main()
