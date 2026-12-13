@@ -32,7 +32,7 @@ learning, statistical significance, causality or training readiness.
 - V83 report blob --> `2094af213be902b537e244e83d63c999712a636b`
 - V82 reviewed scorer blob --> `1e0d95235d23c0e7c3a56c3ee99257dc81c6f5f8`
 - V83 reviewed refit scorer blob --> `0ee59a66f20aef72536495e47f4d1176ce5ec4a8`
-- earlier V80 boundary method --> `tools/v80_decision_boundary_proximity_control.py` (must verify reviewed blob before use)
+- earlier V80 boundary method --> `tools/v80_decision_boundary_proximity_control.py`, reviewed Git blob `3f395ed8eeaab0caf957323ecd438dc83b5d14dc`
 - V81 window --> CLOSED; training authorization --> 0; BLIND --> CLOSED; semantic validation --> 0
 
 Hash pins are source blob identities, not a historical SHA-256 anchor for local checkpoints.
