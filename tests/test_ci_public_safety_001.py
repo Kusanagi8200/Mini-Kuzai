@@ -87,8 +87,10 @@ class PublicCPUSafetyTests(unittest.TestCase):
         self.assertIn('"AUTHORIZE-V84-READONLY-EXECUTION"', source)
         self.assertIn('parser.add_argument("--execute", action="store_true")', source)
         self.assertIn("if not args.execute:", source)
-        permit = ROOT / "automation/science/authorizations/V84-execute.json"
-        self.assertFalse(permit.exists() or permit.is_symlink())
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        from v84_permit_transition_contract import inspect
+        self.assertIn(inspect(ROOT), {"ABSENT", "APPROVED_REVIEWED"})
 
     def test_08_v84_scientific_source_has_no_optimizer_or_checkpoint_write(self):
         source = (
@@ -108,6 +110,16 @@ class PublicCPUSafetyTests(unittest.TestCase):
     def test_09_v84_no_execution_without_committed_permit(self):
         import subprocess
         import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        from v84_permit_transition_contract import inspect
+        state = inspect(ROOT)
+        if state == "APPROVED_REVIEWED":
+            # Do not run --execute in any GitHub CI job after approval.
+            source = (ROOT / "tools/v84_matched_flip_set_control.py").read_text(encoding="utf-8")
+            self.assertIn('verify_execution_gate()', source)
+            self.assertIn('if not args.execute:', source)
+            return
+        self.assertEqual(state, "ABSENT")
         proc = subprocess.run(
             [
                 sys.executable,
@@ -245,7 +257,13 @@ class PublicCPUSafetyTests(unittest.TestCase):
             "automation/science/authorizations/V84-execute.json",
         )
         permit = ROOT / state["proposed_permit_path"]
-        self.assertFalse(permit.exists() or permit.is_symlink())
+        self.assertFalse(permit.is_symlink())
+        # REVIEW-001 is immutable historical nonapproval. Future permission
+        # must have a distinct committed APPROVAL-001, never rewrite REVIEW-001.
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        from v84_permit_transition_contract import inspect
+        self.assertIn(inspect(ROOT), {"ABSENT", "APPROVED_REVIEWED"})
         self.assertEqual(
             state["protocol_blob"],
             "52c6508be57bdc1f940cea04b8494681686705ea",
@@ -290,6 +308,52 @@ class PublicCPUSafetyTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         for required in ("NOT APPROVED", "No execution permit created", "GOGIT", "BLIND"):
             self.assertIn(required.lower(), review.lower())
+
+    def test_17_v84_transition_rejects_partial_or_symlinked_permits(self):
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / "tools"))
+        from v84_permit_transition_contract import (
+            PERMIT_PATH, APPROVAL_PATH, inspect,
+        )
+        with tempfile.TemporaryDirectory(prefix="v84-permit-contract-") as folder:
+            root = Path(folder)
+            self.assertEqual(inspect(root), "ABSENT")
+            permit = root / PERMIT_PATH
+            permit.parent.mkdir(parents=True)
+            permit.write_text('{"status":"APPROVED"}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                inspect(root)
+            permit.unlink()
+            permit.symlink_to("/dev/null")
+            with self.assertRaises(ValueError):
+                inspect(root)
+            permit.unlink()
+            approval = root / APPROVAL_PATH
+            approval.parent.mkdir(parents=True)
+            approval.write_text('{"status":"APPROVED"}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                inspect(root)
+
+    def test_18_v84_transition_requires_review_and_immutable_pins(self):
+        contract = (
+            ROOT / "tools/v84_permit_transition_contract.py"
+        ).read_text(encoding="utf-8")
+        for required in (
+            "APPROVAL-001.json",
+            "explicit_operator_authorization",
+            "checkpoint_write_authorized",
+            "training_authorized",
+            "blind_access_authorized",
+            "committed_blob(root, PERMIT_PATH)",
+            "committed_blob(root, APPROVAL_PATH)",
+            "APPROVED_REVIEWED",
+            "PROTOCOL_SHA",
+            "SOURCE_SHA",
+        ):
+            self.assertIn(required, contract)
+        self.assertNotIn("torch.load(", contract)
+        self.assertNotIn("git push", contract)
 
 
 if __name__ == "__main__":

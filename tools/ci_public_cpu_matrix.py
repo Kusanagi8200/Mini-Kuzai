@@ -22,6 +22,7 @@ LANES = {
     "evidence": (
         "test_ci_public_evidence_001.py",
         "test_v84_matched_flip_aggregate_001.py",
+        "test_v84_scientific_gogit_projection_001.py",
     ),
     "safety": ("test_ci_public_safety_001.py",),
 }
