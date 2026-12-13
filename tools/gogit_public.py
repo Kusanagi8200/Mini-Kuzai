@@ -165,6 +165,9 @@ SOURCE_PHASE03_V83_FINAL_PREFLIGHT = (
 SOURCE_PHASE03_REPRISE_FHC2 = (
     "Mini-Kuzai FHC2 read-only checkpoint and CUDA integrity recovery gate"
 )
+SOURCE_PHASE03_CI_CPU_MATRIX = (
+    "Mini-Kuzai GitHub Actions CPU matrix run 49104066006, PR 18, verified public artifacts"
+)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 DEFAULT_AUDIT_TIMEOUT_SECONDS = 300
 AUDIT_TIMEOUT_OVERRIDES = {
@@ -172,6 +175,22 @@ AUDIT_TIMEOUT_OVERRIDES = {
     "tools/public-audits/phase03_v83_post_v81_refitted_coordinate_context_order_001.py": 900,
 }
 METRIC_KEYS = {
+    "CI_CPU_MATRIX_PASS",
+    "CI_CPU_LANES",
+    "CI_CPU_TESTS_RUN",
+    "CI_CPU_TESTS_FAILED",
+    "CI_CPU_TESTS_ERRORS",
+    "CI_CPU_TESTS_SKIPPED",
+    "CI_CPU_TRAINING_STARTED",
+    "CI_CPU_TRAINING_AUTHORIZED",
+    "CI_CPU_BLIND_ACCESS",
+    "CI_CPU_CHECKPOINT_ACCESS",
+    "CI_CPU_V84_STARTED",
+    "CI_CPU_ARTIFACTS_VERIFIED",
+    "CI_CPU_JOBS_VERIFIED",
+    "CI_CPU_PROVENANCE_PASS",
+    "CI_CPU_HEAD_PINNED",
+    "CI_CPU_REVISION_CONSISTENT",
     "REPRISE_PASS",
     "REPRISE_CHECKPOINT_FILES",
     "REPRISE_CHECKPOINT_METADATA",
@@ -2368,6 +2387,8 @@ def source_for_audit(tracked):
         return SOURCE_PHASE03_V83_FINAL_PREFLIGHT
     if tracked == "tools/public-audits/phase03_reprise_fhc2_integrity_001.py":
         return SOURCE_PHASE03_REPRISE_FHC2
+    if tracked == "tools/public-audits/phase03_ci_cpu_matrix_evidence_001.py":
+        return SOURCE_PHASE03_CI_CPU_MATRIX
     return SOURCE
 
 
