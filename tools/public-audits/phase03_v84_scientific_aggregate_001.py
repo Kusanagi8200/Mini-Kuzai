@@ -91,6 +91,12 @@ def public_metrics(raw: dict[str, int]) -> dict[str, int]:
 def main() -> None:
     if CONTROL.is_symlink() or not CONTROL.is_file():
         raise RuntimeError("V84 reviewed scientific source missing or unsafe")
+    # Loading a script by spec_from_file_location does not put its parent
+    # directory in sys.path. The frozen V84 control needs the stdlib-only
+    # companion module from tools/ during a separately approved matched pass.
+    # This path setup imports neither Torch nor any scientific inputs.
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
     # Import does not execute the model. compute() first checks its mandatory
     # committed permit before touching checkpoints or importing torch.
     spec = importlib.util.spec_from_file_location("v84_reviewed_execution", CONTROL)
