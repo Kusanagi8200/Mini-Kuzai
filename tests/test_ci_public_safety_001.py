@@ -220,6 +220,77 @@ class PublicCPUSafetyTests(unittest.TestCase):
                 self.assertEqual(actual, sha)
                 self.assertIn(sha, source)
 
+    def test_14_v84_authorization_review_is_explicitly_not_approved(self):
+        import json
+        state_path = ROOT / "reviews/v84-readonly-execution-authorization/REVIEW-001.json"
+        text_path = ROOT / "reviews/v84-readonly-execution-authorization/REVIEW-001.md"
+        self.assertTrue(state_path.is_file())
+        self.assertTrue(text_path.is_file())
+        self.assertFalse(state_path.is_symlink())
+        self.assertFalse(text_path.is_symlink())
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        self.assertEqual(state["schema_version"], 1)
+        self.assertEqual(state["step"], "V84")
+        self.assertEqual(state["status"], "REVIEW_PENDING_NOT_APPROVED")
+        for field in (
+            "authorization_granted", "scientific_execution_permitted",
+            "scientific_execution_started", "training_authorized",
+            "checkpoint_write_authorized", "blind_access_authorized",
+            "semantic_validation_complete", "actual_permit_present",
+        ):
+            self.assertIs(state[field], False)
+        self.assertIs(state["future_approval_required"], True)
+        self.assertEqual(
+            state["proposed_permit_path"],
+            "automation/science/authorizations/V84-execute.json",
+        )
+        permit = ROOT / state["proposed_permit_path"]
+        self.assertFalse(permit.exists() or permit.is_symlink())
+        self.assertEqual(
+            state["protocol_blob"],
+            "52c6508be57bdc1f940cea04b8494681686705ea",
+        )
+        self.assertEqual(
+            state["scientific_source_blob"],
+            "5a76022f66c14d33a04105511a177af30390081d",
+        )
+
+    def test_15_v84_review_preserves_sign_top1_validity_warning(self):
+        review = (
+            ROOT / "reviews/v84-readonly-execution-authorization/REVIEW-001.md"
+        ).read_text(encoding="utf-8")
+        scorer = (
+            ROOT / "tools/v82_post_continuation_context_order_replication.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn("rank-one diagnostic vector", review)
+        self.assertIn("two independent confirmations", review)
+        self.assertIn("torch.sign", review.lower().replace("sign changes", "torch.sign"))
+        self.assertIn("residual_t.unsqueeze(0)", scorer)
+        self.assertIn("alpha_original.unsqueeze(1)", scorer)
+        self.assertIn("NO SCIENTIFIC EXECUTION", review)
+
+    def test_16_v84_review_lists_transition_gates_without_granting_them(self):
+        import json
+        state = json.loads((
+            ROOT / "reviews/v84-readonly-execution-authorization/REVIEW-001.json"
+        ).read_text(encoding="utf-8"))
+        gates = set(state["open_review_gates"])
+        self.assertEqual(len(gates), 6)
+        for required in (
+            "SCIENTIFIC_DIAGNOSTIC_SIGN_TOP1_DEPENDENCE",
+            "GOGIT_V84_NUMERIC_ALLOWLIST_AND_PRODUCER",
+            "CI_PERMIT_TRANSITION_WITHOUT_REMOVING_FAIL_CLOSED_GUARDS",
+            "FHC2_CHECKPOINT_SHA256_BEFORE_AFTER_AND_REPLAY",
+            "SPLIT_AND_PRIVATE_DATA_BOUNDARY",
+            "EXPLICIT_OPERATOR_APPROVAL",
+        ):
+            self.assertIn(required, gates)
+        review = (
+            ROOT / "reviews/v84-readonly-execution-authorization/REVIEW-001.md"
+        ).read_text(encoding="utf-8")
+        for required in ("NOT APPROVED", "No execution permit created", "GOGIT", "BLIND"):
+            self.assertIn(required.lower(), review.lower())
+
 
 if __name__ == "__main__":
     unittest.main()
