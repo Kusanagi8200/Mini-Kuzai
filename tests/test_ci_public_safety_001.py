@@ -105,7 +105,23 @@ class PublicCPUSafetyTests(unittest.TestCase):
         self.assertIn("torch.inference_mode()", source)
         self.assertIn("if first != second or fingerprints() != before:", source)
 
-    def test_09_v84_static_dependency_pins_match_frozen_report(self):
+    def test_09_v84_no_execution_without_committed_permit(self):
+        import subprocess
+        import sys
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "tools/v84_matched_flip_set_control.py"),
+                "--execute",
+            ],
+            cwd=ROOT, text=True, capture_output=True,
+            check=False, timeout=10,
+        )
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("no approved permit", proc.stderr)
+        self.assertNotIn("##### SECTION RESULTS FOR ASSISTANT ######", proc.stdout)
+
+    def test_10_v84_static_dependency_pins_match_frozen_report(self):
         import ast
         source = (
             ROOT / "tools/v84_matched_flip_set_control.py"
