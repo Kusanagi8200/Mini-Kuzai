@@ -202,5 +202,106 @@ class PublicEvidenceTests(unittest.TestCase):
 
 
 
+    def test_13_v84_protocol_frozen_with_versioned_history(self):
+        frozen = ROOT / "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md"
+        old = ROOT / "phases/MINI-KUZAI-PHASE-03-V84-CROSS-COORDINATE-FLIP-SET-STABILITY-001.md"
+        for path in (frozen, old):
+            self.assertTrue(path.is_file())
+            self.assertFalse(path.is_symlink())
+        import subprocess
+        old_blob = subprocess.run(
+            ["git", "hash-object", "--", str(old)],
+            capture_output=True, text=True, check=True
+        ).stdout.strip()
+        self.assertEqual(old_blob, "5961893d5ba9830af39d96c6bbc44dfe1a503e7d")
+        source = frozen.read_text(encoding="utf-8")
+        self.assertIn("FROZEN FOR IMPLEMENTATION REVIEW", source)
+        self.assertIn("SCIENTIFIC EXECUTION NOT AUTHORIZED", source)
+        self.assertIn("Supersedes for future implementation", source)
+        self.assertIn("independent", source)
+        self.assertIn("No training/optimizer/scheduler step", source)
+
+    def test_14_v84_protocol_pins_immutable_scientific_sources(self):
+        import subprocess
+        frozen = (ROOT / "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md").read_text(encoding="utf-8")
+        pinned = {
+            "tools/v80_decision_boundary_proximity_control.py":
+                "3f395ed8eeaab0caf957323ecd438dc83b5d14dc",
+            "tools/v82_post_continuation_context_order_replication.py":
+                "1e0d95235d23c0e7c3a56c3ee99257dc81c6f5f8",
+            "tools/v83_post_v81_refitted_coordinate_context_order.py":
+                "0ee59a66f20aef72536495e47f4d1176ce5ec4a8",
+            "automation/dev-flow/receipts/V84-start.json":
+                "697f9761a60be07f21999457be9e0b74455304e8",
+            "reports/assistant-results/history/PHASE03-SMOLTALK-V82-POST-CONTINUATION-CONTEXT-ORDER-REPLICATION-001.json":
+                "77da35e487d2e859a82a931948f8763c040b28af",
+            "reports/assistant-results/history/PHASE03-SMOLTALK-V83-POST-V81-REFITTED-COORDINATE-CONTEXT-ORDER-001.json":
+                "2094af213be902b537e244e83d63c999712a636b",
+        }
+        for relative, expected in pinned.items():
+            with self.subTest(relative=relative):
+                path = ROOT / relative
+                self.assertFalse(path.is_symlink())
+                self.assertTrue(path.is_file())
+                actual = subprocess.run(
+                    ["git", "hash-object", "--", str(path)],
+                    capture_output=True, text=True, check=True
+                ).stdout.strip()
+                self.assertEqual(actual, expected)
+                self.assertIn(expected, frozen)
+
+    def test_15_v84_boundary_and_sign_definitions_are_frozen(self):
+        frozen = (ROOT / "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md").read_text(encoding="utf-8")
+        source = (ROOT / "tools/v80_decision_boundary_proximity_control.py").read_text(encoding="utf-8")
+        for required in (
+            "argmax(logits_original_c(i))",
+            "argmax(logits_reverse_c(i))",
+            "torch.sign(alpha_original_c(i))",
+            "torch.sign(alpha_reverse_c(i))",
+            "min(abs(alpha_original), abs(alpha_reverse))",
+            "max(abs(alpha_original), abs(alpha_reverse))",
+            "1e-5, 1e-4 and 1e-3",
+            "BOTH + OLD_ONLY = 38",
+            "BOTH + REFIT_ONLY = 34",
+            "BOTH + OLD_ONLY + REFIT_ONLY + NEITHER = 9170",
+            "0 <= BOTH <= 34",
+        ):
+            self.assertIn(required, frozen)
+        self.assertIn("return torch.minimum(ax, ay), torch.maximum(ax, ay)", source)
+        self.assertIn("return torch.sign(x).to(dtype=torch.int8)", source)
+        self.assertIn("THRESHOLDS = (1e-7, 1e-6, 1e-5, 1e-4, 1e-3)", source)
+
+    def test_16_v84_frozen_scope_is_public_cpu_only(self):
+        frozen = (ROOT / "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md").read_text(encoding="utf-8")
+        for required in (
+            "no V84 scientific execution",
+            "training authorization",
+            "No training/optimizer/scheduler step",
+            "No optimizer",
+            "BLIND",
+            "per-position",
+            "local checkpoints",
+        ):
+            self.assertIn(required.lower(), frozen.lower())
+        for relative in (
+            "automation/dev-flow/requests/V84-final.json",
+            "automation/dev-flow/receipts/V84-final.json",
+        ):
+            self.assertFalse((ROOT / relative).exists())
+
+    def test_17_v84_two_arm_threshold_and_repeat_are_explicit(self):
+        frozen = (ROOT / "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md").read_text(encoding="utf-8")
+        for required in (
+            "BOTH coordinate arms",
+            "threshold counts must be monotone",
+            "identical integer aggregates",
+            "not a second scientific run",
+            "never written to disk",
+            "separately reviewed implementation",
+            "explicit approval",
+        ):
+            self.assertIn(required, frozen)
+
+
 if __name__ == "__main__":
     unittest.main()
