@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "command": "AUTHORIZE-V84-READONLY-EXECUTION",
+  "step": "V84",
+  "status": "APPROVED",
+  "scope": "READ_ONLY_FINAL_CHECKPOINT_VALIDATION",
+  "protocol_blob": "52c6508be57bdc1f940cea04b8494681686705ea",
+  "source_blob": "caffaad634076f2a9868fe388f745969e0099a1c"
+}
