@@ -288,7 +288,7 @@ class PublicCPUSafetyTests(unittest.TestCase):
         review = (
             ROOT / "reviews/v84-readonly-execution-authorization/REVIEW-001.md"
         ).read_text(encoding="utf-8")
-        for required in ("NOT APPROVED", "without a permit", "GOGIT", "BLIND"):
+        for required in ("NOT APPROVED", "No execution permit created", "GOGIT", "BLIND"):
             self.assertIn(required.lower(), review.lower())
 
 
