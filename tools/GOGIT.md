@@ -224,3 +224,36 @@ Private-source reports stay local and must never be committed. GOGIT publication
 ---
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+
+
+## Reusable public CPU Actions import (2026-12-13)
+
+The historical PR #18 importer stays unchanged. For future successful public CPU-matrix
+runs, use the separately reviewed `tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py`.
+
+Select and inspect a specific successful run ID from the official GitHub Actions
+workflow `.github/workflows/ci-public-cpu-matrix.yml`. Never choose a run silently.
+On a clean synchronized `main` of FHC2, execute:
+
+```bash
+(
+set -euo pipefail
+cd /root/GitHub-Mini-Kuzai/Mini-Kuzai
+RUN_ID=49104538859  # example only: replace with the specific reviewed successful run
+export MINI_KUZAI_CI_RUN_ID="$RUN_ID"
+/root/Mini-Kuzai/.venv/bin/python tools/gogit_public.py \
+  --step "PHASE03-SMOLTALK-CI-CPU-RUN-${RUN_ID}-001" \
+  --audit tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py
+)
+```
+
+The importer performs read-only GitHub metadata and four artifact checks, pins
+the source workflow and repository, verifies successful jobs and numeric schema,
+and records `CI_CPU_RUN_ID` as a numeric public metric. A manual dispatch must
+match its head SHA; pull requests may use the GitHub-generated merge SHA,
+whose identity must agree across all four CPU artifacts.
+
+The importer does not start Actions, train, access BLIND, download checkpoints,
+or publish any report itself. Only the GOGIT wrapper can commit and push four
+public numeric reports after clean-Git and backup checks. Reusing a STEP_ID is
+forbidden. CPU tests are not semantic validation or authorization to start V84.
