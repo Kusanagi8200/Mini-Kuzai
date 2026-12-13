@@ -83,5 +83,112 @@ class V84ApprovedPreflightTests(unittest.TestCase):
         self.assertNotIn("legacy.main()", source)
 
 
+class V84ApprovedPreflightGogitTests(unittest.TestCase):
+    @staticmethod
+    def load_module(name, path):
+        spec = importlib.util.spec_from_file_location(name, path)
+        if spec is None or spec.loader is None:
+            raise AssertionError("Public module unavailable")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def setUp(self):
+        self.adapter = self.load_module(
+            "v84_approved_adapter_test",
+            ROOT / "tools/public-audits/phase03_v84_approved_readonly_preflight_001.py",
+        )
+        self.gogit = self.load_module("v84_approved_gogit_test", ROOT / "tools/gogit_public.py")
+
+    def test_05_adapter_pins_and_source_count(self):
+        import subprocess
+        preflight = load()
+        legacy = preflight.load_legacy()
+        combined = dict(preflight.PINS)
+        for rel, expected in legacy.EXPECTED_BLOBS.items():
+            if rel != "tools/v84_matched_flip_set_control.py":
+                combined.setdefault(rel, expected)
+        self.assertEqual(len(combined), 13)
+        for rel, expected in self.adapter.PINS.items():
+            self.assertEqual(subprocess.check_output(
+                ["git", "hash-object", "--", str(ROOT / rel)], text=True,
+            ).strip(), expected)
+        self.assertEqual(
+            self.gogit.source_for_audit(self.gogit.V84_APPROVED_PREFLIGHT_AUDIT),
+            self.gogit.SOURCE_PHASE03_V84_APPROVED_PREFLIGHT,
+        )
+
+    def test_06_synthetic_adapter_to_real_parser(self):
+        import contextlib
+        import io
+        import subprocess
+        from unittest.mock import patch
+        parser = self.gogit
+        expected = dict(parser.V84_APPROVED_PREFLIGHT_METRICS)
+        raw = parser.MARKER + "\n" + "".join(
+            f"{k}: {v}\n" for k, v in expected.items()
+            if k not in {"SEMANTIC_VALIDATION_COMPLETE", "TRAINING_AUTHORIZED", "TRAINING_STARTED"}
+        )
+        pins = [pin for pin in self.adapter.PINS.values() for _ in range(2)]
+        stdout = io.StringIO()
+        with patch.object(self.adapter, "git", side_effect=pins):
+            with patch.object(self.adapter.subprocess, "run",
+                              return_value=subprocess.CompletedProcess([], 0, raw, "")) as run:
+                with contextlib.redirect_stdout(stdout):
+                    self.adapter.main()
+                run.assert_called_once()
+                self.assertIn("-B", run.call_args.args[0])
+                self.assertTrue(run.call_args.kwargs["check"])
+        metrics = parser.numeric_metrics(stdout.getvalue())
+        self.assertEqual(metrics, expected)
+        parser.validate_v84_approved_preflight(
+            parser.V84_APPROVED_PREFLIGHT_STEP, parser.V84_APPROVED_PREFLIGHT_AUDIT, metrics,
+        )
+        self.assertEqual(stdout.getvalue().count(parser.MARKER), 1)
+
+    def test_07_reject_incomplete_unsafe_or_mismatched_results(self):
+        p = self.gogit
+        for changes in ({"V84_TRAINING_STARTED": 1}, {"V84_APPROVAL_PAIR_VALID": 0},
+                        {"V84_CURRENT_SOURCE_PINS": 12}, {"V84_BLIND_ACCESS": 1},
+                        {"V84_SCIENTIFIC_EXECUTION_STARTED": 1}, {"V84_PASS": 1}):
+            with self.subTest(changes=changes):
+                with self.assertRaises(RuntimeError):
+                    p.validate_v84_approved_preflight(
+                        p.V84_APPROVED_PREFLIGHT_STEP, p.V84_APPROVED_PREFLIGHT_AUDIT,
+                        dict(p.V84_APPROVED_PREFLIGHT_METRICS, **changes),
+                    )
+        incomplete = dict(p.V84_APPROVED_PREFLIGHT_METRICS)
+        incomplete.pop("V84_CURRENT_PREFLIGHT_PASS")
+        with self.assertRaises(RuntimeError):
+            p.validate_v84_approved_preflight(
+                p.V84_APPROVED_PREFLIGHT_STEP, p.V84_APPROVED_PREFLIGHT_AUDIT, incomplete,
+            )
+        for step, audit in (
+            ("PHASE03-SMOLTALK-V84-OTHER", p.V84_APPROVED_PREFLIGHT_AUDIT),
+            (p.V84_APPROVED_PREFLIGHT_STEP, "tools/public-audits/phase03_v84_cpu_readiness_001.py"),
+        ):
+            with self.assertRaises(RuntimeError):
+                p.validate_v84_approved_preflight(step, audit)
+
+    def test_08_bad_pin_or_failed_child_emits_no_report(self):
+        import contextlib
+        import io
+        import subprocess
+        from unittest.mock import patch
+        stdout = io.StringIO()
+        with patch.object(self.adapter, "git", return_value="invalid"):
+            with patch.object(self.adapter.subprocess, "run") as run:
+                with contextlib.redirect_stdout(stdout), self.assertRaises(RuntimeError):
+                    self.adapter.main()
+                run.assert_not_called()
+        pins = [pin for pin in self.adapter.PINS.values() for _ in range(2)]
+        with patch.object(self.adapter, "git", side_effect=pins):
+            with patch.object(self.adapter.subprocess, "run",
+                              side_effect=subprocess.CalledProcessError(1, ["synthetic"])):
+                with contextlib.redirect_stdout(stdout), self.assertRaises(subprocess.CalledProcessError):
+                    self.adapter.main()
+        self.assertEqual(stdout.getvalue(), "")
+
+
 if __name__ == "__main__":
     unittest.main()
