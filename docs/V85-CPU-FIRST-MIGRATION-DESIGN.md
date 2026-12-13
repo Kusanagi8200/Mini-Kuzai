@@ -1,0 +1,74 @@
+# V85 - CPU FIRST migration design
+
+Date --> 2026-12-13
+
+Status --> DRAFT / ENGINEERING DESIGN ONLY / V85 NOT STARTED
+
+This document is not a frozen scientific protocol, a START receipt, an execution permit or a data release authorization.
+
+## Verified baseline
+
+- Scientific base commit --> `47053cea672558c6ac172083769fea4eb26ac61b`
+- V84 scientific aggregate --> `reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json`
+- V84 maintenance --> [closed GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-MAJ-MAINTENANCE-CLOSURE-001.json)
+- V81 checkpoint lineage remains unchanged. No optimizer step, checkpoint mutation or BLIND access is authorized.
+- V85 editorial implementation --> [merged PR #2](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/pull/2). GitHub-hosted preflight passed. No V85 publication yet.
+
+## Hosting and cost boundary
+
+Use standard GitHub-hosted Ubuntu 24.04 x64 runners for public repository development and approved scientific workloads. GitHub documents four vCPUs, 16 GB RAM, 14 GB SSD, a six-hour hosted job limit, and at most 256 matrix jobs. Standard runner compute for public repositories is free, subject to service limits and terms. Free and Pro standard concurrency limits are respectively 20 and 40 jobs. Actual account plan, storage budgets, availability and repository settings remain to be checked.
+
+References --> [runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), [Actions limits](https://docs.github.com/en/actions/reference/limits), [billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
+
+Proposed initial max-parallel --> 4 jobs, not an observed concurrency guarantee. Use nproc, available memory, disk, wall time and peak RSS measurements in each new workload. Set explicit timeouts and bound shard sizes from measurements; do not generate jobs to consume unused capacity. No larger paid runner, public self-hosted runner, or secret-bearing job.
+
+## Static inventory at the pinned base
+
+| Code reviewed | CPU work / candidate | Boundary |
+| --- | --- | --- |
+| mini_kuzai/tokenizer_v56.py | Deterministic byte-BPE encode/decode, stdlib-only implementation | Frozen tokenizer identity preserved |
+| mini_kuzai/phase03_v62_trainer.py, load_tokenizer, encode_messages, _segment_messages | Serialization, segmentation and tokenization | Extract new adapter, do not edit historical trainer |
+| Same trainer, build_training_streams, build_validation_segments | Stream construction, inventories, hashes, token counts | TRAIN/VALIDATION explicit allowlist; external pool dependency |
+| tools/v84_matched_flip_set_control.py, matched_pass | Repeated stream preparation and frequency calculation | CUDA BF16 replay unchanged; separate CPU preparation |
+| tools/v75_train_fitted_geometry_transfer.py, update_stats, finalize_geometry | CPU float64 moments, covariance and eigendecomposition | GPU hidden-state collection remains local until transfer approved |
+| tools/v76_frequency_residualized_pc1_control.py, centered_ols, decompose_output_profile | CPU float64 regression and residual profile | Model-derived inputs require release review |
+| tools/v80_decision_boundary_proximity_control.py, update_boundary_stats | CPU boundary statistics | No position-level data export without approval |
+| tools/v84_matched_flip_aggregate.py | Pure CPU aggregation and partitions | Public synthetic tests now; approved aggregate inputs later |
+| tools/public-audits/phase03_v84_cpu_readiness_001.py | Protocol and checkpoint fingerprint checks | GitHub for public evidence; hashes of local-only bytes must remain local pending approval |
+| tools/ci_public_cpu_matrix.py | Existing schema/evidence/safety lanes | Already hosted; extend with new reviewed lanes |
+| tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py | Provenance, jobs, artifacts, aggregate verification | Existing importer is specific to its three lanes and public CPU tests; extend separately for V85 |
+| tools/gogit_public.py | Allowlisted numerical report publication | Preserve historical schemas and unique step IDs |
+
+The V62 trainer expects the external candidate pool at a fixed local path, with a pinned digest. Its training builder also calls historical authorization verification. Therefore do not invoke the historical trainer as a generic hosted preparation tool. Build a V85 read-only adapter for explicitly approved sources, with independent protocol and no optimizer construction.
+
+Historical TRAIN builder invariants --> 345 segments and 295416 unique training exposure tokens, controlled four-stream order. Historical VALIDATION master --> 36 records and 18 behaviors. These are provenance anchors, not permission to process private inputs. Full local filesystem dependency and runtime inventory remains pending; this is a targeted source audit, not a complete FHC2 inventory.
+
+## Proposed architecture and rollout
+
+1. Infrastructure preflight --> measure runner resources, toolchain, storage and account settings. No model or dataset processing.
+2. Source release gate --> inventory candidate TRAIN and VALIDATION files, tokenizer and dependency hashes separately. Confirm license, consent/privacy, provenance and explicit redistribution permission. BLIND remains excluded at every stage, including logs, caches and artifacts. No local-only input upload without separate review. Preserve all frozen historical restrictions.
+3. CPU adapter --> pure deterministic serialization, segmentation and encoding. First use synthetic fixtures only. Compare exact ordered segment/token IDs, boundaries, stream counts, masks, canonical manifests and SHA-256 against a reference implementation, with independent repeated runs and cache hit/miss equivalence. Pin Python, dependencies, tokenizer, source commits, source digests and schema.
+4. CPU scientific preparation after START and explicit scope approval --> process only allowlisted inputs; shard independently by immutable manifest, merge in deterministic order, reject missing, duplicated or inconsistent shards. Cache key binds code, environment, split, source digests and parameters. Caches are acceleration, not authoritative evidence.
+5. GPU boundary --> FHC2 handles only required CUDA inference/approved training. Use checked prepared artifacts, validate integrity before loading. Do not silently substitute CPU inference for the frozen CUDA BF16 path. Before any local-only checkpoint use, verify its digest locally; require explicit exception approval for unavoidable local CPU work. No transfer or access to weights/hidden states without a new permit. Prefer non-executable formats over pickle for newly approved interchange data.
+6. CPU postprocessing --> migrate covariance/PCA, residualization, reductions and other derived metrics only after release approval and numerical equivalence testing. Fix ordering, dtype, BLAS/thread settings and sign convention; define floating-point tolerances before results. Exact integer invariants and repeatability mandatory. Do not assume CPU/GPU equivalence from numerical similarity.
+7. GOGIT --> runner permissions contents:read; no write secrets or direct publication. Each artifact binds step, source SHA, run ID and attempt, split/manifest identity, dependency digests, execution environment, result schema, wall time and resource usage. Archive aggregate JSON and SHA-256, validate job success, artifact ownership, expected schema and digest before importing. Keep immutable history and latest pointer under reviewed publication procedure. Reject missing/expired/duplicate artifacts and unknown fields. Retain interim artifacts briefly (proposed 14 days), persist only approved evidence.
+8. Scientific protocol proposal --> review objective, scope, equivalence criteria and actual capacity. Separate explicit START-DEV-FLOW V85 authorization before any scientific execution. Subsequent training requires its own separate permission.
+
+## Acceptance and unresolved decisions
+
+- CPU-only code/tests must not import or open BLIND, checkpoint, or unapproved data.
+- No local CPU fallback on CI failure unless explicitly approved; stop and diagnose.
+- No migration completion claim until measured runtime, exact output checks and reviewed GOGIT evidence pass.
+- Existing code, checkpoints and historical reports remain immutable.
+- Pending --> complete read-only FHC2 inventory and actual account limits, validate candidate data-release scope, define V85 scientific objective and freeze protocol.
+- No semantic capability claim follows from cache or numerical equivalence.
+
+V85_STATUS=NOT_STARTED
+
+TRAINING_STARTED=0
+
+BLIND_ACCESS=0
+
+---
+
+**THE KUZ NETWORK - KUSANAGI8200 - @2026**
