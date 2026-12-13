@@ -171,6 +171,9 @@ SOURCE_PHASE03_CI_CPU_MATRIX = (
 SOURCE_PHASE03_CI_CPU_DYNAMIC = (
     "Mini-Kuzai verified GitHub Actions CPU matrix from explicitly selected run ID"
 )
+SOURCE_PHASE03_V84_PREFLIGHT = (
+    "Mini-Kuzai V84 local read-only integrity and implementation readiness gate"
+)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 DEFAULT_AUDIT_TIMEOUT_SECONDS = 300
 AUDIT_TIMEOUT_OVERRIDES = {
@@ -178,6 +181,15 @@ AUDIT_TIMEOUT_OVERRIDES = {
     "tools/public-audits/phase03_v83_post_v81_refitted_coordinate_context_order_001.py": 900,
 }
 METRIC_KEYS = {
+    "V84_PREFLIGHT_PASS", "V84_PREFLIGHT_CPU_ONLY",
+    "V84_PREFLIGHT_START_RECEIPT", "V84_PREFLIGHT_V83_FINAL",
+    "V84_PREFLIGHT_V82_REPORT", "V84_PREFLIGHT_V83_REPORT",
+    "V84_PREFLIGHT_PROTOCOL_PIN", "V84_PREFLIGHT_SOURCES_PIN",
+    "V84_PREFLIGHT_CHECKPOINTS", "V84_PREFLIGHT_CHECKPOINT_HASHES",
+    "V84_PREFLIGHT_HASH_STABLE", "V84_PREFLIGHT_HISTORIC_SHA_PIN",
+    "V84_PREFLIGHT_TRAIN_LOCK", "V84_PREFLIGHT_EXEC_PERMIT",
+    "V84_PREFLIGHT_FINAL_REQUEST", "V84_PREFLIGHT_BLIND_ACCESS",
+    "V84_PREFLIGHT_SCIENTIFIC_EXECUTION",
     "CI_CPU_RUN_ID",
     "CI_CPU_MATRIX_PASS",
     "CI_CPU_LANES",
@@ -2396,6 +2408,8 @@ def source_for_audit(tracked):
         return SOURCE_PHASE03_CI_CPU_MATRIX
     if tracked == "tools/public-audits/phase03_ci_cpu_matrix_dynamic_001.py":
         return SOURCE_PHASE03_CI_CPU_DYNAMIC
+    if tracked == "tools/public-audits/phase03_v84_cpu_readiness_001.py":
+        return SOURCE_PHASE03_V84_PREFLIGHT
     return SOURCE
 
 
