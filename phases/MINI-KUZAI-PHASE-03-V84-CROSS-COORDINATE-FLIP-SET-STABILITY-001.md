@@ -10,7 +10,7 @@ V82 and V83 observed 38 and 34 context-order prediction changes, respectively, o
 
 V84 asks whether the two sets of changed predictions overlap at matched positions, and how robust their overlap is to the numerical decision-boundary threshold. This is a stability study of a teacher-forced diagnostic, **not** a causal attribution, semantics, training result or conversation-quality claim.
 
-The V84 START receipt authorizes protocol preparation and public CPU-only preflight. It does not by itself authorize scientific CPU/GPU execution. This document is not a frozen execution protocol until separately reviewed.
+The verified START-DEV-FLOW V84 receipt authorizes protocol preparation and public CPU-only preflight. It does not by itself authorize scientific CPU/GPU execution. This document is not a frozen execution protocol until separately reviewed.
 
 ## Frozen dependencies
 
