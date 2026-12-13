@@ -18,9 +18,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LANES = {
-    "schema": "test_phase03_reprise_fhc2_integrity_001.py",
-    "evidence": "test_ci_public_evidence_001.py",
-    "safety": "test_ci_public_safety_001.py",
+    "schema": ("test_phase03_reprise_fhc2_integrity_001.py",),
+    "evidence": (
+        "test_ci_public_evidence_001.py",
+        "test_v84_matched_flip_aggregate_001.py",
+    ),
+    "safety": ("test_ci_public_safety_001.py",),
 }
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 
@@ -55,11 +58,13 @@ def run_lane(lane: str, output: str) -> int:
     if lane not in LANES:
         raise RuntimeError("Unreviewed lane")
     loader = unittest.TestLoader()
-    suite = loader.discover(
-        start_dir=str(ROOT / "tests"),
-        pattern=LANES[lane],
-        top_level_dir=str(ROOT / "tests"),
-    )
+    suite = unittest.TestSuite()
+    for pattern in LANES[lane]:
+        suite.addTests(loader.discover(
+            start_dir=str(ROOT / "tests"),
+            pattern=pattern,
+            top_level_dir=str(ROOT / "tests"),
+        ))
     stream = io.StringIO()
     results = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
     if results.testsRun == 0:
