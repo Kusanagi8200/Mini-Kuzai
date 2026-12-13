@@ -209,28 +209,39 @@ class PublicCPUSafetyTests(unittest.TestCase):
             gogit,
         )
 
-    def test_13_v84_readiness_pins_current_implementation_and_protocol(self):
+    def test_13_v84_preserves_prior_readiness_provenance_and_current_pins(self):
         import subprocess
-        source = (
+        historical = (
             ROOT / "tools/public-audits/phase03_v84_cpu_readiness_001.py"
         ).read_text(encoding="utf-8")
-        pinned = {
+        # The already-published preflight is historical evidence. Do not
+        # rewrite its prior controller pin when hardening the runtime gate.
+        self.assertIn(
+            '"5a76022f66c14d33a04105511a177af30390081d"',
+            historical,
+        )
+        current = {
             "tools/v84_matched_flip_set_control.py":
-                "5a76022f66c14d33a04105511a177af30390081d",
+                "caffaad634076f2a9868fe388f745969e0099a1c",
             "tools/v84_matched_flip_aggregate.py":
                 "cc0cdcf08cc83155fc0367bc0847c95bed923cee",
             "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md":
                 "52c6508be57bdc1f940cea04b8494681686705ea",
         }
-        for name, sha in pinned.items():
+        for name, expected in current.items():
             with self.subTest(name=name):
-                path = ROOT / name
                 actual = subprocess.run(
-                    ["git", "hash-object", "--", str(path)],
+                    ["git", "hash-object", "--", str(ROOT / name)],
                     capture_output=True, text=True, check=True,
                 ).stdout.strip()
-                self.assertEqual(actual, sha)
-                self.assertIn(sha, source)
+                self.assertEqual(actual, expected)
+        contract = (
+            ROOT / "tools/v84_permit_transition_contract.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            'SOURCE_SHA = "caffaad634076f2a9868fe388f745969e0099a1c"',
+            contract,
+        )
 
     def test_14_v84_authorization_review_is_explicitly_not_approved(self):
         import json
