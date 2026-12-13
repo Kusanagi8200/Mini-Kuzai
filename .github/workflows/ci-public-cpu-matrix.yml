@@ -8,6 +8,7 @@ on:
       - "tools/ci_public_cpu_matrix.py"
       - "tests/test_ci_public_evidence_001.py"
       - "phases/MINI-KUZAI-PHASE-03-V84-CROSS-COORDINATE-FLIP-SET-STABILITY-001.md"
+      - "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md"
       - "tools/v84_public_flip_set_math.py"
       - "automation/dev-flow/receipts/V84-start.json"
       - "tests/test_ci_public_safety_001.py"
