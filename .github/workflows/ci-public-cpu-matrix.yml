@@ -1,0 +1,86 @@
+name: MINI-KUZAI - Public CPU Matrix
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/ci-public-cpu-matrix.yml"
+      - "tools/ci_public_cpu_matrix.py"
+      - "tests/test_ci_public_evidence_001.py"
+      - "tests/test_ci_public_safety_001.py"
+      - "tests/test_phase03_reprise_fhc2_integrity_001.py"
+      - "tools/gogit_public.py"
+      - "tools/public-audits/phase03_reprise_fhc2_integrity_001.py"
+      - "reports/assistant-results/history/**"
+      - "automation/dev-flow/receipts/V83-final.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mini-kuzai-public-cpu-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu:
+    name: CPU / ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [schema, evidence, safety]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run frozen public CPU-only tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 tools/ci_public_cpu_matrix.py run \
+            --lane "${{ matrix.lane }}" \
+            --output "reports/ci-cpu/${{ matrix.lane }}.json"
+
+      - name: Upload per-lane numeric evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-kuzai-cpu-${{ matrix.lane }}
+          path: reports/ci-cpu/${{ matrix.lane }}.json
+          retention-days: 14
+          if-no-files-found: error
+
+  aggregate:
+    name: Aggregate verified CPU evidence
+    needs: [cpu]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download three CPU lane reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mini-kuzai-cpu-*
+          path: reports/ci-cpu
+          merge-multiple: true
+
+      - name: Validate lane consistency and create public numeric summary
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 tools/ci_public_cpu_matrix.py aggregate \
+            --directory reports/ci-cpu \
+            --output reports/ci-cpu/aggregate.json
+
+      - name: Upload numeric summary for later GOGIT review
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-kuzai-cpu-summary
+          path: reports/ci-cpu/aggregate.json
+          retention-days: 14
+          if-no-files-found: error
