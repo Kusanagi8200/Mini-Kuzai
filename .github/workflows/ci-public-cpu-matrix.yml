@@ -12,6 +12,7 @@ on:
       - "tools/v84_public_flip_set_math.py"
       - "tools/v84_matched_flip_aggregate.py"
       - "tools/v84_matched_flip_set_control.py"
+      - "tools/public-audits/phase03_v84_cpu_readiness_001.py"
       - "tests/test_v84_matched_flip_aggregate_001.py"
       - "automation/dev-flow/receipts/V84-start.json"
       - "tests/test_ci_public_safety_001.py"
