@@ -102,6 +102,15 @@ def verify_execution_gate() -> None:
     }
     if permit != expected:
         raise RuntimeError("V84 execution permit failed exact validation")
+
+    # A valid permit file alone is not operator authorization.
+    # The independent committed approval receipt is mandatory at runtime,
+    # not just for GitHub Actions static checks. This check reads only Git
+    # metadata and public JSON, before any checkpoint/model access.
+    from v84_permit_transition_contract import inspect as inspect_approval
+    if inspect_approval(ROOT) != "APPROVED_REVIEWED":
+        raise RuntimeError("V84 separately reviewed operator approval missing")
+
     if blob(PROTOCOL) != PROTOCOL_BLOB:
         raise RuntimeError("V84 protocol fingerprint mismatch")
     for path, expected_blob in PINNED.items():
