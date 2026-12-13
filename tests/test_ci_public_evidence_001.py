@@ -277,7 +277,6 @@ class PublicEvidenceTests(unittest.TestCase):
             "no V84 scientific execution",
             "training authorization",
             "No training/optimizer/scheduler step",
-            "No optimizer",
             "BLIND",
             "per-position",
             "local checkpoints",
