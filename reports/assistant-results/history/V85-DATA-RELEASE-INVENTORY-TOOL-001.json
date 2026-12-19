@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V85-DATA-RELEASE-INVENTORY-TOOL-001",
+  "step_status": "PASS",
+  "status": "SYNTHETIC_TOOL_SELF_TEST_ONLY",
+  "source_commit": "fc5c783e5483624925e7dbb7ef437a9d04e6fc72",
+  "producer": "tools/v85_release_inventory.py",
+  "producer_git_blob_sha": "b89f5a7a137d04080a0768e4849dabdf24b30ede",
+  "run_id": 50482616109,
+  "job_id": 155767757713,
+  "metrics": {
+    "V85_RELEASE_INVENTORY_TOOL_SELF_TEST_PASS": 1,
+    "FHC2_INVENTORY_EXECUTED": 0,
+    "DATA_RELEASE_AUTHORIZED": 0,
+    "TRAINING_STARTED": 0,
+    "TRAINING_AUTHORIZED": 0,
+    "SCIENTIFIC_EXECUTION": 0,
+    "V85_BLIND_ACCESS": 0
+  },
+  "private_conversation_data_included": false,
+  "next_action": "FHC2_LOCAL_CANDIDATE_INVENTORY"
+}
