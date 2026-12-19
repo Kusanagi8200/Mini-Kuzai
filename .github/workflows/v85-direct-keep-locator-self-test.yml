@@ -1,0 +1,31 @@
+name: V85 private locator extraction synthetic self-test
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - ".github/workflows/v85-direct-keep-locator-self-test.yml"
+      - "tools/v85_direct_keep_locator_gogit.py"
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_direct_keep_locator_gogit.py
+      - name: Synthetic locator guard tests only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e data
+          python3 tools/v85_direct_keep_locator_gogit.py --self-test
