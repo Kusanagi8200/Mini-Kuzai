@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "step_id": "V85-VALIDATION-EVIDENCE-PREFLIGHT-001",
+  "step_status": "PASS",
+  "source_commit": "6da397e57bfdc46fc533cfd57b65b13e07697729",
+  "run_id": 50498765039,
+  "metrics": {
+    "HOSTED_REPLICAS_PASS": 2,
+    "VALIDATION_METADATA_PINS": 19,
+    "VALIDATION_HISTORICAL_RECEIPTS": 18,
+    "TRAINING_STARTED": 0,
+    "BLIND_ACCESS": 0,
+    "SCIENTIFIC_EXECUTION": 0
+  },
+  "next_action": "REVIEW_EXECUTION_GATE_AND_FREEZE"
+}

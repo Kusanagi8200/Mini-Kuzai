@@ -1,0 +1,114 @@
+name: V85 scientific execution
+on:
+  push:
+    branches: [research/v85-hosted-transform-20261219]
+    paths: ['config/v85-execution-authorization-001.json']
+permissions:
+  contents: read
+jobs:
+  scientific:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    env:
+      PYTHONPATH: .:tools
+      V85_REPLICA: ${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /mini_kuzai/__init__.py
+            /mini_kuzai/tokenizer_v56.py
+            /mini_kuzai/phase03_conversation.py
+            /mini_kuzai/phase03_segmentation.py
+            /mini_kuzai/phase03_v62_trainer.py
+            /tools/v85_cpu_adapter.py
+            /tools/v85_controlled_cpu_preflight.py
+            /tools/v85_synthetic_mask_reference.py
+            /tools/v85_scientific_mask_core.py
+            /tools/v85_scientific_controlled_loader.py
+            /tools/v85_scientific_external_loader.py
+            /tools/v85_scientific_runner.py
+            /tools/v85_hosted_locator_check.py
+            /tools/v85_hosted_normalization_check.py
+            /config/v85-controlled-cpu-allowlist.json
+            /config/v85-cpu-tensor-requirements.txt
+            /config/v85-hosted-locator-requirements.txt
+            /reviews/smoltalk-v62-training-authorization/TRAINING-FREEZE-001.json
+            /reviews/smoltalk-v59-final-mix-policy/direct-keep-001.json
+            /reports/assistant-results/history/V85-DIRECT-KEEP-LOCATOR-INVENTORY-001.json
+            /reports/assistant-results/history/V85-HOSTED-NORMALIZATION-CHECK-001.json
+            /reports/assistant-results/history/V85-CONTROLLED-CPU-PREFLIGHT-001.json
+            /reports/assistant-results/history/V85-EXTERNAL-PROVENANCE-METADATA-001.json
+            /reports/assistant-results/history/V85-EXTERNAL-RAW-TRAIN-INTEGRITY-001.json
+            /reports/assistant-results/history/V85-EXTERNAL-DIRECT-KEEP-METADATA-001.json
+            /reports/assistant-results/history/V85-HOSTED-NORMALIZATION-TRANSPORT-001.json
+            /reviews/smoltalk-v59-final-mix-freeze-authorization/FINAL-MIX-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B01-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B02-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B03-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B04-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B05-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B06-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B07-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B08-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B09-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B10-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B11-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B12-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B13-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B14-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B15-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B16-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B17-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B18-VALIDATION-FREEZE-001.json
+            /tools/v85_execution_gate.py
+            /tools/v85_scientific_stage.py
+            /config/v85-execution-authorization-001.json
+            /automation/dev-flow/requests/V85-start.json
+            /automation/dev-flow/receipts/V85-start.json
+            /.github/workflows/v85-scientific-execution.yml
+      - name: Verify authorization before staging
+        run: |
+          set -euo pipefail
+          python3 -c 'from tools.v85_execution_gate import verify_start; verify_start(); import json; from tools import v85_controlled_cpu_preflight as p; a=json.loads(p.regular_bytes("config/v85-execution-authorization-001.json")); p.require(a["status"]=="AUTHORIZED_HOSTED_SCIENTIFIC_ONLY","AUTH"); [p.require(p.blob_sha(p.regular_bytes(k))==v,"PIN") for k,v in a["git_blob_pins"].items()]'
+      - name: Stage pinned TRAIN shards
+        run: python3 tools/v85_scientific_stage.py "$RUNNER_TEMP/v85-shards"
+      - name: Expand exact controlled and validation evidence allowlist
+        run: |
+          set -euo pipefail
+          git sparse-checkout add '/data/phase-03/manifests/validation-batch-b01-v0.2-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b02-v0.3-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b03-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b04-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b05-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b06-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b07-v0.2-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b08-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b09-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b10-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b11-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b12-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b13-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b14-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b15-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b16-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b17-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b18-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-master-v54.json' '/data/phase-03/train/train-pilot-v0.2.jsonl' '/data/phase-03/train/train-batch-b01-v0.2.jsonl' '/data/phase-03/train/train-batch-b02-v0.2.jsonl' '/data/phase-03/train/train-batch-b03-v0.2.jsonl' '/data/phase-03/train/train-batch-b04-v0.2.jsonl' '/data/phase-03/train/train-batch-b05-v0.2.jsonl' '/data/phase-03/train/train-batch-b06-v0.2.jsonl' '/data/phase-03/train/train-batch-b07-v0.2.jsonl' '/data/phase-03/train/train-batch-b08-v0.5.jsonl' '/data/phase-03/train/train-batch-b09-v0.2.jsonl' '/data/phase-03/train/train-batch-b10-v0.2.jsonl' '/data/phase-03/train/train-batch-b11-v0.2.jsonl' '/data/phase-03/train/train-batch-b12-v0.3.jsonl' '/data/phase-03/train/train-batch-b13-v0.2.jsonl' '/data/phase-03/train/train-batch-b14-v0.2.jsonl' '/data/phase-03/train/train-batch-b15-v0.2.jsonl' '/data/phase-03/train/train-batch-b16-v0.2.jsonl' '/data/phase-03/train/train-batch-b17-v0.2.jsonl' '/data/phase-03/train/train-batch-b18-v0.2.jsonl' '/data/phase-03/validation/validation-batch-b01-v0.2.jsonl' '/data/phase-03/validation/validation-batch-b02-v0.3.jsonl' '/data/phase-03/validation/validation-batch-b03-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b04-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b05-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b06-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b07-v0.2.jsonl' '/data/phase-03/validation/validation-batch-b08-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b09-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b10-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b11-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b12-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b13-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b14-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b15-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b16-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b17-v0.1.jsonl' '/data/phase-03/validation/validation-batch-b18-v0.1.jsonl' '/data/phase-03/tokenizers/tokenizer-v56-final.json'
+      - name: Install locked CPU dependencies
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:2]==(3,12)'
+          python3 -m venv "$RUNNER_TEMP/v85"
+          "$RUNNER_TEMP/v85/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -r config/v85-cpu-tensor-requirements.txt
+          "$RUNNER_TEMP/v85/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r config/v85-hosted-locator-requirements.txt
+          "$RUNNER_TEMP/v85/bin/python" -m pip check
+      - name: Compute aggregate scientific result
+        env:
+          V85_LOCATOR_MANIFEST: ${{ secrets.V85_LOCATOR_MANIFEST }}
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/v85-result"
+          "$RUNNER_TEMP/v85/bin/python" tools/v85_scientific_runner.py "$RUNNER_TEMP/v85-shards" "$RUNNER_TEMP/v85-result/result.json"
+      - name: Cleanup raw shards
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/v85-shards"
+          test ! -e "$RUNNER_TEMP/v85-shards"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: success()
+        with:
+          name: v85-aggregate-${{ matrix.replica }}
+          path: |
+            ${{ runner.temp }}/v85-result/result.json
+            ${{ runner.temp }}/v85-result/result.json.sha256
+          if-no-files-found: error
+          retention-days: 7
