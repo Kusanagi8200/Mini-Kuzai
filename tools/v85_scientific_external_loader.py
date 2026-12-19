@@ -61,4 +61,4 @@ def load(directory, manifest, tokenizer, validation_texts, stream_ids):
                 tokens+=len(ids)
             pre.require(cursor==len(messages)//2,"EXTERNAL_PAIR_COVERAGE")
         pre.require(len(records)-before==nsegments and tokens==ntokens,"EXTERNAL_STREAM_TOTAL")
-    return records
+    return records, {ident:{"messages":messages} for ident,messages in selected.items()}
