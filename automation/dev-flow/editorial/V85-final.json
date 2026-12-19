@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "step": "V85",
+  "report": "reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json",
+  "report_sha256": "faeb95c7019f4454d3cd7eb4dc3814d59fa09f2a57212ec4e2aa1aeabe6308c8",
+  "evidence": {
+    "V85_CONTROLLED_TRAIN_RECORDS": 107,
+    "V85_CONTROLLED_VALIDATION_RECORDS": 36,
+    "V85_CONTROLLED_HOSTED_RUNS": 2,
+    "V85_EXTERNAL_NORMALIZATION_HASH_MATCH": 165,
+    "V85_EXTERNAL_TRAIN_SHARD_HASH_MATCH": 4,
+    "V85_RUNTIME_PINS_VERIFIED": 18,
+    "V85_SYNTHETIC_CONVERSATIONS": 272,
+    "V85_SYNTHETIC_SEGMENTS": 345,
+    "V85_HOSTED_SYNTHETIC_JOBS_VERIFIED": 4,
+    "V85_HOSTED_INTEGRATION_JOBS_PASS": 2,
+    "V85_SCIENTIFIC_EXECUTION": 0
+  },
+  "timeline": {
+    "duration_seconds": 60,
+    "segments": [
+      {
+        "duration_seconds": 12,
+        "badge": "V85 TECHNICAL FINAL",
+        "headline": "Engineering milestone closed",
+        "body": "Scientific execution deferred. V84 remains the latest scientific step."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "CONTROLLED PREFLIGHT",
+        "headline": "107 train / 36 validation records",
+        "body": "Two hosted CPU runs verified controlled engineering checks."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "NORMALIZATION",
+        "headline": "165 hashes matched",
+        "body": "Four train shard hashes matched; 18 runtime pins verified."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "SYNTHETIC ONLY",
+        "headline": "272 conversations / 345 segments",
+        "body": "Four synthetic jobs and two integration jobs verified."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "RESEARCH PAUSED",
+        "headline": "No scientific execution",
+        "body": "No full real-corpus comparison, training, or BLIND access."
+      }
+    ]
+  },
+  "narration": "Mini Kuzai version eighty five closes an engineering milestone, not a scientific experiment. Two hosted CPU runs verified controlled checks on one hundred seven training records and thirty six validation records. The historical normalization recipe matched one hundred sixty five hashes and four training shard hashes. Eighteen runtime pins were verified. Synthetic tests covered two hundred seventy two invented conversations and three hundred forty five segments. Four synthetic jobs and two integration jobs passed verification. Full scientific execution was deferred; the real corpus comparison was not executed. No training was started and no blind data was accessed. Version eighty four remains our latest completed scientific step. Research is paused at this technical milestone.",
+  "youtube": {
+    "title": "MINI-KUZAI V85 | Technical FINAL — Scientific Execution Deferred",
+    "description": "V85 closes the verified engineering milestone only. Controlled CPU checks: 107 TRAIN and 36 VALIDATION records in two hosted runs. Historical normalization: 165 matching hashes and four matching TRAIN shard hashes; 18 runtime pins verified. Synthetic-only traversal: 272 invented conversations, 345 segments, four verified synthetic jobs and two passing integration jobs. Scientific execution: not executed. No full real-corpus comparison, training, or BLIND access. V84 remains the latest completed scientific step. Research is paused.\n\nPublic technical evidence: https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json\n\nBUILD LOCAL. KEEP CONTROL. OWN THE STACK.",
+    "tags": [
+      "Mini-Kuzai",
+      "KUZAI",
+      "LLM",
+      "AI research",
+      "Engineering",
+      "Open source",
+      "Technical milestone"
+    ],
+    "publication_mode": "public"
+  },
+  "linkedin": {
+    "title": "Mini-Kuzai V85 // Engineering milestone",
+    "text": "Mini-Kuzai V85 is closed at a technical milestone, not as a completed scientific experiment.\n\nThe hosted CPU preflight covered 107 controlled TRAIN records and 36 VALIDATION records across two runs. Historical normalization matched 165 hashes and four TRAIN shard hashes; 18 runtime pins were verified. The full synthetic traversal covered 272 invented conversations and 345 segments, with four synthetic jobs verified and two integration jobs passing.\n\nScientific execution: not executed. The full real-corpus comparison remains deferred. No training or BLIND access took place. V84 remains the latest completed scientific step, and research is paused at V85.\n\nTechnical evidence: https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json\n\nBUILD LOCAL. KEEP CONTROL. OWN THE STACK."
+  }
+}
