@@ -88,7 +88,7 @@ def historical_boundary_index(tokenizer, controlled_rows, external_rows, freeze)
     nodes=[n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name in names]
     require(len(nodes)==3 and {n.name for n in nodes}==names,"AST_FUNCTIONS")
     env=dict(CONV=conv,SEG=seg,CONTEXT_LENGTH=2048,BOS_ID=1,EOS_ID=2,
-             TRAIN_NAMES=list(controlled_rows),TRAIN_DIR=Path("/virtual-train"),
+             TRAIN_NAMES=["train-pilot-v0.2.jsonl"]+["train-batch-b%02d-%s.jsonl"%(n,{8:"v0.5",12:"v0.3"}.get(n,"v0.2")) for n in range(1,19)],TRAIN_DIR=Path("/virtual-train"),
              read_jsonl=lambda p:controlled_rows[p.name],
              load_tokenizer=lambda:tokenizer,_load_public_pool=lambda:external_rows)
     exec(compile(ast.Module(body=nodes,type_ignores=[]),"<pinned-boundary-index>","exec"),env)
