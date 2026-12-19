@@ -8,8 +8,10 @@ import v85_hosted_locator_check as locator
 
 def stage(directory):
     locator.require(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted","HOSTED_ONLY")
-    locator.require(os.environ.get("GITHUB_REF")=="refs/heads/research/v85-hosted-transform-20261219","REF")
+    locator.require(os.environ.get("GITHUB_REF")=="refs/heads/main","REF")
     locator.require(not Path("data").exists() and locator.SECRET not in os.environ,"STAGING_SCOPE")
+    from v85_execution_gate import verify_execution_authorization
+    verify_execution_authorization()
     directory.mkdir(mode=0o700, exist_ok=False)
     opener=urllib.request.build_opener(locator.Redirect())
     for name,(size,sha) in locator.SHARDS.items():
