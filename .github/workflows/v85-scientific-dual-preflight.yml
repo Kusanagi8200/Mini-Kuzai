@@ -33,7 +33,6 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /mini_kuzai/__init__.py
             /mini_kuzai/tokenizer_v56.py
             /mini_kuzai/phase03_conversation.py
             /mini_kuzai/phase03_segmentation.py
@@ -81,6 +80,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e data
+          test ! -e mini_kuzai/__init__.py
           python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
           python3 -m venv "$RUNNER_TEMP/v85"
           "$RUNNER_TEMP/v85/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -r config/v85-cpu-tensor-requirements.txt

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V85-RUNTIME-FREEZE-REVIEW-001",
+  "step_status": "PASS",
+  "status": "HOSTED_SYNTHETIC_ENGINEERING_EVIDENCE_ONLY_EXECUTION_BLOCKED",
+  "evidence_origin": "GITHUB_HOSTED_ACTIONS_JOB_LOGS_VERIFIED",
+  "source_commit": "757eac6f88d030a6238a5ab2574f9fab0c7043a8",
+  "source_candidate_blob": "0298e6d1634a3c9abc4a84b44a7ca447d9fb7897",
+  "rights_review_blob": "59887f73380defffba22395fa5376c39088e8b88",
+  "run_id": 50501827625,
+  "pr_run_id": 50501831342,
+  "dual_integration_pr_run_id": 50501831361,
+  "prior_failed_run_id": 50501641858,
+  "prior_failure": "Sparse checkout included model package initializer; corrected and re-pinned workflows.",
+  "job_ids": [
+    155826685186,
+    155826685386,
+    155826697210,
+    155826697439
+  ],
+  "metrics": {
+    "RUNTIME_PINS_VERIFIED": 18,
+    "SYNTHETIC_HISTORICAL_TRAVERSAL_PASS": 1,
+    "SYNTHETIC_CONVERSATIONS": 272,
+    "SYNTHETIC_SEGMENTS": 345,
+    "SYNTHETIC_TERMINAL_BOUNDARIES": 345,
+    "SYNTHETIC_INTERMEDIATE_BOUNDARIES": 159,
+    "HOSTED_SYNTHETIC_JOBS_VERIFIED": 4,
+    "HOSTED_INTEGRATION_JOBS_PASS": 2,
+    "EXTERNAL_RIGHTS_CLEARED": 0,
+    "PRIVACY_REVIEW_CLEARED": 0,
+    "SCIENTIFIC_EXECUTION": 0,
+    "TRAINING_STARTED": 0,
+    "TRAINING_AUTHORIZED": 0,
+    "BLIND_ACCESS": 0,
+    "RAW_DATA_RELEASE_AUTHORIZED": 0
+  },
+  "private_conversation_data_included": false,
+  "limitations": [
+    "Synthetic structural cardinalities only: not historical token-count measurement or scientific corpus parity.",
+    "Public metadata rights review is not clearance. Full selected-record and full shard rights/privacy evidence unresolved.",
+    "This is a hosted engineering history receipt; the latest scientific GOGIT pointer remains unchanged."
+  ],
+  "next_action": "OBTAIN_EXACT_SOURCE_RIGHTS_AND_PRIVACY_EVIDENCE_OR_SELECT_NEW_PROTOCOL"
+}

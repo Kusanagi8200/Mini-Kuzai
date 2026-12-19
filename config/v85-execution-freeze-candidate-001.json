@@ -10,10 +10,10 @@
     "tools/v85_synthetic_mask_reference.py": "3d5218250de4ba5c09261c99e9be31b089468b76",
     "config/v85-cpu-tensor-requirements.txt": "be056563e6427331f6e4e12a750e50e6d88e1e6d",
     "config/v85-hosted-locator-requirements.txt": "2ab7525cf2761f15d1fac1b3367d19a5e754a3da",
-    ".github/workflows/v85-scientific-dual-preflight.yml": "6e83fd46a2f930ca3f1a898e5ff5e72751fc5e88",
+    ".github/workflows/v85-scientific-dual-preflight.yml": "ead52705561e29c93f417701d0400ff42a99273d",
     "tools/v85_execution_gate.py": "d6bb041c6315ec7ab4e9a3a2e710fddcc2aa0089",
     "tools/v85_scientific_stage.py": "371392d4a4d11674d3539107fa8755b2eab11a70",
-    ".github/workflows/v85-scientific-execution.yml": "419274626997e1cd76b0cf07dc136c2e0b7d3e24",
+    ".github/workflows/v85-scientific-execution.yml": "7d844a5b5af0830417e4189c119f4d0e53b161ef",
     "tools/v85_hosted_locator_check.py": "5621762e2dc2877220fc8b2873a9473b6d12ed80",
     "tools/v85_hosted_normalization_check.py": "0aaf87556ae19943307fcdd86fb700a736ac88f3",
     "tools/v85_controlled_cpu_preflight.py": "e7d40e54513836f1e9db2c9a4eac6a26cfb698d1",
@@ -34,17 +34,28 @@
     "data_cache": false
   },
   "pending": [
-    "Review final PR CI and merge to main",
-    "Document external rights and privacy review for the exact 165 selected records and full TRAIN shard staging",
-    "Create explicit scientific execution authorization only after rights/privacy clearance",
+    "Obtain exact upstream rights and privacy evidence for the 165 selected records and staging all four TRAIN shards, or explicitly approve a separate protocol",
+    "Explicit scientific execution authorization only after rights/privacy clearance",
     "Provision temporary locator secret only for authorized run"
   ],
-  "next_action": "REVIEW_EXTERNAL_RIGHTS_AND_FREEZE_REVIEWED_RUNTIME",
+  "next_action": "OBTAIN_EXACT_SOURCE_RIGHTS_AND_PRIVACY_EVIDENCE_OR_SELECT_NEW_PROTOCOL",
   "synthetic_run": 50499136958,
   "integration_source_commit": "bca7acfa5dab89ed1bfc50e360423df4f13a90b3",
   "start_receipt": {
     "status": "PUBLISHED",
     "git_blob": "392bc3165ceda8e5b3b680d934d201eeaf79f567",
     "discussion": 38
+  },
+  "runtime_revalidation_status": "REVIEWED_PIN_SET_PASS_SYNTHETIC_ONLY",
+  "runtime_review": {
+    "source_commit": "757eac6f88d030a6238a5ab2574f9fab0c7043a8",
+    "hosted_run": 50501827625,
+    "pull_request_run": 50501831342,
+    "dual_integration_pull_request_run": 50501831361,
+    "history": "reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json",
+    "rights_review": "config/v85-external-rights-review-001.json",
+    "external_rights_cleared": false,
+    "privacy_review_cleared": false,
+    "scientific_execution_authorized": false
   }
 }
