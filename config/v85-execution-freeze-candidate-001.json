@@ -1,23 +1,26 @@
 {
   "schema_version": 1,
   "status": "CANDIDATE_NOT_EXECUTION_AUTHORIZATION",
-  "integration_run": 50499136939,
+  "integration_run": 50500705687,
   "git_blob_pins": {
-    "tools/v85_scientific_runner.py": "7552d0c2b9d2a6fe041d139c3013165f39b081bc",
+    "tools/v85_scientific_runner.py": "8dadf5bf25581de4fb215bcb5d2f568bea0e58a7",
     "tools/v85_scientific_mask_core.py": "b0e8ae3ec2349b1813c6b957cf09a64458eebfe3",
-    "tools/v85_scientific_controlled_loader.py": "fccad7977ed7844ea3c8733cd93d33101bac73c5",
+    "tools/v85_scientific_controlled_loader.py": "c9c95e7a3629f429f47dd89613719551b062b838",
     "tools/v85_scientific_external_loader.py": "5609e5ca03c4721c24006392df1d4162c4c2ad9f",
     "tools/v85_synthetic_mask_reference.py": "3d5218250de4ba5c09261c99e9be31b089468b76",
     "config/v85-cpu-tensor-requirements.txt": "be056563e6427331f6e4e12a750e50e6d88e1e6d",
     "config/v85-hosted-locator-requirements.txt": "2ab7525cf2761f15d1fac1b3367d19a5e754a3da",
-    ".github/workflows/v85-scientific-dual-preflight.yml": "8296fd924fd3504781a8c6e10355c708f7f81d06",
-    "tools/v85_execution_gate.py": "1590f2b43174a4e985c7462ab58873970fa0e7b8",
-    "tools/v85_scientific_stage.py": "413bb06e4cf6ca0391e3eb6ad68b3cdb20aaac32",
-    ".github/workflows/v85-scientific-execution.yml": "3101fc396cbb560c9959c52dddff3e391e9006f7",
+    ".github/workflows/v85-scientific-dual-preflight.yml": "6e83fd46a2f930ca3f1a898e5ff5e72751fc5e88",
+    "tools/v85_execution_gate.py": "d6bb041c6315ec7ab4e9a3a2e710fddcc2aa0089",
+    "tools/v85_scientific_stage.py": "371392d4a4d11674d3539107fa8755b2eab11a70",
+    ".github/workflows/v85-scientific-execution.yml": "419274626997e1cd76b0cf07dc136c2e0b7d3e24",
     "tools/v85_hosted_locator_check.py": "5621762e2dc2877220fc8b2873a9473b6d12ed80",
     "tools/v85_hosted_normalization_check.py": "0aaf87556ae19943307fcdd86fb700a736ac88f3",
     "tools/v85_controlled_cpu_preflight.py": "e7d40e54513836f1e9db2c9a4eac6a26cfb698d1",
-    "tools/v85_cpu_adapter.py": "13894f4c11a7a38a687ac9bc9502be86e68c2930"
+    "tools/v85_cpu_adapter.py": "13894f4c11a7a38a687ac9bc9502be86e68c2930",
+    "tests/test_v85_cpu_adapter.py": "b18995b074814e0688243820078ad2b4478d4c4f",
+    ".github/workflows/v85-cpu-adapter.yml": "cdffd783165aebf0f968f1c8cf974dab47ea5b2c",
+    "config/v85-scientific-design-freeze-001.json": "b494fcb9bb8d8a53ce8618344faed0ef555c2f77"
   },
   "scope": "PUBLIC_OPEN_SOURCE_NONCOMMERCIAL_RESEARCH",
   "external_rights_uncertainty": "Documented; no blanket third-party license clearance claimed",
@@ -31,10 +34,17 @@
     "data_cache": false
   },
   "pending": [
-    "Verify START receipt on execution branch",
-    "Provision temporary locator secret",
-    "Validate full execution workflow before authorization"
+    "Review final PR CI and merge to main",
+    "Document external rights and privacy review for the exact 165 selected records and full TRAIN shard staging",
+    "Create explicit scientific execution authorization only after rights/privacy clearance",
+    "Provision temporary locator secret only for authorized run"
   ],
-  "next_action": "PREPARE_START_AND_EXECUTION_AUTHORIZATION",
-  "synthetic_run": 50499136958
+  "next_action": "REVIEW_EXTERNAL_RIGHTS_AND_FREEZE_REVIEWED_RUNTIME",
+  "synthetic_run": 50499136958,
+  "integration_source_commit": "bca7acfa5dab89ed1bfc50e360423df4f13a90b3",
+  "start_receipt": {
+    "status": "PUBLISHED",
+    "git_blob": "392bc3165ceda8e5b3b680d934d201eeaf79f567",
+    "discussion": 38
+  }
 }
