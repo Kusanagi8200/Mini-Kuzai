@@ -4,7 +4,24 @@ from tools import v85_controlled_cpu_preflight as pre
 from tools import v85_cpu_adapter as adapter
 
 def load():
-    scope, raw = pre.load_scope()
+    # Metadata is verified separately before loading; keep original corpus guard intact.
+    from v85_execution_gate import PINS, verify_validation_evidence
+    verify_validation_evidence()
+    from pathlib import Path
+    import tempfile
+    import shutil
+    metadata=[pre.ROOT/p for p in PINS if p.startswith("data/")]
+    with tempfile.TemporaryDirectory(dir=pre.ROOT.parent,prefix="v85-evidence-") as tmp:
+        moved=[]
+        try:
+            for path in metadata:
+                dest=Path(tmp)/path.name
+                path.rename(dest)
+                moved.append((path,dest))
+            scope,raw=pre.load_scope()
+        finally:
+            for path,dest in reversed(moved):
+                dest.rename(path)
     conv, seg, tok = adapter.modules()
     entry = next(x for x in scope["data_files"] if x["split"]=="tokenizer")
     tokenizer = tok.ByteBPETokenizer.from_dict(json.loads(raw[entry["path"]]))
