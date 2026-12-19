@@ -1,6 +1,8 @@
 """V85 in-memory comparison core. No corpus loader or scientific entrypoint."""
 from types import SimpleNamespace
 import unittest
+import ast
+from pathlib import Path
 import torch
 from v85_synthetic_mask_reference import reference, independent
 
@@ -24,7 +26,7 @@ def independent_offsets(tokenizer, messages, ids):
     require(len(positions)==len(offsets),"BOUNDARY_ALIGNMENT")
     return tuple(positions)
 
-def compare(tokenizer, records):
+def compare(tokenizer, records, historical_index=None):
     ref = reference()
     segments, index = [], {}
     for stream,source_id,segment_index,messages,ids in records:
@@ -36,6 +38,8 @@ def compare(tokenizer, records):
         index[key] = offsets
         segments.append(SimpleNamespace(stream=stream,source_id=source_id,segment_index=segment_index,token_ids=ids,exposure_tokens=len(ids)))
     require(bool(segments),"EMPTY_STREAM")
+    if historical_index is not None:
+        require(list(index.items())==list(historical_index.items()),"HISTORICAL_INDEX_PARITY")
     results = []
     for size in (1,8):
         exposure=predicted=terminal=intermediate=0
@@ -72,3 +76,22 @@ class Tests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+def historical_boundary_index(tokenizer, controlled_rows, external_rows, freeze):
+    """Run pinned historical traversal with strictly in-memory data providers."""
+    from tools import v85_controlled_cpu_preflight as pre
+    from tools import v85_cpu_adapter as adapter
+    raw=pre.regular_bytes("mini_kuzai/phase03_v62_trainer.py")
+    require(pre.blob_sha(raw)=="d16da9eea359e5af50335e5b7d0745094ce9585b","TRAINER_PIN")
+    conv,seg,_=adapter.modules()
+    names={"encode_messages","_intermediate_boundary_indices","build_boundary_index"}
+    nodes=[n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name in names]
+    require(len(nodes)==3 and {n.name for n in nodes}==names,"AST_FUNCTIONS")
+    env=dict(CONV=conv,SEG=seg,CONTEXT_LENGTH=2048,BOS_ID=1,EOS_ID=2,
+             TRAIN_NAMES=list(controlled_rows),TRAIN_DIR=Path("/virtual-train"),
+             read_jsonl=lambda p:controlled_rows[p.name],
+             load_tokenizer=lambda:tokenizer,_load_public_pool=lambda:external_rows)
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),"<pinned-boundary-index>","exec"),env)
+    index,metrics=env["build_boundary_index"](freeze)
+    require(metrics=={"segments":345,"terminal_boundaries":345,"intermediate_boundaries":159},"HISTORICAL_INDEX_TOTALS")
+    return index
