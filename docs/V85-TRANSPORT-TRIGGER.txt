@@ -1,0 +1,1 @@
+V85 synthetic transport smoke test after operator secret setup.
