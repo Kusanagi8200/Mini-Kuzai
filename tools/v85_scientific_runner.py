@@ -16,16 +16,19 @@ def run(directory, output):
 def compute(directory, manifest):
     from v85_scientific_controlled_loader import load as controlled
     from v85_scientific_external_loader import load as external
-    from v85_scientific_mask_core import compare
+    from v85_scientific_mask_core import compare, historical_boundary_index
     raw=pre.regular_bytes("reviews/smoltalk-v62-training-authorization/TRAINING-FREEZE-001.json")
     pre.require(pre.blob_sha(raw)=="de55e6f71c48202d908423833c0ef5f4471ca00e","V62_FREEZE_PIN")
-    streams=json.loads(raw)["public_direct_keep"]["streams"]
+    freeze=json.loads(raw)
+    streams=freeze["public_direct_keep"]["streams"]
     order=("PERSONA_CORE","GENERAL_SUPPORT","LEGACY_STRUCTURED_KEEP")
     ids={s:streams[s]["source_shas"] for s in order}
-    tokenizer,records,validation_texts=controlled()
-    train=records["train"]+external(directory,manifest,tokenizer,validation_texts,ids)
+    tokenizer,records,validation_texts,controlled_rows=controlled()
+    external_records,external_rows=external(directory,manifest,tokenizer,validation_texts,ids)
+    train=records["train"]+external_records
+    historical_index=historical_boundary_index(tokenizer,controlled_rows,external_rows,freeze)
     pre.require(len(train)==345 and len({(r[0],r[1]) for r in train})==272,"TRAIN_CARDINALITY")
-    exposure,predicted,terminal,intermediate=compare(tokenizer,train)
+    exposure,predicted,terminal,intermediate=compare(tokenizer,train,historical_index)
     pre.require((exposure,predicted,terminal,intermediate)==(295416,295071,345,159),"HISTORICAL_TOTALS")
     validation=records["validation"]
     val_tokens=sum(len(r[4]) for r in validation)
