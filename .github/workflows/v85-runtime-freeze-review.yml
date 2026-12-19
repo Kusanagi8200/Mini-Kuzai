@@ -1,0 +1,88 @@
+name: V85 runtime freeze review (synthetic only)
+on:
+  push:
+    branches: [review/v85-external-rights-and-runtime-20261219]
+    paths:
+      - '.github/workflows/v85-runtime-freeze-review.yml'
+      - 'tests/test_v85_full_synthetic_traversal.py'
+      - 'config/v85-external-rights-review-001.json'
+      - 'config/v85-execution-freeze-candidate-001.json'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/v85-runtime-freeze-review.yml'
+      - 'tests/test_v85_full_synthetic_traversal.py'
+      - 'config/v85-external-rights-review-001.json'
+      - 'config/v85-execution-freeze-candidate-001.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    env:
+      PYTHONPATH: .:tools
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_scientific_runner.py
+            /tools/v85_scientific_mask_core.py
+            /tools/v85_scientific_controlled_loader.py
+            /tools/v85_scientific_external_loader.py
+            /tools/v85_synthetic_mask_reference.py
+            /config/v85-cpu-tensor-requirements.txt
+            /config/v85-hosted-locator-requirements.txt
+            /.github/workflows/v85-scientific-dual-preflight.yml
+            /tools/v85_execution_gate.py
+            /tools/v85_scientific_stage.py
+            /.github/workflows/v85-scientific-execution.yml
+            /tools/v85_hosted_locator_check.py
+            /tools/v85_hosted_normalization_check.py
+            /tools/v85_controlled_cpu_preflight.py
+            /tools/v85_cpu_adapter.py
+            /tests/test_v85_cpu_adapter.py
+            /.github/workflows/v85-cpu-adapter.yml
+            /config/v85-scientific-design-freeze-001.json
+            /config/v85-execution-freeze-candidate-001.json
+            /config/v85-external-rights-review-001.json
+            /config/v85-execution-authorization-001.json
+            /tests/test_v85_full_synthetic_traversal.py
+            /tests/test_v85_scientific_execution_gate.py
+            /.github/workflows/v85-runtime-freeze-review.yml
+            /mini_kuzai/__init__.py
+            /mini_kuzai/tokenizer_v56.py
+            /mini_kuzai/phase03_conversation.py
+            /mini_kuzai/phase03_segmentation.py
+            /mini_kuzai/phase03_v62_trainer.py
+            /automation/dev-flow/requests/V85-start.json
+            /automation/dev-flow/receipts/V85-start.json
+      - name: Verify blocked review and candidate pins
+        run: |
+          set -euo pipefail
+          test ! -e data
+          test ! -e config/v85-execution-authorization-001.json
+          test -z "$(git ls-tree -r --name-only HEAD -- config/v85-execution-authorization-001.json)"
+          python3 -c 'import json; import v85_execution_gate as g; from tools import v85_controlled_cpu_preflight as p; g.verify_start(); c=json.loads(p.regular_bytes("config/v85-execution-freeze-candidate-001.json")); d=json.loads(p.regular_bytes(g.DESIGN)); r=json.loads(p.regular_bytes(g.RIGHTS_EVIDENCE)); assert c["status"]=="CANDIDATE_NOT_EXECUTION_AUTHORIZATION"; assert set(c["git_blob_pins"])==g.REQUIRED_RUNTIME_PINS; assert all(p.blob_sha(p.regular_bytes(k))==v for k,v in c["git_blob_pins"].items()); assert r["status"]=="REVIEW_COMPLETE_CLEARANCE_NOT_ESTABLISHED"; assert r["selected_ids_sha256"]==d["external"]["selected_ids_sha256"] and r["data_revision"]==d["external"]["data_revision"] and r["source_label_counts"]==d["external"]["source_labels"] and sum(r["source_label_counts"].values())==r["selected_records"]==165; assert all(r[k] is False for k in ("external_rights_cleared","privacy_review_cleared","full_train_shard_staging_authorized","scientific_start_authorized","training_authorized","blind_authorized","raw_data_release_authorized")); print("RUNTIME_PINS_VERIFIED=18"); print("RIGHTS_GATE=BLOCKED")'
+      - name: Install locked CPU dependencies
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:2]==(3,12)'
+          python3 -m venv "$RUNNER_TEMP/v85"
+          "$RUNNER_TEMP/v85/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -r config/v85-cpu-tensor-requirements.txt
+          "$RUNNER_TEMP/v85/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r config/v85-hosted-locator-requirements.txt
+          "$RUNNER_TEMP/v85/bin/python" -m pip check
+      - name: Exercise full synthetic traversal and blocked execution
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/v85/bin/python" -c 'import torch; assert torch.version.cuda is None'
+          "$RUNNER_TEMP/v85/bin/python" tests/test_v85_full_synthetic_traversal.py
+          "$RUNNER_TEMP/v85/bin/python" tests/test_v85_scientific_execution_gate.py
+          test ! -e data
+          test ! -e config/v85-execution-authorization-001.json
