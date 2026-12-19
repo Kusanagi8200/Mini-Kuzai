@@ -106,6 +106,13 @@ NEXT_ACTION=REVIEW_DATA_RELEASE_AND_V85_PROTOCOL
 - Both artifact ZIP and JSON SHA-256 digests verified. Only aggregate outputs retained; no raw messages or reversible token arrays, cache, external pool, BLIND, checkpoint, model inference, training or scientific START.
 - Pending: exact source revision and DIRECT_KEEP provenance, separate external scope approval, full stream/mask parity and reviewed V85 scientific protocol.
 
+## External provenance metadata and V85 proposal — 2026-12-19
+
+- [Public source provenance review](V85-EXTERNAL-SOURCE-PROVENANCE.md) and [scientific protocol proposal](V85-SCIENTIFIC-PROTOCOL-PROPOSAL-001.md); the proposal is not frozen or START-authorized.
+- [Hosted public metadata run 50486527401](https://github.com/Kusanagi8200/Mini-Kuzai/actions/runs/50486527401) PASS. Four upstream TRAIN LFS object pins match at original data upload and exact card revision; card declares Apache-2.0. Two frozen DIRECT_KEEP metadata lists match; 165 distinct IDs, historical 238 segments and 270877 token IDs. [GOGIT aggregate](../reports/assistant-results/history/V85-EXTERNAL-PROVENANCE-METADATA-001.json); ZIP and internal JSON SHA-256 verified.
+- No upstream corpus downloaded, no local pool accessed, no TEST/BLIND, scientific execution or training. Published remote object identity is not yet a match to local FHC2 bytes; source row locators and exact transformation for 165 approved IDs remain pending.
+- Next: operational FHC2 hash-only check of the four original TRAIN Parquet files. No parquet decoding, pool access, transfer or file writes. Then review locator/normalization and limited external hosted release. Full stream/target-mask parity and scientific START remain separately gated.
+
 ## Acceptance and unresolved decisions
 
 - CPU-only code/tests must not import or open BLIND, checkpoint, or unapproved data.
