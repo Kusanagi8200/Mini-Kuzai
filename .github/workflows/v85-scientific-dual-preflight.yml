@@ -2,10 +2,19 @@ name: V85 dual hosted integration preflight
 on:
   push:
     branches:
-      - research/v85-hosted-transform-20261219
+      - fix/v85-scientific-execution-gates-20261219
     paths:
       - '.github/workflows/v85-scientific-dual-preflight.yml'
       - 'tools/v85_scientific_*.py'
+      - 'tools/v85_execution_gate.py'
+      - 'tests/test_v85_scientific_execution_gate.py'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/v85-scientific*.yml'
+      - 'tools/v85_scientific_*.py'
+      - 'tools/v85_execution_gate.py'
+      - 'tests/test_v85_scientific_execution_gate.py'
 permissions:
   contents: read
 jobs:
@@ -37,6 +46,12 @@ jobs:
             /tools/v85_scientific_external_loader.py
             /tools/v85_scientific_runner.py
             /tools/v85_execution_gate.py
+            /tools/v85_scientific_stage.py
+            /tests/test_v85_scientific_execution_gate.py
+            /tests/test_v85_cpu_adapter.py
+            /.github/workflows/v85-cpu-adapter.yml
+            /automation/dev-flow/requests/V85-start.json
+            /automation/dev-flow/receipts/V85-start.json
             /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B01-VALIDATION-FREEZE-001.json
             /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B02-VALIDATION-FREEZE-001.json
             /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B03-VALIDATION-FREEZE-001.json
@@ -78,6 +93,7 @@ jobs:
           "$RUNNER_TEMP/v85/bin/python" -c 'import v85_scientific_runner, v85_scientific_controlled_loader, v85_scientific_external_loader; import torch; assert torch.version.cuda is None'
           "$RUNNER_TEMP/v85/bin/python" tools/v85_synthetic_mask_reference.py
           "$RUNNER_TEMP/v85/bin/python" tools/v85_scientific_mask_core.py
+          "$RUNNER_TEMP/v85/bin/python" tests/test_v85_scientific_execution_gate.py
           if "$RUNNER_TEMP/v85/bin/python" tools/v85_scientific_runner.py "$RUNNER_TEMP/absent" "$RUNNER_TEMP/forbidden.json"; then exit 1; fi
           test ! -e "$RUNNER_TEMP/forbidden.json"
           test ! -e data
