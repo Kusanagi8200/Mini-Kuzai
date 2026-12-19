@@ -1,0 +1,47 @@
+name: V85 technical FINAL preflight
+on:
+  pull_request:
+    paths:
+      - 'tools/v85_technical_final.py'
+      - 'tools/github_discussions_step.py'
+      - 'tools/dev_flow_worker.py'
+      - 'tests/test_v85_technical_final.py'
+      - 'automation/dev-flow/editorial/V85-final.json'
+      - '.github/workflows/v85-technical-final-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  technical-final:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_technical_final.py
+            /tools/github_discussions_step.py
+            /tools/github_discussions_history.py
+            /tools/v74_final_closure.py
+            /tools/dev_flow_worker.py
+            /tests/test_v85_technical_final.py
+            /tests/test_github_discussions_step.py
+            /tests/test_dev_flow_worker.py
+            /config/v85-engineering-closure-001.json
+            /config/v85-execution-freeze-candidate-001.json
+            /config/v85-scientific-design-freeze-001.json
+            /config/v85-external-rights-review-001.json
+            /config/v85-execution-authorization-001.json
+            /reports/assistant-results/history/V85-CONTROLLED-CPU-PREFLIGHT-001.json
+            /reports/assistant-results/history/V85-HOSTED-NORMALIZATION-CHECK-001.json
+            /reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json
+            /reports/assistant-results/latest.json
+            /automation/dev-flow/receipts/V85-start.json
+            /automation/dev-flow/editorial/V85-final.json
+      - run: |
+          python3 tools/v85_technical_final.py
+          python3 -m unittest discover -s tests -p test_v85_technical_final.py -v
+          python3 -m unittest discover -s tests -p test_github_discussions_step.py -v
+          python3 -m unittest discover -s tests -p test_dev_flow_worker.py -v
+          git diff --check
