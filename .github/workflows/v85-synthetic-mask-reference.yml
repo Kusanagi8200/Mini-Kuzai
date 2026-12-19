@@ -1,0 +1,33 @@
+name: V85 synthetic mask reference
+on:
+  push:
+    branches:
+      - research/v85-hosted-transform-20261219
+    paths:
+      - 'tools/v85_synthetic_mask_reference.py'
+      - '.github/workflows/v85-synthetic-mask-reference.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_synthetic_mask_reference.py
+            /mini_kuzai/phase03_v62_trainer.py
+      - name: Install CPU reference for engineering test
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 -m venv "$RUNNER_TEMP/v85-mask"
+          "$RUNNER_TEMP/v85-mask/bin/python" -m pip --isolated --no-cache-dir install --index-url https://download.pytorch.org/whl/cpu 'torch==2.6.0'
+      - name: Synthetic parity only
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/v85-mask/bin/python" -c 'import torch; assert torch.version.cuda is None; print(torch.__version__)'
+          "$RUNNER_TEMP/v85-mask/bin/python" tools/v85_synthetic_mask_reference.py
