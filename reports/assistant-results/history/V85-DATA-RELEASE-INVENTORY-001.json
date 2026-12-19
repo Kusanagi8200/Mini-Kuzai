@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V85-DATA-RELEASE-INVENTORY-001",
+  "step_status": "PASS",
+  "status": "LOCAL_INVENTORY_ONLY_RELEASE_PENDING",
+  "evidence_origin": "USER_SUPPLIED_FHC2_TERMINAL_RECEIPT",
+  "producer": "tools/v85_release_inventory.py",
+  "producer_git_blob_sha": "b89f5a7a137d04080a0768e4849dabdf24b30ede",
+  "producer_source_commit": "fc5c783e5483624925e7dbb7ef437a9d04e6fc72",
+  "prior_synthetic_self_test_run": 50482616109,
+  "metrics": {
+    "TRAIN_FILES_CANONICAL": 19,
+    "TRAIN_RECORDS_FROZEN": 107,
+    "VALIDATION_FILES_CANONICAL": 18,
+    "VALIDATION_RECORDS_FROZEN": 36,
+    "TOKENIZER_HASH_MATCH": 1,
+    "EXTERNAL_POOL_HASH_MATCH": 1,
+    "PUBLIC_DIRECT_KEEP_FROZEN": 165,
+    "FULL_POOL_TRANSFER_AUTHORIZED": 0,
+    "CANDIDATE_ENTRIES": 39,
+    "PRIVATE_MANIFEST_SHA256_CHECK": 1,
+    "PRIVATE_MANIFEST_PERMISSION_0600": 1,
+    "DATA_RELEASE_AUTHORIZED": 0,
+    "TRAINING_STARTED": 0,
+    "TRAINING_AUTHORIZED": 0,
+    "BLIND_ACCESS": 0,
+    "SCIENTIFIC_EXECUTION": 0
+  },
+  "private_conversation_data_included": false,
+  "private_manifest_included": false,
+  "next_action": "REVIEW_CANDIDATE_RELEASE_SCOPE",
+  "limitations": [
+    "Manifest and individual hashes remain local on FHC2; this archive records the operator's reported aggregate, not independent retrieval of private evidence.",
+    "No corpus processing or release authorized."
+  ]
+}
