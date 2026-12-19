@@ -43,6 +43,7 @@ def load():
                 texts[split].add(pre.literal_serialization(messages))
                 for segment in adapter.encode_segments(tokenizer,messages):
                     records[split].append(("CONTROLLED_"+split.upper(),row["id"],segment["segment_index"],messages[2*segment["pair_start"]:2*segment["pair_end"]],segment["token_ids"]))
+    pre.require((len(groups["train"]),len(groups["validation"]))==(29,18),"CONTROLLED_GROUP_TOTALS")
     pre.require(not identities["train"] & identities["validation"],"ID_COLLISION")
     pre.require(not groups["train"] & groups["validation"],"GROUP_COLLISION")
     pre.require(not texts["train"] & texts["validation"],"CONVERSATION_COLLISION")
