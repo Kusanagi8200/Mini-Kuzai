@@ -9,17 +9,10 @@ from tools import v85_controlled_cpu_preflight as pre
 
 def run(directory, output):
     pre.require(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted","HOSTED_ONLY")
-    pre.require(os.environ.get("GITHUB_REF")=="refs/heads/research/v85-hosted-transform-20261219","REF")
-    from v85_execution_gate import verify_start, verify_validation_evidence
-    verify_start()
-    # Final authorization must pin the reviewed workflow and implementation.
-    authorization=json.loads(pre.regular_bytes("config/v85-execution-authorization-001.json"))
-    pre.require(authorization.get("status")=="AUTHORIZED_HOSTED_SCIENTIFIC_ONLY","EXECUTION_AUTHORIZATION")
-    pins=authorization.get("git_blob_pins",{})
-    required={"tools/v85_scientific_runner.py","tools/v85_scientific_mask_core.py","tools/v85_scientific_controlled_loader.py","tools/v85_scientific_external_loader.py","tools/v85_execution_gate.py",".github/workflows/v85-scientific-execution.yml","config/v85-cpu-tensor-requirements.txt","config/v85-hosted-locator-requirements.txt"}
-    pre.require(required.issubset(pins),"EXECUTION_PIN_SET")
-    for path,expected in pins.items():
-        pre.require(pre.blob_sha(pre.regular_bytes(path))==expected,"EXECUTION_PIN")
+    pre.require(os.environ.get("GITHUB_REF")=="refs/heads/main","REF")
+    from v85_execution_gate import verify_execution_authorization, verify_design_pins, verify_validation_evidence
+    design=verify_execution_authorization()
+    verify_design_pins(design)
     evidence=verify_validation_evidence()
     manifest=os.environ.pop("V85_LOCATOR_MANIFEST","").encode()
     pre.require(bool(manifest),"LOCATOR_SECRET_MISSING")
@@ -30,7 +23,7 @@ def run(directory, output):
     with output.open("xb") as handle:
         handle.write(payload)
     with output.with_suffix(".json.sha256").open("x") as handle:
-        handle.write(pre.sha256(payload)+"  "+output.name+"\\n")
+        handle.write(pre.sha256(payload)+"  "+output.name+"\n")
     print("V85_SCIENTIFIC=PASS")
 
 def compute(directory, manifest):
