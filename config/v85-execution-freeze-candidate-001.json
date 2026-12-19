@@ -1,16 +1,23 @@
 {
   "schema_version": 1,
   "status": "CANDIDATE_NOT_EXECUTION_AUTHORIZATION",
-  "integration_run": 50497559261,
+  "integration_run": 50499136939,
   "git_blob_pins": {
-    "tools/v85_scientific_runner.py": "51012ad5303fb2812ae34408b2401e33b55d823a",
-    "tools/v85_scientific_mask_core.py": "2b49be4ff821cac7fe1a6f21a027fef22fee9af1",
-    "tools/v85_scientific_controlled_loader.py": "5e7f61746c6d0b2b4e06d6e7d8daba06c75dc81a",
+    "tools/v85_scientific_runner.py": "7552d0c2b9d2a6fe041d139c3013165f39b081bc",
+    "tools/v85_scientific_mask_core.py": "b0e8ae3ec2349b1813c6b957cf09a64458eebfe3",
+    "tools/v85_scientific_controlled_loader.py": "fccad7977ed7844ea3c8733cd93d33101bac73c5",
     "tools/v85_scientific_external_loader.py": "5609e5ca03c4721c24006392df1d4162c4c2ad9f",
     "tools/v85_synthetic_mask_reference.py": "3d5218250de4ba5c09261c99e9be31b089468b76",
     "config/v85-cpu-tensor-requirements.txt": "be056563e6427331f6e4e12a750e50e6d88e1e6d",
     "config/v85-hosted-locator-requirements.txt": "2ab7525cf2761f15d1fac1b3367d19a5e754a3da",
-    ".github/workflows/v85-scientific-dual-preflight.yml": "fe095c85a3466f53b9f8842cca04e592970cb643"
+    ".github/workflows/v85-scientific-dual-preflight.yml": "8296fd924fd3504781a8c6e10355c708f7f81d06",
+    "tools/v85_execution_gate.py": "1590f2b43174a4e985c7462ab58873970fa0e7b8",
+    "tools/v85_scientific_stage.py": "413bb06e4cf6ca0391e3eb6ad68b3cdb20aaac32",
+    ".github/workflows/v85-scientific-execution.yml": "3101fc396cbb560c9959c52dddff3e391e9006f7",
+    "tools/v85_hosted_locator_check.py": "5621762e2dc2877220fc8b2873a9473b6d12ed80",
+    "tools/v85_hosted_normalization_check.py": "0aaf87556ae19943307fcdd86fb700a736ac88f3",
+    "tools/v85_controlled_cpu_preflight.py": "e7d40e54513836f1e9db2c9a4eac6a26cfb698d1",
+    "tools/v85_cpu_adapter.py": "13894f4c11a7a38a687ac9bc9502be86e68c2930"
   },
   "scope": "PUBLIC_OPEN_SOURCE_NONCOMMERCIAL_RESEARCH",
   "external_rights_uncertainty": "Documented; no blanket third-party license clearance claimed",
@@ -24,10 +31,10 @@
     "data_cache": false
   },
   "pending": [
-    "Verify validation metadata and historical receipts",
-    "Implement exact START receipt gate and aggregate receipt schema",
-    "Implement isolated shard staging and locator cleanup",
-    "Pin final scientific workflow and rerun synthetic checks"
+    "Verify START receipt on execution branch",
+    "Provision temporary locator secret",
+    "Validate full execution workflow before authorization"
   ],
-  "next_action": "IMPLEMENT_FINAL_EXECUTION_GATES"
+  "next_action": "PREPARE_START_AND_EXECUTION_AUTHORIZATION",
+  "synthetic_run": 50499136958
 }
