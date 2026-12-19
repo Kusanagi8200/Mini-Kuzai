@@ -1,0 +1,38 @@
+{
+  "hosted_self_test_run_id": 50488359940,
+  "limitations": [
+    "Coordinates are copied from the frozen local JSONL; their original row indexing and transformation are not independently verified.",
+    "No manifest, raw corpus, message contents or per-record coordinates transferred."
+  ],
+  "metrics": {
+    "BLIND_ACCESS": 0,
+    "DATA_TRANSFER": 0,
+    "DIRECT_KEEP_TRANSFORM_VERIFIED": 0,
+    "EXTERNAL_DATA_RELEASE_AUTHORIZED": 0,
+    "FROZEN_IDS_MATCH": 165,
+    "PARQUET_PARSED": 0,
+    "POOL_HASH_MATCH": 1,
+    "POOL_RECORDS_SCANNED": 8000,
+    "PRIVATE_LOCATORS_EXTRACTED": 165,
+    "PRIVATE_LOCATORS_TRANSFERRED": 0,
+    "PRIVATE_MANIFEST_MODE_0600": 1,
+    "PRIVATE_MANIFEST_SHA256_CHECK": 1,
+    "SCIENTIFIC_EXECUTION": 0,
+    "SHARD_FILENAME_ALLOWLIST_MATCH": 165,
+    "SOURCE_ROW_SEMANTICS_VERIFIED": 0,
+    "TRAINING_STARTED": 0,
+    "UNIQUE_TRAIN_LOCATORS": 165,
+    "UPSTREAM_TEST_ACCESS": 0
+  },
+  "next_action": "REVIEW_PRIVATE_LOCATOR_RELEASE_AND_TRANSFORMATION",
+  "phase": "03",
+  "private_conversation_data_included": false,
+  "private_manifest_included": false,
+  "producer": "tools/v85_direct_keep_locator_gogit.py",
+  "producer_source_commit": "3a16ca6dd015c9441c0a1e9ecc668d06f6b6922b",
+  "project": "Mini-Kuzai",
+  "schema_version": 1,
+  "status": "FHC2_PRIVATE_METADATA_EXTRACTION_ONLY",
+  "step_id": "V85-DIRECT-KEEP-LOCATOR-INVENTORY-001",
+  "step_status": "PASS"
+}
