@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_NOT_EXECUTION_AUTHORIZATION",
+  "integration_run": 50497559261,
+  "git_blob_pins": {
+    "tools/v85_scientific_runner.py": "51012ad5303fb2812ae34408b2401e33b55d823a",
+    "tools/v85_scientific_mask_core.py": "2b49be4ff821cac7fe1a6f21a027fef22fee9af1",
+    "tools/v85_scientific_controlled_loader.py": "5e7f61746c6d0b2b4e06d6e7d8daba06c75dc81a",
+    "tools/v85_scientific_external_loader.py": "5609e5ca03c4721c24006392df1d4162c4c2ad9f",
+    "tools/v85_synthetic_mask_reference.py": "3d5218250de4ba5c09261c99e9be31b089468b76",
+    "config/v85-cpu-tensor-requirements.txt": "be056563e6427331f6e4e12a750e50e6d88e1e6d",
+    "config/v85-hosted-locator-requirements.txt": "2ab7525cf2761f15d1fac1b3367d19a5e754a3da",
+    ".github/workflows/v85-scientific-dual-preflight.yml": "fe095c85a3466f53b9f8842cca04e592970cb643"
+  },
+  "scope": "PUBLIC_OPEN_SOURCE_NONCOMMERCIAL_RESEARCH",
+  "external_rights_uncertainty": "Documented; no blanket third-party license clearance claimed",
+  "execution": {
+    "hosted_only": true,
+    "replicas": 2,
+    "timeout_minutes": 30,
+    "training": false,
+    "blind": false,
+    "raw_redistribution": false,
+    "data_cache": false
+  },
+  "pending": [
+    "Verify validation metadata and historical receipts",
+    "Implement exact START receipt gate and aggregate receipt schema",
+    "Implement isolated shard staging and locator cleanup",
+    "Pin final scientific workflow and rerun synthetic checks"
+  ],
+  "next_action": "IMPLEMENT_FINAL_EXECUTION_GATES"
+}
