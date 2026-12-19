@@ -1,4 +1,6 @@
 """Read-only validation evidence verification; does not authorize execution."""
+import json
+import re
 from tools import v85_controlled_cpu_preflight as pre
 
 PINS = {
@@ -46,6 +48,17 @@ def verify_validation_evidence():
     for path,expected in PINS.items():
         pre.require(pre.blob_sha(pre.regular_bytes(path))==expected,"VALIDATION_EVIDENCE_PIN")
     return {"VALIDATION_METADATA_PINS":19,"VALIDATION_HISTORICAL_RECEIPTS":18}
+
+def verify_start():
+    raw=pre.regular_bytes("automation/dev-flow/requests/V85-start.json")
+    request=json.loads(raw)
+    receipt=json.loads(pre.regular_bytes("automation/dev-flow/receipts/V85-start.json"))
+    pre.require(request=={"schema_version":1,"command":"START-DEV-FLOW","step":"V85"},"START_REQUEST")
+    pre.require(all(receipt.get(k)==v for k,v in request.items()),"START_RECEIPT_IDENTITY")
+    pre.require(receipt.get("status")=="PUBLISHED" and receipt.get("request_sha256")==pre.sha256(raw),"START_RECEIPT_INTEGRITY")
+    pre.require(re.fullmatch(r"https://github\.com/Kusanagi8200/Mini-Kuzai/discussions/[0-9]+",receipt.get("github_url","")) is not None,"START_DISCUSSION_URL")
+    pre.require(re.fullmatch(r"[0-9a-f]{40}",receipt.get("source_commit","")) is not None,"START_SOURCE_COMMIT")
+    return receipt
 
 if __name__=="__main__":
     try:
