@@ -466,9 +466,9 @@ V80 closure --> the exact V79 comparison was replayed against frozen decision-bo
 
 V81 closure --> the frozen V62 cycle-2 checkpoint was resumed under an explicit bounded continuation authorization. The unchanged frozen trainer stopped at the maximum authorized exposure boundary after 136 optimizer steps and 1,181,302 exposure tokens. Best validation loss improved from 4.732514 to 4.030447. The window is closed, 362 exposure tokens remain unusable below the ceiling, BLIND was not accessed, and no further training is authorized.
 
-## Current status - 2026-12-13
+## Current status - 2026-12-19
 
-**V84 --> SCIENTIFIC CLOSED / GITHUB FINAL PUBLISHED / YOUTUBE FINAL PUBLIC / LINKEDIN NATIVE VIDEO PUBLISHED / CROSS-CHANNEL MEDIA RECEIPT COMMITTED / AUTOMATIC CLOSURE GOGIT PASS. V85 --> NOT STARTED / START-DEV-FLOW REQUIRED.**
+**V84 --> SCIENTIFIC CLOSED / GITHUB FINAL PUBLISHED / YOUTUBE FINAL PUBLIC / LINKEDIN NATIVE VIDEO PUBLISHED / CROSS-CHANNEL MEDIA RECEIPT COMMITTED / AUTOMATIC CLOSURE GOGIT PASS. V85 --> ENGINEERING CLOSED / SCIENTIFIC EXECUTION DEFERRED.**
 
 ```text
 Primary project axis       --> COGNITIVE AND CREATIVE PERSONA
@@ -515,7 +515,8 @@ New training authorized    --> NO
 BLIND access               --> NO
 Semantic validation        --> NOT COMPLETE
 Semantic claim             --> NO
-Next scientific step       --> V85 NOT STARTED / START REQUIRED
+V85 engineering status     --> CLOSED / SCIENTIFIC EXECUTION DEFERRED
+Next scientific step       --> PAUSED / OPERATOR DECISION REQUIRED
 ```
 
 The current scientific conclusion remains narrow.
@@ -549,7 +550,7 @@ V84 closure evidence -->
 - [Cross-channel media receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V84-final.json) --> committed
 - [Automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
 
-V84 is scientifically and operationally closed. V85 has not started. Explicit `START-DEV-FLOW V85` is required before scientific work. Further training is not authorized and BLIND remains closed.
+V84 remains the latest completed scientific and cross-channel step. V85 START is published ([Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38)); the [V85 engineering milestone is closed](../docs/V85-ENGINEERING-CLOSURE-001.md) with [verified hosted CPU evidence](../reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json). The full historical scientific run is deferred, not completed, and no scientific FINAL or media request was created. Further training is not authorized, BLIND remains closed, and no subsequent step is authorized.
 
 Immutable V81 closure evidence -->
 
