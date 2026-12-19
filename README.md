@@ -16,7 +16,7 @@ It is not built from pretrained weights and is not presented as a production cha
 
 The current trained state remains on the **V62 run lineage**, but V81 explicitly resumed the frozen cycle-2 checkpoint and completed the remaining authorized initial-window budget. The continuation is now closed and no further optimizer step is authorized.
 
-## Current checkpoint - 2026-12-13
+## Current checkpoint and project state - 2026-12-19
 
 | Component | Verified state |
 | --- | --- |
@@ -35,7 +35,7 @@ The current trained state remains on the **V62 run lineage**, but V81 explicitly
 | BLIND access | **CLOSED** |
 | V84 semantic claim | **0 / NONE** |
 | V84 media flow | **CLOSED / TRI-CHANNEL VERIFIED** |
-| Next step | **V85 NOT STARTED / START-DEV-FLOW required** |
+| V85 engineering milestone | **CLOSED / SCIENTIFIC EXECUTION DEFERRED** |
 
 ## Development phases
 
@@ -66,6 +66,7 @@ Historical detailed chronology remains available in [README-DETAILED-20261031T19
 | **V82** | Read-only post-continuation replication of the frozen context-order diagnostic; prediction/sign changes increased from 5 to 38 without training or BLIND access |
 | **V83** | Read-only final-checkpoint TRAIN-only refit of the diagnostic coordinate; context-order prediction/sign changes remain 34 / 34 after refit, versus 38 / 38 in the inherited coordinate |
 | **V84** | Matched-position OLD/REFIT diagnostic control; 6 common of 66 affected positions on the same frozen final checkpoint |
+| **V85** | Hosted CPU preparation, historical normalization and full synthetic structural traversal verified; real full-corpus scientific run deferred |
 
 ## V81 verified result
 
@@ -261,9 +262,9 @@ scientific GOGIT PASS
 
 The reconciler is bounded and stops on unknown failures. It may only auto-recover known idempotent states. Media publication remains independent from scientific validity.
 
-V84 is scientifically and operationally closed. V85 has not started. Explicit `START-DEV-FLOW V85` is required before scientific work. Further training is not authorized and BLIND remains closed.
+V84 remains the latest completed scientific and cross-channel step. V85 START is published ([Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38)); the [V85 engineering milestone is closed](docs/V85-ENGINEERING-CLOSURE-001.md) with [verified hosted CPU evidence](reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json). The full historical scientific run is deferred, not completed, and no scientific FINAL or media request was created. Further training is not authorized, BLIND remains closed, and no subsequent step is authorized.
 
-Proposed next work (not a frozen scientific protocol) --> open-science publication of audited non-sensitive research artifacts subject to licensing and split protection; GitHub Actions CPU preparation and deterministic tokenizer/cache equivalence evaluation; contextualized, fact-checked platform-specific media summaries. No V84 historical evidence is to be rewritten.
+Project is paused at the V85 engineering milestone. Any future scientific protocol or reopening requires an explicit operator decision. No prior scientific evidence is to be rewritten.
 
 ## Safety boundary
 
