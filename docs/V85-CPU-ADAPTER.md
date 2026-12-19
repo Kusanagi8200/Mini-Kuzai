@@ -1,6 +1,6 @@
 # V85 CPU adapter — synthetic engineering only
 
-Status: candidate, pending hosted CI and a separate cross-run cache check.
+Status: initial hosted CI PASS; separate cross-run cache check pending.
 
 The adapter uses the pinned historical conversation, segmentation and byte-BPE
 modules without editing them. Its CLI accepts no external corpus or tokenizer
@@ -25,3 +25,14 @@ dataset, model, weights, checkpoint, BLIND information, or release approval.
 No scientific START, training, or media generation. The scientific latest
 report remains untouched. Full stream construction, actual frozen tokenizer,
 masks and scientific data-release approval are explicitly deferred.
+
+## First hosted run — PASS
+
+- Run: [50481912042](https://github.com/Kusanagi8200/Mini-Kuzai/actions/runs/50481912042)
+- Source commit: `3daa719855a9d92930f1664f21d84de18a700e39`
+- Eight tests passed; six fixtures, eight segments and 5370 synthetic tokens.
+- Cache miss, deterministic build, exact byte verification and save passed.
+- Evidence ZIP SHA-256: `2daa1858f5808ebea3b5110c8bbcf3629aa92da7d26b745e2065f4c1581e6c39`
+- Evidence JSON SHA-256: `e13dfcb3d2d69a0f445a5f051b889bcb30a5fc7f2427fe4226d897e40c609cf9`
+
+This documentation-only change intentionally triggers a second hosted run with unchanged code and fixture identity. It must observe an exact cache hit and matching bytes before cross-run reuse is accepted.
