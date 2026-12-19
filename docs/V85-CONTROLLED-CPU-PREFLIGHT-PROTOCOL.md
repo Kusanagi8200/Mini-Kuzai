@@ -46,3 +46,9 @@ VALIDATION segmentation/token totals are measured and compared in-memory;
 they are not assumed in advance. No performance claim until measured.
 
 NEXT_ACTION=VERIFY_CONTROLLED_CPU_PREFLIGHT_AND_REVIEW_EXTERNAL_PROVENANCE
+
+## First run evidence and repeatability check
+
+- [Run 50483605909](https://github.com/Kusanagi8200/Mini-Kuzai/actions/runs/50483605909), commit `1678955358040dbbd78c5ce886be32e40d736d2a`: PASS, 107/36 records, 107/36 segments, 24539/9242 token IDs, zero recorded cross-split ID/group collisions. No model or cache.
+- ZIP SHA-256 `0c34292a437554f9a7253cf6eca8810f24394dd82b62afbab003ee4ecdc5b568`; JSON SHA-256 `17265d73fb4a29436c2568b6cb4a017b494b072adebde14f2db42503c4c476ca`. Both independently verified after download.
+- Documentation-only change intentionally triggers one independent repeated run with unchanged code, allowlist and historic data. Require exact equality of deterministic aggregate metrics and all parity checks; wall time and peak RSS may differ. No additional permissions or real-data output.
