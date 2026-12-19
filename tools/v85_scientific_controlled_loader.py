@@ -29,4 +29,5 @@ def load():
     pre.require(not identities["train"] & identities["validation"],"ID_COLLISION")
     pre.require(not groups["train"] & groups["validation"],"GROUP_COLLISION")
     pre.require(not texts["train"] & texts["validation"],"CONVERSATION_COLLISION")
-    return tokenizer, records, texts["validation"]
+    controlled_rows={entry["path"].rsplit("/",1)[-1]:[json.loads(line) for line in raw[entry["path"]].splitlines() if line.strip()] for entry in scope["data_files"] if entry["split"]=="train"}
+    return tokenizer, records, texts["validation"], controlled_rows
