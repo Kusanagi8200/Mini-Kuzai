@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools import v85_execution_gate as gate
+import v85_execution_gate as gate
 import v85_scientific_stage as stage
 import v85_scientific_runner as runner
 
