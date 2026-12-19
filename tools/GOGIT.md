@@ -30,7 +30,7 @@ Do not rerun this exact command --> the historical STEP_ID already exists and th
 
 Each completed run commits and pushes four **public numerical report** files when checks pass. No manual git add, commit or push is needed. Every new run requires a new, unique STEP_ID.
 
-## Current status - 2026-12-13
+## Current status - 2026-12-19
 
 GOGIT publishes public, allowlisted numerical audit reports after local verification.
 
@@ -95,7 +95,7 @@ Recent completed scientific stages -->
 | V83 POST-V81 REFITTED-COORDINATE CONTROL | Read-only TRAIN-only coordinate refit on the same final checkpoint; prediction/sign changes persist at 34 / 34 |
 | V84 MATCHED FLIP-SET CONTROL | 38 OLD, 34 REFIT, 6 common out of 66 affected positions; 9,170 total, two identical passes |
 
-V84 is scientifically and operationally closed. V85 has not started. Explicit `START-DEV-FLOW V85` is required before scientific work. Further training is not authorized and BLIND remains closed.
+V84 remains the latest completed scientific and cross-channel step. V85 START is published ([Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38)); the [V85 engineering milestone is closed](../docs/V85-ENGINEERING-CLOSURE-001.md) with [verified hosted CPU evidence](../reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json). The full historical scientific run is deferred, not completed, and no scientific FINAL or media request was created. Further training is not authorized, BLIND remains closed, and no subsequent step is authorized.
 
 GOGIT's default process execution budget is **300 seconds**; the reviewed V84 scientific producer has an explicit **3,600-second** timeout override, and the parser rejects more than **30 metrics per publication**. V66 therefore published two validated 30-field reports with three repeated safety fields, preserving 57 unique fields. V67 through V73 have each published exactly 30 allowlisted numerical metrics; no training or semantic validation follows from these read-only diagnostics. The 155-second V64 stage profiler is a separate worker with its own internal limit, not a change to GOGIT.
 
