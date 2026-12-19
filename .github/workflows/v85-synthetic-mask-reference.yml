@@ -21,19 +21,15 @@ jobs:
             /tools/v85_synthetic_mask_reference.py
             /mini_kuzai/phase03_v62_trainer.py
             /mini_kuzai/phase03_conversation.py
-      - name: Install CPU reference for engineering test
+            /config/v85-cpu-tensor-requirements.txt
+      - name: Install hash-locked CPU reference
         run: |
           set -euo pipefail
           test ! -e data
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
           python3 -m venv "$RUNNER_TEMP/v85-mask"
-          "$RUNNER_TEMP/v85-mask/bin/python" -m pip --isolated --no-cache-dir install --index-url https://download.pytorch.org/whl/cpu 'torch==2.6.0'
-      - name: Resolve wheel hashes for review
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/v85-wheels"
-          "$RUNNER_TEMP/v85-mask/bin/python" -m pip --isolated --no-cache-dir download --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu 'torch==2.6.0' -d "$RUNNER_TEMP/v85-wheels"
-          cd "$RUNNER_TEMP/v85-wheels"
-          sha256sum -- *.whl | sort
+          "$RUNNER_TEMP/v85-mask/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -r config/v85-cpu-tensor-requirements.txt
+          "$RUNNER_TEMP/v85-mask/bin/python" -m pip check
       - name: Synthetic parity only
         run: |
           set -euo pipefail
