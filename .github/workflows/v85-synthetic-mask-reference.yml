@@ -5,6 +5,7 @@ on:
       - research/v85-hosted-transform-20261219
     paths:
       - 'tools/v85_synthetic_mask_reference.py'
+      - 'tools/v85_scientific_mask_core.py'
       - '.github/workflows/v85-synthetic-mask-reference.yml'
 permissions:
   contents: read
@@ -19,6 +20,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/v85_synthetic_mask_reference.py
+            /tools/v85_scientific_mask_core.py
             /mini_kuzai/phase03_v62_trainer.py
             /mini_kuzai/phase03_conversation.py
             /config/v85-cpu-tensor-requirements.txt
@@ -35,3 +37,4 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/v85-mask/bin/python" -c 'import torch; assert torch.version.cuda is None; print(torch.__version__)'
           "$RUNNER_TEMP/v85-mask/bin/python" tools/v85_synthetic_mask_reference.py
+          "$RUNNER_TEMP/v85-mask/bin/python" tools/v85_scientific_mask_core.py
