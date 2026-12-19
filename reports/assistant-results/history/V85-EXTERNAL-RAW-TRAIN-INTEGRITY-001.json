@@ -1,0 +1,33 @@
+{
+  "evidence_origin": "FHC2_HASH_ONLY_TOOL_VERIFIED_STDOUT",
+  "limitations": [
+    "Only the four original TRAIN Parquet byte hashes were checked against public LFS pins.",
+    "Exact DIRECT_KEEP locators and normalization are not yet verified.",
+    "No external release permission or scientific execution."
+  ],
+  "metrics": {
+    "BLIND_ACCESS": 0,
+    "DATA_TRANSFER": 0,
+    "EXTERNAL_DATA_RELEASE_AUTHORIZED": 0,
+    "LOCAL_POOL_ACCESS": 0,
+    "LOCAL_RAW_TRAIN_SOURCE_BYTES_MATCH": 1,
+    "PARQUET_PARSED": 0,
+    "RAW_TRAIN_SHARDS_EXPECTED": 4,
+    "RAW_TRAIN_SHARDS_HASH_MATCH": 4,
+    "SCIENTIFIC_EXECUTION": 0,
+    "TRAINING_STARTED": 0,
+    "UPSTREAM_TEST_ACCESS": 0
+  },
+  "next_action": "VERIFY_DIRECT_KEEP_LOCATORS_AND_TRANSFORMATION",
+  "phase": "03",
+  "private_conversation_data_included": false,
+  "private_manifest_included": false,
+  "producer": "tools/v85_external_provenance_metadata.py",
+  "producer_git_blob_sha": "90de77614f5cf707d5008737ab7b6b2728cfe053",
+  "producer_source_commit": "318ab2433020624ccefb3d66704630e293690a94",
+  "project": "Mini-Kuzai",
+  "schema_version": 1,
+  "status": "FHC2_RAW_TRAIN_BYTE_INTEGRITY_ONLY",
+  "step_id": "V85-EXTERNAL-RAW-TRAIN-INTEGRITY-001",
+  "step_status": "PASS"
+}
