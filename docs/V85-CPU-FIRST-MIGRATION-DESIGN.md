@@ -96,13 +96,23 @@ The synthetic engineering PASS is not a scientific START and does not authorize 
 
 NEXT_ACTION=REVIEW_DATA_RELEASE_AND_V85_PROTOCOL
 
+## Controlled real-data CPU engineering parity — PASS (2026-12-19)
+
+- [Frozen approved engineering protocol](V85-CONTROLLED-CPU-PREFLIGHT-PROTOCOL.md) and [GOGIT aggregate](../reports/assistant-results/history/V85-CONTROLLED-CPU-PREFLIGHT-001.json).
+- Operator explicitly authorized only the 19 controlled TRAIN files, 18 VALIDATION files and one frozen V56 tokenizer for read-only hosted engineering use. Existing exact Git blob identities were bound in the immutable allowlist; no new raw data published.
+- [Run 50483605909](https://github.com/Kusanagi8200/Mini-Kuzai/actions/runs/50483605909) and [independent repeat 50483786372](https://github.com/Kusanagi8200/Mini-Kuzai/actions/runs/50483786372): both PASS with identical deterministic aggregate metrics, exact ordered token IDs versus historical reference, independent segment boundaries, lossless decode and zero cross-split record/group ID collisions.
+- Controlled TRAIN: 107 conversations, 29 groups, 107 segments, 24539 token IDs. VALIDATION: 36 conversations, 18 groups, 36 segments, 9242 token IDs. Frozen tokenizer vocabulary 1024, context 2048.
+- Wall times 41940 and 23523 ms; peak RSS 26844 and 26712 KiB, respectively, measured inside the preflight process. No scientific performance extrapolation.
+- Both artifact ZIP and JSON SHA-256 digests verified. Only aggregate outputs retained; no raw messages or reversible token arrays, cache, external pool, BLIND, checkpoint, model inference, training or scientific START.
+- Pending: exact source revision and DIRECT_KEEP provenance, separate external scope approval, full stream/mask parity and reviewed V85 scientific protocol.
+
 ## Acceptance and unresolved decisions
 
 - CPU-only code/tests must not import or open BLIND, checkpoint, or unapproved data.
 - No local CPU fallback on CI failure unless explicitly approved; stop and diagnose.
 - No migration completion claim until measured runtime, exact output checks and reviewed GOGIT evidence pass.
 - Existing code, checkpoints and historical reports remain immutable.
-- Pending --> complete read-only FHC2 release inventory and actual account limits, validate candidate data-release scope, define V85 scientific objective and freeze protocol.
+- Pending --> external source revision and DIRECT_KEEP release scope, actual account limits beyond tested runners, full stream/mask parity, define V85 scientific objective and freeze protocol. FHC2 local inventory and limited controlled hosted parity are complete.
 - No semantic capability claim follows from cache or numerical equivalence.
 
 V85_STATUS=NOT_STARTED
