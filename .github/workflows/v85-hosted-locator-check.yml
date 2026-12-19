@@ -1,0 +1,68 @@
+name: V85 hosted locator check
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - "config/v85-hosted-locator-trigger.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v85-hosted-locator-check
+  cancel-in-progress: false
+
+jobs:
+  locator-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_hosted_locator_check.py
+            /config/v85-hosted-locator-requirements.txt
+            /reviews/smoltalk-v59-final-mix-policy/direct-keep-001.json
+            /config/v85-hosted-locator-trigger.json
+      - name: Install hash-pinned CPU wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e data
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          python3 -m venv "$RUNNER_TEMP/v85-locator-venv"
+          "$RUNNER_TEMP/v85-locator-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --no-cache-dir --require-hashes --only-binary=:all: --no-deps -r config/v85-hosted-locator-requirements.txt
+      - name: Fetch four exact public TRAIN shards
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          "$RUNNER_TEMP/v85-locator-venv/bin/python" tools/v85_hosted_locator_check.py --download "$RUNNER_TEMP/v85-raw-train"
+      - name: Check selected locators without publishing private contents
+        shell: bash
+        env:
+          V85_LOCATOR_MANIFEST: ${{ secrets.V85_DIRECT_KEEP_LOCATORS_20261219 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          "$RUNNER_TEMP/v85-locator-venv/bin/python" tools/v85_hosted_locator_check.py --check "$RUNNER_TEMP/v85-raw-train" "$RUNNER_TEMP/v85-hosted-locator-aggregate.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v85-hosted-locator-aggregate.json.sha256
+      - name: Remove runner-local TRAIN copies
+        if: always()
+        shell: bash
+        run: rm -rf -- "$RUNNER_TEMP/v85-raw-train"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: v85-hosted-locator-aggregate
+          path: |
+            ${{ runner.temp }}/v85-hosted-locator-aggregate.json
+            ${{ runner.temp }}/v85-hosted-locator-aggregate.json.sha256
+          retention-days: 7
+          if-no-files-found: warn
