@@ -1,6 +1,8 @@
 # V85 — candidate data release scope
 
-Status: PROPOSED / NOT AUTHORIZED / V85 NOT STARTED
+Status: ORIGINAL PROPOSAL / PARTIALLY APPROVED FOR ENGINEERING ONLY / V85 NOT STARTED
+
+Operator confirmation received 2026-12-19 for controlled TRAIN, VALIDATION and the frozen tokenizer only. The operative read-only engineering scope is [V85 controlled CPU preflight protocol](V85-CONTROLLED-CPU-PREFLIGHT-PROTOCOL.md). The original candidate matrix and unresolved external/scientific gates below are retained for traceability. No transfer or access to the local pool is authorized.
 
 ## Verified engineering and operator evidence
 
