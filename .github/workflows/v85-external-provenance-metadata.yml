@@ -1,0 +1,46 @@
+name: V85 external source metadata preflight
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - ".github/workflows/v85-external-provenance-metadata.yml"
+      - "tools/v85_external_provenance_metadata.py"
+      - "docs/V85-EXTERNAL-SOURCE-PROVENANCE.md"
+
+permissions:
+  contents: read
+
+jobs:
+  public-metadata-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_external_provenance_metadata.py
+            /reviews/smoltalk-v59-final-mix-freeze-authorization/FINAL-MIX-FREEZE-001.json
+            /reviews/smoltalk-v62-training-authorization/TRAINING-FREEZE-001.json
+
+      - name: Check immutable public metadata only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e data
+          python3 tools/v85_external_provenance_metadata.py --hosted "$RUNNER_TEMP/v85-external-provenance-metadata.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v85-external-provenance-metadata.json.sha256
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v85-external-provenance-aggregate
+          path: |
+            ${{ runner.temp }}/v85-external-provenance-metadata.json
+            ${{ runner.temp }}/v85-external-provenance-metadata.json.sha256
+          retention-days: 14
+          if-no-files-found: error
