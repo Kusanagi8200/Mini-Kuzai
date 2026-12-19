@@ -17,6 +17,7 @@ from pathlib import Path
 
 import github_discussions_history as H
 import v74_final_closure as V74
+import v85_technical_final as V85
 
 ROOT = Path(__file__).resolve().parents[1]
 STEP_RE = re.compile(r"V([1-9][0-9]{1,2})\Z")
@@ -251,6 +252,26 @@ def closure_body(step: str, payload: dict, relpath: str, commit: str) -> str:
     ))
 
 
+def technical_closure_body(payload: dict, report_commit: str) -> str:
+    rows = "\n".join(f"| {k} | {v} |" for k, v in sorted(payload["metrics"].items()))
+    url = f"https://github.com/Kusanagi8200/Mini-Kuzai/blob/{report_commit}/{V85.REPORT}"
+    return "\n\n".join((
+        header("V85", V85.STATUS),
+        "## FINAL-DEV-FLOW — technical closure only",
+        "**Scientific execution: NOT EXECUTED.** The full historical real-corpus "
+        "token and tensor comparison was deferred; this is not a scientific "
+        "parity result or a model evaluation.",
+        f"**STEP_ID:** {payload['step_id']}\n\n**Immutable technical report:** {url}",
+        "### Verified engineering metrics\n\n| Metric | Value |\n| --- | ---: |\n" + rows,
+        "Controlled parity and external normalization hash verification are "
+        "engineering evidence. The full traversal used invented synthetic "
+        "conversations only. No training, BLIND access, or new model results. "
+        "V84 remains the latest completed scientific step. The research project "
+        "is noncommercial and paused at this milestone.",
+        "---\n\n" + FOOTER,
+    ))
+
+
 def discussion_comments(ident: str):
     collected = []
     cursor = None
@@ -282,9 +303,10 @@ def discussion_comments(ident: str):
 
 
 def matching_comment(items: list[dict], step: str, body: str):
-    signature = f"  STEP     : {step}\n  STATUS   : {CLOSE_STATUS}\n"
+    statuses = (CLOSE_STATUS, V85.STATUS) if step == "V85" else (CLOSE_STATUS,)
+    signatures = [f"  STEP     : {step}\n  STATUS   : {status}\n" for status in statuses]
     choices = [c for c in items
-               if signature in (c.get("body") or "")]
+               if any(sig in (c.get("body") or "") for sig in signatures)]
     if len(choices) > 1:
         reject("Multiple GOGIT closures found for one version")
     if not choices:
@@ -321,7 +343,18 @@ def do_start(step: str, publish: bool):
 def do_close(step: str, relative: str, publish: bool):
     title, body, draft_path = draft(step)
     secondary_id = None
-    if step == "V74":
+    if step == "V85":
+        try:
+            payload, evidence_paths = V85.verify(ROOT, relative)
+        except (V85.TechnicalFinalError, OSError, ValueError, KeyError) as exc:
+            reject(f"V85 technical FINAL evidence rejected: {exc}")
+        git_ready([draft_path, *evidence_paths])
+        report_commit = run_git("log", "-1", "--format=%H", "--", relative)
+        if not re.fullmatch(r"[a-f0-9]{40}", report_commit):
+            reject("V85 technical report commit missing")
+        comment_body = technical_closure_body(payload, report_commit)
+        print("FINAL_SCOPE=TECHNICAL_ONLY")
+    elif step == "V74":
         # Preserve the reviewed FINAL request schema (one CORE report field),
         # but require both immutable V74 GOGIT records in one GitHub comment.
         if relative != V74.CORE:

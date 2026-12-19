@@ -329,6 +329,10 @@ def write_receipt(
         "status": "PUBLISHED",
     }
 
+    if request["step"] == "V85" and request["action"] == "close":
+        data["closure_scope"] = "TECHNICAL_ONLY"
+        data["scientific_execution_completed"] = False
+
     fd, temporary = tempfile.mkstemp(
         prefix=f".{target.name}.",
         suffix=".tmp",
