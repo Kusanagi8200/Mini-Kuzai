@@ -56,7 +56,6 @@ jobs:
             /tests/test_v85_full_synthetic_traversal.py
             /tests/test_v85_scientific_execution_gate.py
             /.github/workflows/v85-runtime-freeze-review.yml
-            /mini_kuzai/__init__.py
             /mini_kuzai/tokenizer_v56.py
             /mini_kuzai/phase03_conversation.py
             /mini_kuzai/phase03_segmentation.py
@@ -67,6 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e data
+          test ! -e mini_kuzai/__init__.py
           test ! -e config/v85-execution-authorization-001.json
           test -z "$(git ls-tree -r --name-only HEAD -- config/v85-execution-authorization-001.json)"
           python3 -c 'import json; import v85_execution_gate as g; from tools import v85_controlled_cpu_preflight as p; g.verify_start(); c=json.loads(p.regular_bytes("config/v85-execution-freeze-candidate-001.json")); d=json.loads(p.regular_bytes(g.DESIGN)); r=json.loads(p.regular_bytes(g.RIGHTS_EVIDENCE)); assert c["status"]=="CANDIDATE_NOT_EXECUTION_AUTHORIZATION"; assert set(c["git_blob_pins"])==g.REQUIRED_RUNTIME_PINS; assert all(p.blob_sha(p.regular_bytes(k))==v for k,v in c["git_blob_pins"].items()); assert r["status"]=="REVIEW_COMPLETE_CLEARANCE_NOT_ESTABLISHED"; assert r["selected_ids_sha256"]==d["external"]["selected_ids_sha256"] and r["data_revision"]==d["external"]["data_revision"] and r["source_label_counts"]==d["external"]["source_labels"] and sum(r["source_label_counts"].values())==r["selected_records"]==165; assert all(r[k] is False for k in ("external_rights_cleared","privacy_review_cleared","full_train_shard_staging_authorized","scientific_start_authorized","training_authorized","blind_authorized","raw_data_release_authorized")); print("RUNTIME_PINS_VERIFIED=18"); print("RIGHTS_GATE=BLOCKED")'
