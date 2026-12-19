@@ -36,6 +36,25 @@ jobs:
             /tools/v85_scientific_controlled_loader.py
             /tools/v85_scientific_external_loader.py
             /tools/v85_scientific_runner.py
+            /tools/v85_execution_gate.py
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B01-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B02-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B03-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B04-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B05-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B06-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B07-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B08-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B09-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B10-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B11-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B12-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B13-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B14-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B15-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B16-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B17-VALIDATION-FREEZE-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V54-B18-VALIDATION-FREEZE-001.json
             /tools/v85_hosted_locator_check.py
             /tools/v85_hosted_normalization_check.py
             /config/v85-controlled-cpu-allowlist.json
@@ -62,3 +81,5 @@ jobs:
           if "$RUNNER_TEMP/v85/bin/python" tools/v85_scientific_runner.py "$RUNNER_TEMP/absent" "$RUNNER_TEMP/forbidden.json"; then exit 1; fi
           test ! -e "$RUNNER_TEMP/forbidden.json"
           test ! -e data
+          git sparse-checkout add --no-cone '/data/phase-03/manifests/validation-batch-b01-v0.2-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b02-v0.3-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b03-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b04-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b05-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b06-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b07-v0.2-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b08-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b09-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b10-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b11-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b12-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b13-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b14-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b15-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b16-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b17-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-batch-b18-v0.1-freeze-declaration.json' '/data/phase-03/manifests/validation-master-v54.json'
+          "$RUNNER_TEMP/v85/bin/python" tools/v85_execution_gate.py
