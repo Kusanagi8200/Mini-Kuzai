@@ -13,7 +13,7 @@ Status: PROPOSED / NOT AUTHORIZED / V85 NOT STARTED
 
 | Group | Frozen scope | Proposed handling | Outstanding gate |
 | --- | --- | --- | --- |
-| Controlled TRAIN | 19 files, 107 conversations | On-host CPU preparation only after explicit release approval; prefer exact existing tracked blobs if verified | Confirm classification, rights and consent/privacy; no new public raw upload |
+| Controlled TRAIN | 19 files, 107 conversations | GitHub-hosted CPU preparation only after explicit release approval; prefer exact existing tracked blobs if verified | Confirm classification, rights and consent/privacy; no new public raw upload |
 | VALIDATION | 18 files, 36 conversations | Separate immutable split; same narrow hosted preparation approval and isolated artifacts | Confirm classification, rights and consent/privacy; no VALIDATION use for fitting |
 | V56 tokenizer | 1 file; digest matched locally | Exact frozen artifact only, read-only after approval | Confirm permission for hosted use and provenance |
 | External DIRECT_KEEP | 165 frozen conversations: 86 persona, 68 general support, 11 legacy structured | Prefer reconstructing the exact approved subset from a pinned public source on GitHub runners; no export of the local full candidate pool | Establish exact upstream revision, source/subset redistribution terms, attribution and matching identities; fail on mismatch |
