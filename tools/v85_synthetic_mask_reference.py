@@ -12,11 +12,16 @@ def reference():
     if hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != PIN:
         raise RuntimeError("TRAINER_PIN")
     tree = ast.parse(raw)
-    names = {"pad_batch", "build_boundary_masks"}
+    names = {"pad_batch", "build_boundary_masks", "_intermediate_boundary_indices"}
     nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in names]
     if {n.name for n in nodes} != names:
         raise RuntimeError("AST_PIN")
-    ns = dict(torch=torch, FrozenSegment=SimpleNamespace, CONTEXT_LENGTH=2048, PAD_ID=0, EOS_ID=2)
+    conv_raw = Path("mini_kuzai/phase03_conversation.py").read_bytes()
+    if hashlib.sha1(b"blob " + str(len(conv_raw)).encode() + b"\0" + conv_raw).hexdigest() != "6da3a9b9bdf85f91be297ee839bb1ba647156bc3":
+        raise RuntimeError("CONVERSATION_PIN")
+    conv = {}
+    exec(compile(conv_raw, "<pinned-conversation>", "exec"), conv)
+    ns = dict(CONV=SimpleNamespace(**conv), torch=torch, FrozenSegment=SimpleNamespace, CONTEXT_LENGTH=2048, PAD_ID=0, EOS_ID=2)
     exec(compile(ast.Module(body=nodes, type_ignores=[]), "<pinned-reference>", "exec"), ns)
     return ns
 
@@ -57,6 +62,32 @@ class Tests(unittest.TestCase):
             self.assertEqual(rm.tolist(),m)
             self.assertEqual(e,sum(len(s.token_ids) for s in segments))
             self.assertEqual(p,e-size)
+    def test_utf8(self):
+        ref = reference()
+        messages = [{"role":"user","content":"été"},
+                    {"role":"assistant","content":"réponse 漢"},
+                    {"role":"user","content":"suite"},
+                    {"role":"assistant","content":"fin"}]
+        sections = [("USER:\n" if m["role"] == "user" else "MINI-KUZAI:\n")+m["content"] for m in messages]
+        text = "\n\n".join(sections)
+        raw = text.encode("utf-8")
+        boundary = len("\n\n".join(sections[:2]).encode("utf-8"))
+        class Tokenizer:
+            def __init__(self, chunks):
+                self._token_bytes = {i+3: v for i,v in enumerate(chunks)}
+                self.ids = [1]+list(self._token_bytes)+[2]
+            def encode(self, value, add_bos=True, add_eos=True):
+                assert value.encode("utf-8") == b"".join(self._token_bytes.values())
+                return self.ids
+        for chunks, expected in [([bytes([v]) for v in raw], (boundary,)),
+                                 ([raw[:boundary],raw[boundary:]], (1,))]:
+            tok = Tokenizer(chunks)
+            self.assertEqual(ref["_intermediate_boundary_indices"](tok,messages,tok.ids),expected)
+        tok = Tokenizer([raw[:boundary+1],raw[boundary+1:]])
+        with self.assertRaisesRegex(RuntimeError,"not a token boundary"):
+            ref["_intermediate_boundary_indices"](tok,messages,tok.ids)
+        with self.assertRaisesRegex(RuntimeError,"re-encoding mismatch"):
+            ref["_intermediate_boundary_indices"](tok,messages,[1,2])
     def test_invalid(self):
         s = SimpleNamespace(stream="S",source_id="0",segment_index=0,token_ids=[1,3,2],exposure_tokens=3)
         for segments,index in [([s],{}),([s,s],{("S","0",0):()}),([s],{("S","0",0):(1,)}),([s],{("S","0",0):(-1,)})]:
