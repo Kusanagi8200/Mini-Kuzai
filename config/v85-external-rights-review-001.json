@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "review_id": "V85-EXTERNAL-RIGHTS-REVIEW-001",
+  "date": "2026-12-19",
+  "status": "REVIEW_COMPLETE_CLEARANCE_NOT_ESTABLISHED",
+  "dataset": "HuggingFaceTB/smol-smoltalk",
+  "data_revision": "f80219b491a28e79600fa320e075752f1ea0303e",
+  "card_revision": "f73fe857d519ff6ac5af2ea67c4d3834da7b8bcc",
+  "selected_records": 165,
+  "selected_ids_sha256": "efdd4032d61fdd7f0c10263ed1f0873295d8e69976ae4cf21ca444401a583045",
+  "source_label_counts": {
+    "smol-magpie-ultra-short": 107,
+    "openhermes-50k": 43,
+    "explore-instruct-rewrite": 6,
+    "self-oss-instruct": 9
+  },
+  "declared_small_dataset_license": "Apache-2.0 (pinned metadata receipt; publisher declaration only)",
+  "external_rights_cleared": false,
+  "privacy_review_cleared": false,
+  "full_train_shard_staging_authorized": false,
+  "scientific_start_authorized": false,
+  "training_authorized": false,
+  "blind_authorized": false,
+  "raw_data_release_authorized": false,
+  "review_scope": "Metadata and public legal documents only; proposed noncommercial reproducibility of frozen historical preprocessing; no corpus access or redistribution in this review.",
+  "review_evidence": [
+    {
+      "source": "https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk",
+      "observation": "Small variant declared Apache-2.0 and identified as a subset. Prior pinned metadata receipt verifies the declaration; present public card is corroboration, not a row-level grant."
+    },
+    {
+      "source": "https://huggingface.co/datasets/HuggingFaceTB/smoltalk#license",
+      "observation": "Parent card declares Apache-2.0 for newly generated components and refers mixed-in existing components to their respective original licenses."
+    },
+    {
+      "source": "https://huggingface.co/datasets/teknium/OpenHermes-2.5",
+      "observation": "Mixed source compilation; source-dependent rights."
+    },
+    {
+      "source": "https://huggingface.co/datasets/teknium/OpenHermes-2.5/discussions/9",
+      "observation": "Maintainer refers users to original source terms; no uniform permissive grant established."
+    },
+    {
+      "source": "https://huggingface.co/datasets/Wanfq/Explore_Instruct_Rewriting_32k",
+      "observation": "CC BY-NC 4.0 declared."
+    },
+    {
+      "source": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+      "observation": "Noncommercial scope and attribution conditions; exact original rights and applicability still need confirmation."
+    },
+    {
+      "source": "https://huggingface.co/datasets/bigcode/self-oss-instruct-sc2-exec-filter-50k",
+      "observation": "ODC-BY declared; dataset uses seed functions from MultiPL-T."
+    },
+    {
+      "source": "https://opendatacommons.org/licenses/by/1-0/",
+      "observation": "Database rights license does not resolve content-level rights or privacy."
+    },
+    {
+      "source": "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct/blob/main/LICENSE",
+      "observation": "Output-related model development and distribution terms warrant separate review before any future model work. Current objective is not model development or distribution."
+    },
+    {
+      "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044363192",
+      "observation": "Potential French TDM route requires lawful access and, under general exception, evaluation of rights reservation and secure deletion; no applicability determination made."
+    },
+    {
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32019L0790",
+      "observation": "EU TDM exceptions have specific eligibility, access and reservation conditions; no blanket exception assumed."
+    },
+    {
+      "source": "https://cnil.fr/fr/base-legale-interet-legitime-developpement-systeme",
+      "observation": "If personal data are involved, a distinct lawful basis and safeguards must be established; public availability does not establish anonymity."
+    }
+  ],
+  "source_assessments": [
+    {
+      "label": "smol-magpie-ultra-short",
+      "count": 107,
+      "declared_related_license": "Apache-2.0",
+      "status": "PENDING_EXACT_LINEAGE_AND_TERMS"
+    },
+    {
+      "label": "openhermes-50k",
+      "count": 43,
+      "declared_related_license": "MIXED_NO_UNIFORM_GRANT_ESTABLISHED",
+      "status": "PENDING_ORIGINAL_SOURCE_MAPPING_OR_OTHER_DOCUMENTED_LAWFUL_BASIS"
+    },
+    {
+      "label": "explore-instruct-rewrite",
+      "count": 6,
+      "declared_related_license": "CC BY-NC 4.0",
+      "status": "PENDING_EXACT_LINEAGE_AND_SCOPE"
+    },
+    {
+      "label": "self-oss-instruct",
+      "count": 9,
+      "declared_related_license": "ODC-BY",
+      "status": "PENDING_CONTENT_RIGHTS_AND_EXACT_LINEAGE"
+    }
+  ],
+  "privacy": {
+    "selected_payloads_reviewed": 0,
+    "individual_record_privacy_classification": "NOT_ESTABLISHED",
+    "full_shards_rows_metadata": 460341,
+    "full_shards_privacy_classification": "NOT_ESTABLISHED",
+    "github_hosted_processing_jurisdiction_and_safeguards": "NOT_ESTABLISHED"
+  },
+  "required_before_clearance": [
+    "Establish exact upstream source/revision mapping or another documented lawful basis for all selected records and staging all four pinned TRAIN shards; inspect applicable original terms and any rights reservations.",
+    "Complete privacy assessment of selected records AND full shard staging, including incidental row-group decoding, controller obligations and processing location/transfer safeguards if applicable.",
+    "Document reviewer decision and evidence for exact proposed noncommercial aggregate-only reproducibility run; separate scientific run authorization.",
+    "Only after approval, separately authorize provisioning the ephemeral locator secret."
+  ],
+  "next_action": "OBTAIN_EXACT_SOURCE_RIGHTS_AND_PRIVACY_EVIDENCE_OR_SELECT_NEW_PROTOCOL"
+}
