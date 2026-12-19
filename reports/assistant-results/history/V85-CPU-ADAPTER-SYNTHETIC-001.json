@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V85-CPU-ADAPTER-SYNTHETIC-001",
+  "status": "ENGINEERING_PREFLIGHT_ONLY",
+  "step_status": "PASS",
+  "metrics": {
+    "V85_CPU_ADAPTER_PASS": 1,
+    "V85_CPU_ADAPTER_HOSTED_RUNS": 2,
+    "V85_CPU_ADAPTER_TESTS_PER_RUN": 8,
+    "V85_CPU_ADAPTER_TESTS_PASSED": 16,
+    "V85_SYNTHETIC_FIXTURES": 6,
+    "V85_SYNTHETIC_SEGMENTS": 8,
+    "V85_SYNTHETIC_TOKENS": 5370,
+    "V85_CACHE_CROSS_RUN_PASS": 1,
+    "SCIENTIFIC_EXECUTION": 0,
+    "TRAINING_AUTHORIZED": 0,
+    "TRAINING_STARTED": 0,
+    "V85_BLIND_ACCESS": 0,
+    "V85_STARTED": 0
+  },
+  "cache_key": "v85-adapter-v1-ccaf945accf17cd29057eb10643fb4b7ae1a17385d69fd19c0655547c4d1bad6",
+  "cache_sha256": "535f65b51b662395776e417cfa917c9e4664d9efe74c633ca9350d3558d692d1",
+  "private_conversation_data_included": false,
+  "runs": [
+    {
+      "run_id": 50481912042,
+      "job_id": 155765648309,
+      "artifact_id": 17306977843,
+      "zip_sha256": "2daa1858f5808ebea3b5110c8bbcf3629aa92da7d26b745e2065f4c1581e6c39",
+      "json_sha256": "e13dfcb3d2d69a0f445a5f051b889bcb30a5fc7f2427fe4226d897e40c609cf9",
+      "cache_mode": "MISS_BUILD_SAVE",
+      "result": {
+        "cache_key": "v85-adapter-v1-ccaf945accf17cd29057eb10643fb4b7ae1a17385d69fd19c0655547c4d1bad6",
+        "cache_sha256": "535f65b51b662395776e417cfa917c9e4664d9efe74c633ca9350d3558d692d1",
+        "identity": {
+          "context_length": 2048,
+          "fixture_sha256": "2dfe5ac75bcb2a5beba9f3bbc68aace8fdb9e0fc64b43e1ea8795a1d2ec5e491",
+          "implementation": "CPython",
+          "machine": "x86_64",
+          "python": "3.12.3",
+          "schema": 1,
+          "scope": "SYNTHETIC_ONLY",
+          "sources_sha256": {
+            ".github/workflows/v85-cpu-adapter.yml": "ca2679a7c7660c9b8ed026ac7eddcc486374e95eab4324b7c5dd6c7b71b5078e",
+            "mini_kuzai/phase03_conversation.py": "ec75bff1abec33d3f6b7fde5cada462b66b7c484f006685c31761fb4d1dd7e2f",
+            "mini_kuzai/phase03_segmentation.py": "e8bf14c7bc90561c4d9e976f971ef603d75ec6158bd304a24b8ea35b0c86ecc8",
+            "mini_kuzai/phase03_v62_trainer.py": "5f8a43c12c8b36da462cc2e3823143051cb6642435013a964280f93c93ab123a",
+            "mini_kuzai/tokenizer_v56.py": "670d55ec9fe97662f28a81f31f0792a8be9b9391fd0949eca8d0ae664d8a166d",
+            "tests/test_v85_cpu_adapter.py": "18d794cb2df7bf589b1393317aeca957cf25c96d25462d3e3d5f78b10ca7f6c5",
+            "tools/v85_cpu_adapter.py": "ee90330c6b55311dd93ee351f151615f4a63cfa5b35a2bcceae6043d81c0cd56"
+          },
+          "system": "Linux",
+          "tokenizer_sha256": "343f67b15a0053fe6bba7eca90ffcc27d6a94036624b8afcd56f86c0aa046ba4"
+        },
+        "metrics": {
+          "SCIENTIFIC_EXECUTION": 0,
+          "TRAINING_AUTHORIZED": 0,
+          "TRAINING_STARTED": 0,
+          "V85_BLIND_ACCESS": 0,
+          "V85_CACHE_EXACT_HIT": 0,
+          "V85_CPU_ADAPTER_PASS": 1,
+          "V85_STARTED": 0,
+          "V85_SYNTHETIC_FIXTURES": 6,
+          "V85_SYNTHETIC_SEGMENTS": 8,
+          "V85_SYNTHETIC_TOKENS": 5370
+        },
+        "next_action": "REVIEW_DATA_RELEASE_AND_V85_PROTOCOL",
+        "run_attempt": 1,
+        "run_id": 50481912042,
+        "schema_version": 1,
+        "source_commit": "3daa719855a9d92930f1664f21d84de18a700e39",
+        "status": "ENGINEERING_PREFLIGHT_ONLY",
+        "step_id": "V85-CPU-ADAPTER-SYNTHETIC-001"
+      }
+    },
+    {
+      "run_id": 50482008178,
+      "job_id": 155765920734,
+      "artifact_id": 17307885254,
+      "zip_sha256": "386ab2e523fb482588e03475d541245d6d67701a2c59b2f9740397bd6e49916f",
+      "json_sha256": "799102ab0bfca9a3ce0968d446d8a2471d02c9c885d4bd2262ab98b5724a19bd",
+      "cache_mode": "EXACT_HIT_RECOMPUTE_VERIFY",
+      "result": {
+        "cache_key": "v85-adapter-v1-ccaf945accf17cd29057eb10643fb4b7ae1a17385d69fd19c0655547c4d1bad6",
+        "cache_sha256": "535f65b51b662395776e417cfa917c9e4664d9efe74c633ca9350d3558d692d1",
+        "identity": {
+          "context_length": 2048,
+          "fixture_sha256": "2dfe5ac75bcb2a5beba9f3bbc68aace8fdb9e0fc64b43e1ea8795a1d2ec5e491",
+          "implementation": "CPython",
+          "machine": "x86_64",
+          "python": "3.12.3",
+          "schema": 1,
+          "scope": "SYNTHETIC_ONLY",
+          "sources_sha256": {
+            ".github/workflows/v85-cpu-adapter.yml": "ca2679a7c7660c9b8ed026ac7eddcc486374e95eab4324b7c5dd6c7b71b5078e",
+            "mini_kuzai/phase03_conversation.py": "ec75bff1abec33d3f6b7fde5cada462b66b7c484f006685c31761fb4d1dd7e2f",
+            "mini_kuzai/phase03_segmentation.py": "e8bf14c7bc90561c4d9e976f971ef603d75ec6158bd304a24b8ea35b0c86ecc8",
+            "mini_kuzai/phase03_v62_trainer.py": "5f8a43c12c8b36da462cc2e3823143051cb6642435013a964280f93c93ab123a",
+            "mini_kuzai/tokenizer_v56.py": "670d55ec9fe97662f28a81f31f0792a8be9b9391fd0949eca8d0ae664d8a166d",
+            "tests/test_v85_cpu_adapter.py": "18d794cb2df7bf589b1393317aeca957cf25c96d25462d3e3d5f78b10ca7f6c5",
+            "tools/v85_cpu_adapter.py": "ee90330c6b55311dd93ee351f151615f4a63cfa5b35a2bcceae6043d81c0cd56"
+          },
+          "system": "Linux",
+          "tokenizer_sha256": "343f67b15a0053fe6bba7eca90ffcc27d6a94036624b8afcd56f86c0aa046ba4"
+        },
+        "metrics": {
+          "SCIENTIFIC_EXECUTION": 0,
+          "TRAINING_AUTHORIZED": 0,
+          "TRAINING_STARTED": 0,
+          "V85_BLIND_ACCESS": 0,
+          "V85_CACHE_EXACT_HIT": 1,
+          "V85_CPU_ADAPTER_PASS": 1,
+          "V85_STARTED": 0,
+          "V85_SYNTHETIC_FIXTURES": 6,
+          "V85_SYNTHETIC_SEGMENTS": 8,
+          "V85_SYNTHETIC_TOKENS": 5370
+        },
+        "next_action": "REVIEW_DATA_RELEASE_AND_V85_PROTOCOL",
+        "run_attempt": 1,
+        "run_id": 50482008178,
+        "schema_version": 1,
+        "source_commit": "a2d5dddc168ee6328f2f4acd5a7bb2be6f9f7fb6",
+        "status": "ENGINEERING_PREFLIGHT_ONLY",
+        "step_id": "V85-CPU-ADAPTER-SYNTHETIC-001"
+      }
+    }
+  ],
+  "next_action": "REVIEW_DATA_RELEASE_AND_V85_PROTOCOL",
+  "limitations": [
+    "Synthetic fixed tokenizer merges only; no actual frozen tokenizer or corpus.",
+    "Only the historical encode/segment functions compared; full stream construction and masks not tested.",
+    "Node 24 actions tested in new adapter workflow; older preflight workflow remains unchanged.",
+    "Scientific latest pointer unchanged; no START authorization."
+  ]
+}
