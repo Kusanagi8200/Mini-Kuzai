@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V85-RAW-INTEGRITY-GOGIT-TOOL-001",
+  "step_status": "PASS",
+  "status": "SYNTHETIC_RECEIPT_VALIDATION_ONLY",
+  "producer": "tools/v85_raw_integrity_gogit.py",
+  "source_commit": "8ecd7276fabda387171356b21ce9fdcbf7de4495",
+  "producer_git_blob_sha": "0459c2ce2657b88619885b70a3b7d83bd2d8408a",
+  "run_id": 50487257087,
+  "job_id": 155781888242,
+  "metrics": {
+    "SYNTHETIC_RECEIPT_SELF_TEST_PASS": 1,
+    "FHC2_RAW_HASH_EXECUTION_CONFIRMED": 0,
+    "FHC2_GOGIT_PUBLISH_CONFIRMED": 0,
+    "EXTERNAL_DATA_RELEASE_AUTHORIZED": 0,
+    "SCIENTIFIC_EXECUTION": 0,
+    "TRAINING_STARTED": 0,
+    "BLIND_ACCESS": 0
+  },
+  "private_conversation_data_included": false,
+  "next_action": "FHC2_RAW_TRAIN_HASH_AND_NUMERIC_GOGIT_RECEIPT",
+  "limitations": [
+    "Only synthetic receipt validation tested on hosted CI; actual FHC2 hash and transport not yet executed/verified."
+  ]
+}

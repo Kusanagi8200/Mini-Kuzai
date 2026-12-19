@@ -72,7 +72,7 @@ class PublicEvidenceTests(unittest.TestCase):
         self.assertEqual(metrics["REPRISE_BLIND_ACCESS"], 0)
         self.assertEqual(metrics["TRAINING_STARTED"], 0)
 
-    def test_06_v84_start_published_without_scientific_final(self):
+    def test_06_v84_start_and_final_published(self):
         request_path = ROOT / "automation/dev-flow/requests/V84-start.json"
         receipt_path = ROOT / "automation/dev-flow/receipts/V84-start.json"
         for path in (request_path, receipt_path):
@@ -92,12 +92,29 @@ class PublicEvidenceTests(unittest.TestCase):
             receipt["github_url"],
             "https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22",
         )
-        for relative in (
-            "automation/dev-flow/requests/V84-final.json",
-            "automation/dev-flow/receipts/V84-final.json",
-        ):
-            path = ROOT / relative
-            self.assertFalse(path.exists() or path.is_symlink())
+        self.assert_v84_final_receipt()
+
+    def assert_v84_final_receipt(self):
+        import hashlib
+        request_path = ROOT / "automation/dev-flow/requests/V84-final.json"
+        receipt_path = ROOT / "automation/dev-flow/receipts/V84-final.json"
+        for path in (request_path, receipt_path):
+            self.assertTrue(path.is_file())
+            self.assertFalse(path.is_symlink())
+        request = json.loads(request_path.read_text(encoding="utf-8"))
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(request, {
+            "schema_version": 1, "command": "FINAL-DEV-FLOW", "step": "V84",
+            "report": "reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json",
+        })
+        self.assertTrue((ROOT / request["report"]).is_file())
+        self.assertEqual(receipt["schema_version"], 1)
+        self.assertEqual(receipt["command"], "FINAL-DEV-FLOW")
+        self.assertEqual(receipt["step"], "V84")
+        self.assertEqual(receipt["status"], "PUBLISHED")
+        self.assertEqual(receipt["request_sha256"], hashlib.sha256(request_path.read_bytes()).hexdigest())
+        self.assertEqual(receipt["github_url"],
+                         "https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22#discussioncomment-20366053")
 
     def test_07_v84_proposed_protocol_preserves_scientific_gate(self):
         path = ROOT / "phases/MINI-KUZAI-PHASE-03-V84-CROSS-COORDINATE-FLIP-SET-STABILITY-001.md"
@@ -282,11 +299,7 @@ class PublicEvidenceTests(unittest.TestCase):
             "local checkpoints",
         ):
             self.assertIn(required.lower(), frozen.lower())
-        for relative in (
-            "automation/dev-flow/requests/V84-final.json",
-            "automation/dev-flow/receipts/V84-final.json",
-        ):
-            self.assertFalse((ROOT / relative).exists())
+        self.assert_v84_final_receipt()
 
     def test_17_v84_two_arm_threshold_and_repeat_are_explicit(self):
         frozen = (ROOT / "phases/MINI-KUZAI-PHASE-03-V84-FROZEN-MATCHED-FLIP-SET-PROTOCOL-002.md").read_text(encoding="utf-8")

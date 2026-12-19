@@ -1,0 +1,41 @@
+name: V85 hosted normalization synthetic preflight
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - ".github/workflows/v85-hosted-normalization-self-test.yml"
+      - "tools/v85_hosted_normalization_check.py"
+      - "tools/v85_hosted_normalization_relay.py"
+      - ".github/workflows/v85-hosted-normalization-check.yml"
+      - "config/v85-hosted-locator-requirements.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_hosted_normalization_check.py
+            /tools/v85_hosted_locator_check.py
+            /config/v85-hosted-locator-requirements.txt
+      - name: Install hash-pinned CPU wheels
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e data
+          test "$(git rev-parse HEAD:tools/v85_hosted_locator_check.py)" = 5621762e2dc2877220fc8b2873a9473b6d12ed80
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          python3 -m venv "$RUNNER_TEMP/v85-locator-venv"
+          "$RUNNER_TEMP/v85-locator-venv/bin/python" -m pip --isolated --disable-pip-version-check install --index-url https://pypi.org/simple --no-cache-dir --require-hashes --only-binary=:all: --no-deps -r config/v85-hosted-locator-requirements.txt
+      - name: Validate recovered normalization on synthetic examples only
+        run: "$RUNNER_TEMP/v85-locator-venv/bin/python tools/v85_hosted_normalization_check.py --self-test"

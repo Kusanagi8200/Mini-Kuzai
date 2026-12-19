@@ -1,0 +1,56 @@
+name: V85 scientific design freeze metadata preflight
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - ".github/workflows/v85-design-freeze-preflight.yml"
+      - "tools/v85_design_freeze_preflight.py"
+      - "config/v85-scientific-design-freeze-001.json"
+      - "docs/V85-SCIENTIFIC-DESIGN-FREEZE-001.md"
+
+permissions:
+  contents: read
+
+jobs:
+  design-metadata-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_design_freeze_preflight.py
+            /config/v85-scientific-design-freeze-001.json
+            /config/v85-controlled-cpu-allowlist.json
+            /mini_kuzai/phase03_v62_trainer.py
+            /reports/assistant-results/history/V85-DIRECT-KEEP-LOCATOR-INVENTORY-001.json
+            /reports/assistant-results/history/V85-HOSTED-NORMALIZATION-CHECK-001.json
+            /reports/assistant-results/history/V85-CONTROLLED-CPU-PREFLIGHT-001.json
+            /reports/assistant-results/history/V85-EXTERNAL-PROVENANCE-METADATA-001.json
+            /reports/assistant-results/history/V85-EXTERNAL-RAW-TRAIN-INTEGRITY-001.json
+            /reports/assistant-results/history/V85-EXTERNAL-DIRECT-KEEP-METADATA-001.json
+            /reports/assistant-results/history/V85-HOSTED-NORMALIZATION-TRANSPORT-001.json
+            /reviews/smoltalk-v59-final-mix-freeze-authorization/FINAL-MIX-FREEZE-001.json
+            /reviews/smoltalk-v62-training-authorization/TRAINING-FREEZE-001.json
+            /reviews/smoltalk-v59-final-mix-policy/direct-keep-001.json
+      - name: Verify the design freeze without corpus or model access
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e data
+          python3 tools/v85_design_freeze_preflight.py --output "$RUNNER_TEMP/v85-design-freeze.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v85-design-freeze.json.sha256
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v85-design-freeze-aggregate
+          path: |
+            ${{ runner.temp }}/v85-design-freeze.json
+            ${{ runner.temp }}/v85-design-freeze.json.sha256
+          retention-days: 7
+          if-no-files-found: error

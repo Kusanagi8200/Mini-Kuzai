@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "scope_id": "V85-CONTROLLED-CPU-PREFLIGHT-001",
+  "base_commit": "47053cea672558c6ac172083769fea4eb26ac61b",
+  "authorized_scope": "READ_ONLY_ENGINEERING_PARITY",
+  "operator_confirmation_date": "2026-12-19",
+  "source_tree": "2ca039276afd7eb2da7378a7c90bd6c4cb1e5cd0",
+  "training_authorized": false,
+  "scientific_execution_authorized": false,
+  "public_external_pool_authorized": false,
+  "blind_authorized": false,
+  "expected": {
+    "train_files": 19,
+    "train_records": 107,
+    "train_groups": 29,
+    "train_segments": 107,
+    "train_tokens": 24539,
+    "validation_files": 18,
+    "validation_records": 36,
+    "validation_groups": 18,
+    "vocab_size": 1024,
+    "context_length": 2048
+  },
+  "data_files": [
+    {
+      "path": "data/phase-03/train/train-pilot-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "8aefe889a9e43e108cb3b99370c81e32668da77e",
+      "sha256": "238149a07d3fe838466b45303b50ed93b6707e3302b27ecc8fbd54835078fb3a",
+      "records": 6
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b01-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "11cff23f45410293e3cfb56f44d250797934ee3b",
+      "sha256": "46c4aa3251a5c3c654918eda6579d1510aac6d2471bfda490838b72a41b09e62",
+      "records": 6
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b02-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "26cb915072525720ee192009dee2af30c748f7d7",
+      "sha256": "c2f74cb02a6a089c90a472ead8ab791b3f9266934ac466798874a9ad7b5a2e5a",
+      "records": 8
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b03-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "2156a711cb1899cd7dc595d7da063d86c4cc488b",
+      "sha256": "fa54bd6107a1a68e73980356dbf6173383b9b734f84e0276b67099408a37e6d2",
+      "records": 8
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b04-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "a7493852aa946e02eeeaa9181bb62e3f9f5be3ff",
+      "sha256": "2f4ed3db2285ca00d22218c3007575b9ca04fb708dcd53cd158651f7c29d045e",
+      "records": 3
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b05-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "e8235dcc4a619fdc39211a85ab8e79212f3c5ec9",
+      "sha256": "40aa16e8269fe740890afadb2601ea519983df9eaf791e46473956979e95e529",
+      "records": 6
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b06-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "bc03cdd2a791748eadcfd07d23f54c38720f46ad",
+      "sha256": "ff82a25da8243e26b2a5d3403fcd922caa765fcc6ccd1235931775c38fb3e100",
+      "records": 8
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b07-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "9457bca473617318ccaab3979c5f1a04a30f9d16",
+      "sha256": "1b2827bb5eca8a6458027869e34248457811911090b687d44be19768d8207b4d",
+      "records": 3
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b08-v0.5.jsonl",
+      "split": "train",
+      "git_blob_sha": "657fe83a7bfb7c8f85edd13f6ad0316d4c3dce16",
+      "sha256": "cd13755b733e0584850194b2b247a95b4b4c186561d399b767679ca2d06a77e9",
+      "records": 8
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b09-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "4c632e27d129f949852a62d1d4b0dd395454132e",
+      "sha256": "e6f8b1c5767b212caa36f91263583009b141e06766fc87fd1fca573860441bb3",
+      "records": 3
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b10-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "54aded991b260beb5fd4f06e492dd2c9d9ee0d9e",
+      "sha256": "468f4af239c66cc35db29541f628ce232ae70c595fb6e3de00be1b1d780c92f1",
+      "records": 6
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b11-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "1e57bdcd4c14cb1f32014b52e1fec616860d1513",
+      "sha256": "20589a6cd7a033c6d65d374c3a63646863bc8a573d566621de41dfe49364c79f",
+      "records": 8
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b12-v0.3.jsonl",
+      "split": "train",
+      "git_blob_sha": "6eb1b862c1e36600b3b573f3454c287adeabce63",
+      "sha256": "0d435f6b444951494a6c19a09d557dfb055ea76918a98025f636d2b289ed9ab6",
+      "records": 8
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b13-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "6c16b174876752fe15cfd5771bf32002f85fa38c",
+      "sha256": "c685df8e5f4157d9448588ffd56b2a82ec6204c8d6101a51c0758897dd01095e",
+      "records": 3
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b14-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "8e13edc46c02ad05f08b07f661e4a779e39075c7",
+      "sha256": "70875cef54f84302a9d6701e72c65032bf4b50c8c311e5692c334d9071a68774",
+      "records": 3
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b15-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "7fc707acca6de25598e628265a2a03a909cb5a1b",
+      "sha256": "65889fdf4b472b56fff470a3b9e0c30513146b82cd2cfe5b4a473a9209a5b3a4",
+      "records": 3
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b16-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "b523779c1ddc50335292c7db24d6491100ef1f1b",
+      "sha256": "6f9d4d21cd43a2006ac47c26cb061d0734bc706622997bdd7ceb66682dc2dce6",
+      "records": 8
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b17-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "3a0a6eb4a22d85fd5c0f878a476a977e40ddaa68",
+      "sha256": "8a1ab6e0d60d0fad9e99ed5fe4892d6b7aaa81c6d2d7e763b3b7b6d3f4b960fe",
+      "records": 3
+    },
+    {
+      "path": "data/phase-03/train/train-batch-b18-v0.2.jsonl",
+      "split": "train",
+      "git_blob_sha": "8f8035d402cfd01021c3ab4ee1895c4d5f473b69",
+      "sha256": "bb1df759d79ea2ad58ccc8fa018c717702775b5f293505da52c9180fdec7fc72",
+      "records": 6
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b01-v0.2.jsonl",
+      "split": "validation",
+      "git_blob_sha": "f5aef6f21f53b0f723bf64c2f2c74a0b749b0681",
+      "records": 2,
+      "behavior": "B01"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b02-v0.3.jsonl",
+      "split": "validation",
+      "git_blob_sha": "b7875fd2b3adb138d59a7c442b4d2b38e7324b47",
+      "records": 2,
+      "behavior": "B02"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b03-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "8166c7f381e501515b1461fcb5d66b232702d1fe",
+      "records": 2,
+      "behavior": "B03"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b04-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "5481509165aabf0f4e4c888b88aa893ffa96b80c",
+      "records": 2,
+      "behavior": "B04"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b05-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "10d262ce7ecf809d07591fd19a94ed105274c332",
+      "records": 2,
+      "behavior": "B05"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b06-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "6aefb45d531a768cf7a344d311f448270fa6cc63",
+      "records": 2,
+      "behavior": "B06"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b07-v0.2.jsonl",
+      "split": "validation",
+      "git_blob_sha": "d0682736d44c9113c00db25430551fad3f434014",
+      "records": 2,
+      "behavior": "B07"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b08-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "e701b182cff0f9007934f8852ad0b89ee0dd49ff",
+      "records": 2,
+      "behavior": "B08"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b09-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "681ef16fa554f6f3bf1fbbe7dd61ce44cb00f378",
+      "records": 2,
+      "behavior": "B09"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b10-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "5cbcff76aaba2ec6fcbb0446422dd42ccc13b66f",
+      "records": 2,
+      "behavior": "B10"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b11-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "95c3be4c65790d9ed2baab901e72e59d121e2887",
+      "records": 2,
+      "behavior": "B11"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b12-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "06c250b35826099b3eceb6854cdd2973a22ec4f8",
+      "records": 2,
+      "behavior": "B12"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b13-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "3ca79ab5eff9c7bd9dadb21655de0fc993149739",
+      "records": 2,
+      "behavior": "B13"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b14-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "a904d1b52461824ec77b97db6e547dad853af6e9",
+      "records": 2,
+      "behavior": "B14"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b15-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "e5f3955eb72ccc90f01a0ffdccd6deae0f58135b",
+      "records": 2,
+      "behavior": "B15"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b16-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "eb5ebc64c25070b99d1df42ffeb0220d8e4163b9",
+      "records": 2,
+      "behavior": "B16"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b17-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "f13155829927bf55bd43c17665e3a947d7f773cb",
+      "records": 2,
+      "behavior": "B17"
+    },
+    {
+      "path": "data/phase-03/validation/validation-batch-b18-v0.1.jsonl",
+      "split": "validation",
+      "git_blob_sha": "3927fafa2e304c89c7468baf78830d6965de078c",
+      "records": 2,
+      "behavior": "B18"
+    },
+    {
+      "path": "data/phase-03/tokenizers/tokenizer-v56-final.json",
+      "split": "tokenizer",
+      "git_blob_sha": "e27dbc173a9e8e4a73657d9ef7759878c7332ca0",
+      "sha256": "cd511d08430c40069139546c4539d5edb7f3236656ba80ff430a8f3b13d4a97a"
+    }
+  ],
+  "source_pins": {
+    "mini_kuzai/tokenizer_v56.py": "e36589a107fec75d13e77c0c88e03da337fab88f",
+    "mini_kuzai/phase03_conversation.py": "6da3a9b9bdf85f91be297ee839bb1ba647156bc3",
+    "mini_kuzai/phase03_segmentation.py": "c8f935901bba69ee3acdd9959c28cf2b5e3e325f",
+    "mini_kuzai/phase03_v62_trainer.py": "d16da9eea359e5af50335e5b7d0745094ce9585b"
+  },
+  "adapter_sha256": "ee90330c6b55311dd93ee351f151615f4a63cfa5b35a2bcceae6043d81c0cd56"
+}

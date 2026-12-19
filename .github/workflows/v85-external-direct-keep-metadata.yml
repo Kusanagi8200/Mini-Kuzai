@@ -1,0 +1,45 @@
+name: V85 direct keep public metadata
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - ".github/workflows/v85-external-direct-keep-metadata.yml"
+      - "tools/v85_external_direct_keep_metadata.py"
+
+permissions:
+  contents: read
+
+jobs:
+  public-metadata-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v85_external_direct_keep_metadata.py
+            /reviews/smoltalk-v59-final-mix-freeze-authorization/FINAL-MIX-FREEZE-001.json
+            /reviews/smoltalk-v62-training-authorization/TRAINING-FREEZE-001.json
+            /reviews/smoltalk-v59-final-mix-policy/direct-keep-001.json
+            /reports/assistant-results/history/V85-EXTERNAL-RAW-TRAIN-INTEGRITY-001.json
+      - name: Validate frozen public metadata only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e data
+          python3 tools/v85_external_direct_keep_metadata.py "$RUNNER_TEMP/v85-direct-keep-metadata.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v85-direct-keep-metadata.json.sha256
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v85-direct-keep-metadata-aggregate
+          path: |
+            ${{ runner.temp }}/v85-direct-keep-metadata.json
+            ${{ runner.temp }}/v85-direct-keep-metadata.json.sha256
+          retention-days: 14
+          if-no-files-found: error

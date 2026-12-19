@@ -1,0 +1,100 @@
+name: V85 CPU adapter synthetic equivalence
+
+on:
+  push:
+    branches:
+      - design/v85-cpu-first-20261213
+    paths:
+      - ".github/workflows/v85-cpu-adapter.yml"
+      - "tools/v85_cpu_adapter.py"
+      - "tests/test_v85_cpu_adapter.py"
+      - "docs/V85-CPU-ADAPTER.md"
+      - "mini_kuzai/tokenizer_v56.py"
+      - "mini_kuzai/phase03_conversation.py"
+      - "mini_kuzai/phase03_segmentation.py"
+      - "mini_kuzai/phase03_v62_trainer.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v85-cpu-adapter-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  adapter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5, Node 24
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/v85_cpu_adapter.py
+            tests/test_v85_cpu_adapter.py
+            mini_kuzai/tokenizer_v56.py
+            mini_kuzai/phase03_conversation.py
+            mini_kuzai/phase03_segmentation.py
+            mini_kuzai/phase03_v62_trainer.py
+            .github/workflows/v85-cpu-adapter.yml
+
+      - name: Check exact source and synthetic equivalence
+        id: identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test ! -e data
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+          python3 --version
+          nproc
+          python3 -m unittest discover -s tests -p test_v85_cpu_adapter.py -v
+          key="$(python3 -m tools.v85_cpu_adapter key)"
+          [[ "$key" =~ ^v85-adapter-v1-[0-9a-f]{64}$ ]]
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Restore exact content-addressed synthetic cache
+        id: cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5, Node 24
+        with:
+          path: ${{ runner.temp }}/v85-adapter-cache/records.json
+          key: ${{ steps.identity.outputs.key }}
+
+      - name: Build synthetic cache on miss only
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          python3 -m tools.v85_cpu_adapter build --cache "$RUNNER_TEMP/v85-adapter-cache/records.json"
+
+      - name: Verify cache against recomputation and produce evidence
+        env:
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          python3 -m tools.v85_cpu_adapter verify \
+            --cache "$RUNNER_TEMP/v85-adapter-cache/records.json" \
+            --output "$RUNNER_TEMP/v85-cpu-adapter.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v85-cpu-adapter.json.sha256
+
+      - name: Save verified synthetic cache on miss
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5, Node 24
+        with:
+          path: ${{ runner.temp }}/v85-adapter-cache/records.json
+          key: ${{ steps.identity.outputs.key }}
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, Node 24
+        with:
+          name: v85-cpu-adapter-evidence
+          path: |
+            ${{ runner.temp }}/v85-cpu-adapter.json
+            ${{ runner.temp }}/v85-cpu-adapter.json.sha256
+          retention-days: 14
+          if-no-files-found: error

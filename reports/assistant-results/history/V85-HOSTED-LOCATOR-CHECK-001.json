@@ -1,0 +1,41 @@
+{
+  "limitations": [
+    "Public source byte hashes, file-local zero-based candidate offsets and source labels checked.",
+    "Canonical raw-message SHA is only a single unmodified identity diagnostic, not a reconstruction of historical normalization.",
+    "Source label/bounds match alone does not establish exact record identity or historical transformation."
+  ],
+  "metrics": {
+    "BLIND_ACCESS": 0,
+    "DIRECT_KEEP_TRANSFORM_VERIFIED": 0,
+    "LOCAL_POOL_TRANSFER": 0,
+    "MESSAGE_SCHEMA_MATCH": 165,
+    "PRIVATE_LOCATORS_VALIDATED": 165,
+    "PRIVATE_MANIFEST_PUBLISHED": 0,
+    "PUBLIC_TRAIN_SHARDS_HASH_MATCH": 4,
+    "RAW_CANONICAL_ASCII_SHA_MATCH_DIAGNOSTIC": 125,
+    "RAW_DATA_ARTIFACTS": 0,
+    "ROW_BOUNDS_MATCH": 165,
+    "ROW_GROUPS_DECODED": 140,
+    "SCIENTIFIC_EXECUTION": 0,
+    "SOURCE_LABEL_MATCH": 165,
+    "SOURCE_ROW_SEMANTICS_VERIFIED": 0,
+    "TRAINING_STARTED": 0,
+    "TRAIN_ROWS_METADATA": 460341,
+    "UPSTREAM_TEST_ACCESS": 0
+  },
+  "next_action": "RECOVER_HISTORICAL_NORMALIZATION_RECIPE",
+  "phase": "03",
+  "project": "Mini-Kuzai",
+  "run_id": 50489597856,
+  "schema_version": 1,
+  "source_commit": "8884dadb4ca1379934674066cd39d53539e06240",
+  "status": "HOSTED_LOCATOR_STRUCTURE_ONLY",
+  "step_id": "V85-HOSTED-LOCATOR-CHECK-001",
+  "step_status": "PASS",
+  "evidence_origin": "GITHUB_HOSTED_ACTIONS_ARTIFACT_VERIFIED",
+  "artifact_id": 17309618768,
+  "artifact_zip_sha256": "b1613348fd54c2774b527b8cab01820908ce9721f80b9e8b1d9e5a969cb234a0",
+  "report_sha256": "5e4ba01c6126ac83802370768eabb25192c858b2aac0c799590b608ac663c401",
+  "private_conversation_data_included": false,
+  "private_manifest_included": false
+}

@@ -1,0 +1,28 @@
+name: V85 ephemeral transport smoke test
+on:
+  push:
+    branches: [design/v85-cpu-first-20261213]
+    paths: ['.github/workflows/v85-ephemeral-transport.yml', 'docs/V85-TRANSPORT-TRIGGER.txt']
+permissions: {}
+jobs:
+  synthetic-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify synthetic secret without logging its value
+        env:
+          V85_PROBE: ${{ secrets.V85_TRANSPORT_SYNTHETIC_PROBE }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+          import hmac
+          value = os.environ.get("V85_PROBE", "")
+          if not hmac.compare_digest(value, "V85_SYNTHETIC_TRANSPORT_ONLY"):
+              print("SYNTHETIC_TRANSPORT=FAIL")
+              sys.exit(1)
+          print("SYNTHETIC_TRANSPORT=PASS")
+          print("PRIVATE_LOCATORS_TRANSFERRED=0")
+          print("TRAINING_STARTED=0")
+          print("BLIND_ACCESS=0")
+          PY

@@ -1,0 +1,47 @@
+{
+  "limitations": [
+    "Counts are historical metadata, not reconstructed corpus contents.",
+    "Public policy contains no source_file or source_row; exact coordinates and normalization remain unverified.",
+    "Source labels do not establish individual upstream source revision or license."
+  ],
+  "metrics": {
+    "BLIND_ACCESS": 0,
+    "DATA_TRANSFER": 0,
+    "DIRECT_KEEP_LOCATORS_VERIFIED": 0,
+    "DIRECT_KEEP_TRANSFORM_VERIFIED": 0,
+    "EXTERNAL_DATA_RELEASE_AUTHORIZED": 0,
+    "FROZEN_ID_MATCH": 165,
+    "FROZEN_STREAMS_MATCH": 3,
+    "HISTORICAL_SEGMENTS_METADATA": 238,
+    "HISTORICAL_TOKENS_METADATA": 270877,
+    "LOCAL_POOL_ACCESS": 0,
+    "LOCATORS_AVAILABLE_IN_POLICY": 0,
+    "PUBLIC_DIRECT_KEEP_CONVERSATIONS": 165,
+    "RAW_TRAIN_SHARDS_HASH_MATCH_PRIOR_RECEIPT": 4,
+    "SCIENTIFIC_EXECUTION": 0,
+    "SOURCE_LABELS_MATCH": 4,
+    "TRAINING_STARTED": 0,
+    "UPSTREAM_TEST_ACCESS": 0
+  },
+  "next_action": "REVIEW_LOCATOR_EXTRACTION_PERMISSION_AND_NORMALIZATION",
+  "phase": "03",
+  "project": "Mini-Kuzai",
+  "run_id": 50487922125,
+  "schema_version": 1,
+  "source_commit": "0a7b056052ee6cea95f112b416a617cf8d2b5391",
+  "source_label_counts": {
+    "explore-instruct-rewrite": 6,
+    "openhermes-50k": 43,
+    "self-oss-instruct": 9,
+    "smol-magpie-ultra-short": 107
+  },
+  "status": "HOSTED_PUBLIC_METADATA_ONLY",
+  "step_id": "V85-EXTERNAL-DIRECT-KEEP-METADATA-001",
+  "step_status": "PASS",
+  "evidence_origin": "GITHUB_HOSTED_ACTIONS_ARTIFACT_VERIFIED",
+  "artifact_id": 17309518263,
+  "artifact_zip_sha256": "bc80b98609d0505d8991ecfe0937c83f998a216d6f34c2c36f9c629a529ed03f",
+  "report_sha256": "4c07947f00213ac23e65c76079175da7d3b5f3c2e1a8369e14c5b851078a0b5a",
+  "private_conversation_data_included": false,
+  "private_manifest_included": false
+}
