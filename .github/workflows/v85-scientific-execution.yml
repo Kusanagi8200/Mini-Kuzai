@@ -22,7 +22,6 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /mini_kuzai/__init__.py
             /mini_kuzai/tokenizer_v56.py
             /mini_kuzai/phase03_conversation.py
             /mini_kuzai/phase03_segmentation.py
@@ -79,7 +78,10 @@ jobs:
             /automation/dev-flow/receipts/V85-start.json
             /.github/workflows/v85-scientific-execution.yml
       - name: Verify authorization before staging
-        run: python3 -c 'from tools.v85_execution_gate import verify_execution_authorization; verify_execution_authorization()'
+        run: |
+          set -euo pipefail
+          test ! -e mini_kuzai/__init__.py
+          python3 -c 'from tools.v85_execution_gate import verify_execution_authorization; verify_execution_authorization()'
       - name: Install locked CPU dependencies
         run: |
           set -euo pipefail
