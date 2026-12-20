@@ -516,6 +516,7 @@ BLIND access               --> NO
 Semantic validation        --> NOT COMPLETE
 Semantic claim             --> NO
 V85 engineering status     --> CLOSED / SCIENTIFIC EXECUTION DEFERRED
+V85 technical FINAL        --> TRI-CHANNEL VERIFIED / GOGIT PASS
 Next scientific step       --> PAUSED / OPERATOR DECISION REQUIRED
 ```
 
@@ -550,7 +551,7 @@ V84 closure evidence -->
 - [Cross-channel media receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V84-final.json) --> committed
 - [Automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
 
-V84 remains the latest completed scientific and cross-channel step. V85 START is published ([Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38)); the [V85 engineering milestone is closed](../docs/V85-ENGINEERING-CLOSURE-001.md) with [verified hosted CPU evidence](../reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json). The full historical scientific run is deferred, not completed, and no scientific FINAL or media request was created. Further training is not authorized, BLIND remains closed, and no subsequent step is authorized.
+V84 remains the latest validated scientific step. V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19). V85 is technically closed (`ENGINEERING_CLOSED_SCIENTIFIC_EXECUTION_DEFERRED`); the real full-corpus comparison was not executed. The synthetic checks are not a scientific result. Training and BLIND access remain prohibited. V86 is restricted to the controlled corpus, with execution subject to a separate pinned authorization.
 
 Immutable V81 closure evidence -->
 
@@ -561,7 +562,7 @@ Immutable V81 closure evidence -->
 
 ## Historical checkpoint chronology - V53 to V59
 
-The following corpus and mixture narrative is preserved as a historical sequence. The verified current status is the V84 closure above.
+The following corpus and mixture narrative is preserved as a historical sequence. The latest validated scientific status is the V84 closure above; V85 is a separate engineering closure.
 
 
 V53 closed canonical TRAIN at 107 records across all 29 TRAIN semantic groups.

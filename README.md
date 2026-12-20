@@ -36,6 +36,7 @@ The current trained state remains on the **V62 run lineage**, but V81 explicitly
 | V84 semantic claim | **0 / NONE** |
 | V84 media flow | **CLOSED / TRI-CHANNEL VERIFIED** |
 | V85 engineering milestone | **CLOSED / SCIENTIFIC EXECUTION DEFERRED** |
+| V85 cross-channel technical FINAL | **VERIFIED / GOGIT PASS** |
 
 ## Development phases
 
@@ -262,9 +263,9 @@ scientific GOGIT PASS
 
 The reconciler is bounded and stops on unknown failures. It may only auto-recover known idempotent states. Media publication remains independent from scientific validity.
 
-V84 remains the latest completed scientific and cross-channel step. V85 START is published ([Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38)); the [V85 engineering milestone is closed](docs/V85-ENGINEERING-CLOSURE-001.md) with [verified hosted CPU evidence](reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json). The full historical scientific run is deferred, not completed, and no scientific FINAL or media request was created. Further training is not authorized, BLIND remains closed, and no subsequent step is authorized.
+V84 remains the latest validated scientific step. V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19). V85 is technically closed (`ENGINEERING_CLOSED_SCIENTIFIC_EXECUTION_DEFERRED`); the real full-corpus comparison was not executed. The synthetic checks are not a scientific result. Training and BLIND access remain prohibited. V86 is restricted to the controlled corpus, with execution subject to a separate pinned authorization.
 
-Project is paused at the V85 engineering milestone. Any future scientific protocol or reopening requires an explicit operator decision. No prior scientific evidence is to be rewritten.
+START publication and scientific execution are separate authorization boundaries. Historical scientific reports remain immutable.
 
 ## Safety boundary
 
