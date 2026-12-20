@@ -1,0 +1,9 @@
+{
+  "step_id": "V86-FINAL-PIPER-PREFLIGHT-001",
+  "step_status": "PASS",
+  "source_commit": "cb54ce4807116f3b5c0d1eb4cb47a3bf8161c8ed",
+  "narration_seconds": 48.925,
+  "editorial_sha256": "e8938cc3c7c4455ab7594f844c6a751bca9affb106946d6022c4183c4d205b31",
+  "training_started": 0,
+  "blind_access": 0
+}
