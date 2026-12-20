@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V86-CONTROLLED-SCIENTIFIC-EXECUTION-001",
+  "step_status": "PASS",
+  "status": "CONTROLLED_REFERENCE_PARITY_PASS",
+  "evidence_origin": "GITHUB_HOSTED_ACTIONS_JOB_LOGS_AND_AGGREGATE_SHA256_VERIFIED",
+  "source_commit": "28a1be377777f3efae56503d45a667ad8794d3b6",
+  "freeze_commit": "6484e6d4e4d383a5d534c37add7d90ec75dcf274",
+  "freeze_sha256": "77dadfb3cd3a38d69037ef011e2799a42c0655e51dc794d4bfed0494af538293",
+  "permit_sha256": "883e2b4da9f1bb770760bcf15919d0a1478ac4cb4ae3d23dd922115b72eaf18a",
+  "run_id": 50637158584,
+  "run_attempt": 1,
+  "job_ids": [
+    156248889512,
+    156248933676,
+    156248933678,
+    156249304175
+  ],
+  "aggregate_sha256": "4fbb5f3bc8c43c1071111a773d96b591e91c2d92acfa2edb51c8bb4b2d15a848",
+  "artifacts": [
+    {
+      "id": 17370531425,
+      "name": "v86-controlled-2",
+      "digest": "sha256:93435c12b55d80097fe129a05bbcb31b22face792310664767aada8e6fba493c",
+      "expired": false
+    },
+    {
+      "id": 17370053154,
+      "name": "v86-controlled-scientific-aggregate",
+      "digest": "sha256:e1a57b8bca5f88b7c125224b29f139f534473e1cebd65a844bc3faca2e18c11d",
+      "expired": false
+    },
+    {
+      "id": 17369609283,
+      "name": "v86-controlled-1",
+      "digest": "sha256:5c8050abe113e765b6485abf14a47d108797fde71b1567f86742b345d9a7c56f",
+      "expired": false
+    }
+  ],
+  "metrics": {
+    "SCIENTIFIC_EXECUTION": 1,
+    "TRAIN_RECORDS": 107,
+    "TRAIN_EXPOSURE_TOKENS": 24539,
+    "VALIDATION_RECORDS": 36,
+    "VALIDATION_EXPOSURE_TOKENS": 9242,
+    "V86_HOSTED_REPLICAS_PASS": 2,
+    "V86_ARRAY_MISMATCHES": 0,
+    "V86_INPUT_GIT_BLOB_MATCHES": 38,
+    "V86_FROZEN_INPUT_SHA256_MATCHES": 20,
+    "V86_INPUT_SHA256_CALCULATED": 38,
+    "V86_SPLIT_DISJOINT_PASS": 1,
+    "TRAINING_AUTHORIZED": 0,
+    "TRAINING_STARTED": 0,
+    "BLIND_ACCESS": 0,
+    "CHECKPOINT_ACCESS": 0,
+    "EXTERNAL_POOL_ACCESS": 0,
+    "RAW_DATA_PUBLISHED": 0
+  },
+  "private_conversation_data_included": false,
+  "aggregate": {
+    "freeze_sha256": "77dadfb3cd3a38d69037ef011e2799a42c0655e51dc794d4bfed0494af538293",
+    "input_manifest_sha256": "6ad4ac63974584d0702184fc1ed055631502bef17f21530aeab39f5699fb531c",
+    "metrics": {
+      "BLIND_ACCESS": 0,
+      "CHECKPOINT_ACCESS": 0,
+      "EXTERNAL_POOL_ACCESS": 0,
+      "RAW_DATA_PUBLISHED": 0,
+      "TRAINING_AUTHORIZED": 0,
+      "TRAINING_STARTED": 0,
+      "array_parity_pass": 1,
+      "batch_1": {
+        "array_mismatches": 0,
+        "batches": 107,
+        "exposure": 24539,
+        "intermediate": 17,
+        "predicted": 24432,
+        "terminal": 107
+      },
+      "batch_8": {
+        "array_mismatches": 0,
+        "batches": 14,
+        "exposure": 24539,
+        "intermediate": 17,
+        "predicted": 24432,
+        "terminal": 107
+      },
+      "file_blob_matches": 38,
+      "frozen_sha256_matches": 20,
+      "input_sha256_calculated": 38,
+      "source_pin_pass": 1,
+      "split_disjoint_pass": 1,
+      "train": {
+        "exposure": 24539,
+        "groups": 29,
+        "lexical": 24325,
+        "predicted": 24432,
+        "records": 107,
+        "segments": 107
+      },
+      "validation": {
+        "exposure": 9242,
+        "groups": 18,
+        "lexical": 9170,
+        "predicted": 9206,
+        "records": 36,
+        "segments": 36
+      }
+    },
+    "next_action": "REVIEW_AUTHORIZED_V86_SCIENTIFIC_RESULTS",
+    "permit_sha256": "883e2b4da9f1bb770760bcf15919d0a1478ac4cb4ae3d23dd922115b72eaf18a",
+    "replica_sha256": [
+      "8f0927a8efcc5086d59fb81130dbf5cf6e6df522a0ccfb179ee51fda0e711893",
+      "d2e1cea9836cdb6e7e11ce037e76ff90bbd9b6a940df02c72f836d5fabda2029"
+    ],
+    "replicas_verified": 2,
+    "run_attempt": 1,
+    "run_id": 50637158584,
+    "runtime": {
+      "cuda": false,
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "torch": "2.6.0+cpu"
+    },
+    "schema_version": 1,
+    "scope": "CONTROLLED_TRAIN_VALIDATION_ONLY",
+    "source_commit": "28a1be377777f3efae56503d45a667ad8794d3b6",
+    "status": "CONTROLLED_REFERENCE_PARITY_PASS",
+    "step_id": "V86-CONTROLLED-SCIENTIFIC-EXECUTION-001"
+  },
+  "scientific_latest_git_blob_preserved": "b6b8c92e84d2ece33fab21fe6fda241743be25e3",
+  "limitations": [
+    "Controlled TRAIN and VALIDATION only; no external corpus or BLIND; no model, checkpoint, training, validation-loss or capability measurement.",
+    "TRAIN targets and masks matched extracted historical functions at batch sizes 1 and 8; VALIDATION tokenization checked, not training masks. No full historical mixture traversal or full-corpus scientific comparison.",
+    "38 input Git blobs matched, SHA-256 measured for all 38, including 20 historical SHA-256 pins. The remaining 18 have Git identity and measured SHA-256, not an earlier SHA-256 reference.",
+    "Aggregate JSON from job log was independently hash-verified; replica report hashes match job logs and hosted aggregate verified both sidecars. Archive digests recorded from GitHub metadata; ZIP files not independently downloaded.",
+    "Scientific latest and FINAL-DEV-FLOW remain unchanged pending separate scientific review/final."
+  ],
+  "next_action": "REVIEW_AUTHORIZED_V86_SCIENTIFIC_RESULTS"
+}
