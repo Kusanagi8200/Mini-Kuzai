@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "step": "V86",
+  "status": "AUTHORIZED_CONTROLLED_SCIENTIFIC_ONLY",
+  "scope": "CONTROLLED_TRAIN_VALIDATION_ONLY",
+  "authorized_by": "Kusanagi8200",
+  "implementation_commit": "0ca1ce82af066995a935e8fbedbf5971f71734d8",
+  "freeze_commit": "6484e6d4e4d383a5d534c37add7d90ec75dcf274",
+  "freeze_sha256": "77dadfb3cd3a38d69037ef011e2799a42c0655e51dc794d4bfed0494af538293",
+  "approved_parent_commit": "d155f97381ba1b2825f1ac4c463182509668e210",
+  "start_receipt_sha256": "7df939eacdb5d0479a1867ed216cf0739624cf4749733c84996fa191dbd415c6",
+  "scientific_execution_authorized": true,
+  "max_replicas": 2,
+  "training_authorized": false,
+  "blind_authorized": false,
+  "checkpoint_authorized": false,
+  "external_pool_authorized": false,
+  "raw_publication_authorized": false,
+  "cache_authorized": false
+}
