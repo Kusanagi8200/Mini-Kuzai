@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001",
+  "step_status": "PASS",
+  "status": "HOSTED_SYNTHETIC_ENGINEERING_EVIDENCE_ONLY_EXECUTION_BLOCKED",
+  "evidence_origin": "GITHUB_HOSTED_ACTIONS_JOB_LOGS_AND_AGGREGATE_SHA256_VERIFIED",
+  "source_commit": "440faf5f8e9a538625cda4c668deb138c510a19b",
+  "pr_head": "4e78930839cc35f7ec6dea6dd9ac02184a3db9db",
+  "merged_commit": "04b43383e1611aafb6916d075015ab1ce1b82df1",
+  "pr_number": 46,
+  "run_id": 50635122981,
+  "run_attempt": 1,
+  "prior_failed_run_id": 50635004601,
+  "prior_failure": "Both replicas rejected EXACT_CONTEXT_COVERAGE: synthetic whitespace BPE merge reduced the fixture by one token. Corrected only the fixture from 2025 to 2026 repeated bytes and reran both replicas.",
+  "job_ids": [
+    156242513783,
+    156242514088,
+    156242697754
+  ],
+  "aggregate_sha256": "0a896a3c526a480b33d261118cbdeec06838f44a81ee36f162cec1424632608d",
+  "artifacts": [
+    {
+      "name": "v86-preflight-2",
+      "artifact_id": 17369931305,
+      "github_reported_zip_digest": "sha256:bf082dc9d6bdc0fe8c5f7cb6e553974db2937240478bf9f92933ac5e91df74c2",
+      "size_bytes": 1914
+    },
+    {
+      "name": "v86-gogit-synthetic-aggregate",
+      "artifact_id": 17369259308,
+      "github_reported_zip_digest": "sha256:2352720c26d48ff7b9870345eb676db39d2d9ce99473c6cd9c53028a892bb360",
+      "size_bytes": 2056
+    },
+    {
+      "name": "v86-preflight-1",
+      "artifact_id": 17369213220,
+      "github_reported_zip_digest": "sha256:93c49f1a42131906ad8b1a5822bae6bb4269a5f76d0070452d9dcf2a7801f3c0",
+      "size_bytes": 1912
+    }
+  ],
+  "metrics": {
+    "V86_PREFLIGHT_PASS": 1,
+    "V86_HOSTED_REPLICAS_PASS": 2,
+    "V86_HOSTED_AGGREGATION_PASS": 1,
+    "V86_SOURCE_IDENTITIES_VERIFIED": 12,
+    "V86_SYNTHETIC_TRAIN_RECORDS": 10,
+    "V86_SYNTHETIC_TRAIN_SEGMENTS": 12,
+    "V86_SYNTHETIC_TRAIN_TOKEN_IDS": 5555,
+    "V86_SYNTHETIC_VALIDATION_RECORDS": 2,
+    "V86_SYNTHETIC_VALIDATION_SEGMENTS": 2,
+    "V86_SYNTHETIC_VALIDATION_TOKEN_IDS": 68,
+    "V86_SYNTHETIC_TERMINAL_BOUNDARIES": 12,
+    "V86_SYNTHETIC_INTERMEDIATE_BOUNDARIES": 6,
+    "V86_ARRAY_MISMATCHES": 0,
+    "V86_NEGATIVE_CHECKS_PER_REPLICA": 8,
+    "V86_NEGATIVE_CHECKS_PASS": 16,
+    "V86_EXACT_CONTEXT_PASS": 1,
+    "V86_REMAINDER_BATCH_PASS": 1,
+    "V86_SPLIT_DISJOINT_PASS": 1,
+    "SCIENTIFIC_EXECUTION": 0,
+    "TRAINING_AUTHORIZED": 0,
+    "TRAINING_STARTED": 0,
+    "BLIND_ACCESS": 0,
+    "CHECKPOINT_ACCESS": 0,
+    "EXTERNAL_POOL_ACCESS": 0,
+    "REAL_CORPUS_ACCESS": 0
+  },
+  "private_conversation_data_included": false,
+  "aggregate": {
+    "historical_git_blobs": {
+      "automation/dev-flow/receipts/V86-start.json": "9f8e7dede8e328d7529aefd8cb70188ad69e967b",
+      "config/v85-controlled-cpu-allowlist.json": "54143629d960331e30e298384d6295a6b6dc6d83",
+      "config/v85-cpu-tensor-requirements.txt": "be056563e6427331f6e4e12a750e50e6d88e1e6d",
+      "docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md": "e4bbf6e5a356fc473f9ac5aca63a654c61b3ab47",
+      "mini_kuzai/phase03_conversation.py": "6da3a9b9bdf85f91be297ee839bb1ba647156bc3",
+      "mini_kuzai/phase03_segmentation.py": "c8f935901bba69ee3acdd9959c28cf2b5e3e325f",
+      "mini_kuzai/phase03_v62_trainer.py": "d16da9eea359e5af50335e5b7d0745094ce9585b",
+      "mini_kuzai/tokenizer_v56.py": "e36589a107fec75d13e77c0c88e03da337fab88f"
+    },
+    "metrics": {
+      "BLIND_ACCESS": 0,
+      "CHECKPOINT_ACCESS": 0,
+      "EXTERNAL_POOL_ACCESS": 0,
+      "REAL_CORPUS_ACCESS": 0,
+      "SCIENTIFIC_EXECUTION": 0,
+      "TRAINING_AUTHORIZED": 0,
+      "TRAINING_STARTED": 0,
+      "array_parity_pass": 1,
+      "batch_1": {
+        "array_mismatches": 0,
+        "batches": 12,
+        "exposure": 5555,
+        "intermediate": 6,
+        "predicted": 5543,
+        "terminal": 12
+      },
+      "batch_8": {
+        "array_mismatches": 0,
+        "batches": 2,
+        "exposure": 5555,
+        "intermediate": 6,
+        "predicted": 5543,
+        "terminal": 12
+      },
+      "exact_context_pass": 1,
+      "negative_checks": 8,
+      "remainder_batch_pass": 1,
+      "source_scope_pass": 1,
+      "split_disjoint_pass": 1,
+      "train": {
+        "exposure": 5555,
+        "lexical": 5531,
+        "predicted": 5543,
+        "records": 10,
+        "segments": 12
+      },
+      "validation": {
+        "exposure": 68,
+        "lexical": 64,
+        "predicted": 66,
+        "records": 2,
+        "segments": 2
+      }
+    },
+    "next_action": "REVIEW_AND_FREEZE_V86_CONTROLLED_EXECUTION_WORKFLOW",
+    "pr_head": "4e78930839cc35f7ec6dea6dd9ac02184a3db9db",
+    "replica_sha256": [
+      "8e0c38b70edb5699923e163aaf3408142df396fc12229ebd5f3094e110dc694d",
+      "6667f4563d3aba34281eb686770340068a3b6c13154e2d33486df0a3e195ce62"
+    ],
+    "replicas_verified": 2,
+    "run_attempt": 1,
+    "run_id": 50635122981,
+    "runtime": {
+      "cuda": false,
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "torch": "2.6.0+cpu"
+    },
+    "schema_version": 1,
+    "scope": "SYNTHETIC_ONLY",
+    "source_commit": "440faf5f8e9a538625cda4c668deb138c510a19b",
+    "sources_sha256": {
+      ".github/workflows/v86-controlled-cpu-preflight.yml": "f447a61776943ca8ce333f247b382d651a457c856ee3eb17888872e4b9d2e240",
+      "automation/dev-flow/receipts/V86-start.json": "7df939eacdb5d0479a1867ed216cf0739624cf4749733c84996fa191dbd415c6",
+      "config/v85-controlled-cpu-allowlist.json": "262a9c5d9da852b8af639a961b4b5ce2e4ee8ad9c2e2b09f6fd8672096025208",
+      "config/v85-cpu-tensor-requirements.txt": "2bd4a1b67d06328a5525f4d985a64dfe4bf5e9bda95a627e57e727fe6eefd9fc",
+      "docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md": "88dcbcc4a75e2cd5eee8fce1f0f57164e370276d367b9e93b7cfda32688f620f",
+      "docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md": "6d32181d0c1812a239c1e50a1cc6b48d3c6e597712dea500144d16a9e9bfdca8",
+      "mini_kuzai/phase03_conversation.py": "ec75bff1abec33d3f6b7fde5cada462b66b7c484f006685c31761fb4d1dd7e2f",
+      "mini_kuzai/phase03_segmentation.py": "e8bf14c7bc90561c4d9e976f971ef603d75ec6158bd304a24b8ea35b0c86ecc8",
+      "mini_kuzai/phase03_v62_trainer.py": "5f8a43c12c8b36da462cc2e3823143051cb6642435013a964280f93c93ab123a",
+      "mini_kuzai/tokenizer_v56.py": "670d55ec9fe97662f28a81f31f0792a8be9b9391fd0949eca8d0ae664d8a166d",
+      "tools/v86_controlled_cpu_preflight.py": "e1f257f0d7bd660cc7c651db4437ac0a6b01fed5fd037d037ded4f761fa62630",
+      "tools/v86_controlled_cpu_preflight_aggregate.py": "3818b998b3ad4e54810c0827568464426f78e6fe988e77bb2ad3c6c0c457a8b4"
+    },
+    "status": "ENGINEERING_PREFLIGHT_PASS",
+    "step_id": "V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001"
+  },
+  "limitations": [
+    "Synthetic fixed tokenizer recipe only, not the actual frozen V56 tokenizer artifact or real controlled-corpus parity.",
+    "Full historical build_boundary_index traversal was not invoked because it requires excluded external streams and fixed full-mixture counts.",
+    "The actual controlled execution workflow and real-corpus gate remain unimplemented and unauthorized. No scientific result, no FINAL, scientific latest unchanged.",
+    "ZIP digests are GitHub artifact metadata; the aggregate JSON digest was independently verified from job logs, and the hosted aggregation checked both replica SHA-256 sidecars."
+  ],
+  "next_action": "REVIEW_AND_FREEZE_V86_CONTROLLED_EXECUTION_WORKFLOW"
+}
