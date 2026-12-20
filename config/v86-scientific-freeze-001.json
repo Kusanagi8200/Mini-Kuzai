@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "step": "V86",
+  "status": "IMPLEMENTATION_FROZEN_EXECUTION_NOT_AUTHORIZED",
+  "scope": "CONTROLLED_TRAIN_VALIDATION_ONLY",
+  "implementation_commit": "0ca1ce82af066995a935e8fbedbf5971f71734d8",
+  "source_pins": {
+    "tools/v86_scientific_gate.py": {
+      "git_blob_sha": "fc597233b8e96ec828185ff6bc12d7caa485a392",
+      "sha256": "bcf5b508bae24fd30a47f5cdf6cc7ef22ece7908e1e28bdc310fb9dc39bfad7a"
+    },
+    "tools/v86_scientific_runner.py": {
+      "git_blob_sha": "b942d164f041f1fa91c8c26ba42d5de01e89b0e0",
+      "sha256": "338b71514bb6f1f4efa43bcfc40a3f8fffe4ace7490d614cb205f1f1611c339a"
+    },
+    "tools/v86_scientific_aggregate.py": {
+      "git_blob_sha": "d689a4faa9ac29ed2d2b280a379dfedc9fd64828",
+      "sha256": "92288d123c12f3f60648475bf65562e78c9973bc24b5fe42bf7c03f76cf4cfba"
+    },
+    "tests/test_v86_scientific_workflow.py": {
+      "git_blob_sha": "6250793c6d87f07249415d873dae519a1b71fabe",
+      "sha256": "1438664db17193e7dd082fa77c1f2b3c065535d221198167018a852298d94c19"
+    },
+    ".github/workflows/v86-controlled-scientific-execution.yml": {
+      "git_blob_sha": "d9458947b71c78c22107d60318a890f4b14bf922",
+      "sha256": "2f66dc429600e6fe7de1adb50891e889cc616f8c47efbaadf69b170a385a6da5"
+    },
+    ".github/workflows/v86-scientific-freeze-review.yml": {
+      "git_blob_sha": "8b2d6d9ad041e1092434573cea4940ccdd6fcb7e",
+      "sha256": "0619534546c5bdd4982359f0c8f3ad5b6cd4a33d3a340564f3721195b4bf3903"
+    },
+    "docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md": {
+      "git_blob_sha": "e031ee2d2e5714e81a72b9da461ad84bbd9f875f",
+      "sha256": "78b0a1c614cbc0e72200535b0883ce2fc09f314f715ca00df7eaf11a56590a77"
+    },
+    "tools/v86_controlled_cpu_preflight.py": {
+      "git_blob_sha": "fb8c03ab07e553a5375d60f8df0c32d1e93063cd",
+      "sha256": "e1f257f0d7bd660cc7c651db4437ac0a6b01fed5fd037d037ded4f761fa62630"
+    },
+    "tools/v86_controlled_cpu_preflight_aggregate.py": {
+      "git_blob_sha": "5f3e21cdd70325b93fef329160603e87a93320ad",
+      "sha256": "3818b998b3ad4e54810c0827568464426f78e6fe988e77bb2ad3c6c0c457a8b4"
+    },
+    ".github/workflows/v86-controlled-cpu-preflight.yml": {
+      "git_blob_sha": "15f8223e74b22c2e612166a2c1d556f8f6d1a430",
+      "sha256": "f447a61776943ca8ce333f247b382d651a457c856ee3eb17888872e4b9d2e240"
+    },
+    "docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md": {
+      "git_blob_sha": "4cb7f3214dcd5d46b9bc1c1b046956340202f65e",
+      "sha256": "6d32181d0c1812a239c1e50a1cc6b48d3c6e597712dea500144d16a9e9bfdca8"
+    },
+    "config/v85-controlled-cpu-allowlist.json": {
+      "git_blob_sha": "54143629d960331e30e298384d6295a6b6dc6d83",
+      "sha256": "262a9c5d9da852b8af639a961b4b5ce2e4ee8ad9c2e2b09f6fd8672096025208"
+    },
+    "config/v85-cpu-tensor-requirements.txt": {
+      "git_blob_sha": "be056563e6427331f6e4e12a750e50e6d88e1e6d",
+      "sha256": "2bd4a1b67d06328a5525f4d985a64dfe4bf5e9bda95a627e57e727fe6eefd9fc"
+    },
+    "docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md": {
+      "git_blob_sha": "e4bbf6e5a356fc473f9ac5aca63a654c61b3ab47",
+      "sha256": "88dcbcc4a75e2cd5eee8fce1f0f57164e370276d367b9e93b7cfda32688f620f"
+    },
+    "automation/dev-flow/requests/V86-start.json": {
+      "git_blob_sha": "8bbd66c7f2b9c5967fd6fd449425f9afe65d7ec3",
+      "sha256": "a6230451e560fd8f5e1c2212ca4951342c1a11f39958b46a18e033d1538da1ee"
+    },
+    "automation/dev-flow/receipts/V86-start.json": {
+      "git_blob_sha": "9f8e7dede8e328d7529aefd8cb70188ad69e967b",
+      "sha256": "7df939eacdb5d0479a1867ed216cf0739624cf4749733c84996fa191dbd415c6"
+    },
+    "reports/assistant-results/history/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.json": {
+      "git_blob_sha": "5b74c80eefbd6559b441029e790c28a0f08c05b7",
+      "sha256": "aff14ea8d84a162a492d64feb15033a0d53ac7402aa480823c789a10b37c67d5"
+    },
+    "mini_kuzai/tokenizer_v56.py": {
+      "git_blob_sha": "e36589a107fec75d13e77c0c88e03da337fab88f",
+      "sha256": "670d55ec9fe97662f28a81f31f0792a8be9b9391fd0949eca8d0ae664d8a166d"
+    },
+    "mini_kuzai/phase03_conversation.py": {
+      "git_blob_sha": "6da3a9b9bdf85f91be297ee839bb1ba647156bc3",
+      "sha256": "ec75bff1abec33d3f6b7fde5cada462b66b7c484f006685c31761fb4d1dd7e2f"
+    },
+    "mini_kuzai/phase03_segmentation.py": {
+      "git_blob_sha": "c8f935901bba69ee3acdd9959c28cf2b5e3e325f",
+      "sha256": "e8bf14c7bc90561c4d9e976f971ef603d75ec6158bd304a24b8ea35b0c86ecc8"
+    },
+    "mini_kuzai/phase03_v62_trainer.py": {
+      "git_blob_sha": "d16da9eea359e5af50335e5b7d0745094ce9585b",
+      "sha256": "5f8a43c12c8b36da462cc2e3823143051cb6642435013a964280f93c93ab123a"
+    }
+  },
+  "controlled_allowlist_sha256": "262a9c5d9da852b8af639a961b4b5ce2e4ee8ad9c2e2b09f6fd8672096025208",
+  "preflight_report_blob": "5b74c80eefbd6559b441029e790c28a0f08c05b7",
+  "scientific_execution_authorized": false,
+  "training_authorized": false,
+  "blind_access": false
+}
