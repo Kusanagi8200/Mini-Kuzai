@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "project": "Mini-Kuzai",
+  "phase": "03",
+  "step_id": "V86-CONTROLLED-SCIENTIFIC-WORKFLOW-FREEZE-001",
+  "step_status": "PASS",
+  "status": "IMPLEMENTATION_FROZEN_EXECUTION_NOT_AUTHORIZED",
+  "evidence_origin": "GITHUB_HOSTED_ACTIONS_JOB_LOGS_AND_MAIN_GIT_PINS_VERIFIED",
+  "source_commit": "0ca1ce82af066995a935e8fbedbf5971f71734d8",
+  "freeze_commit": "6484e6d4e4d383a5d534c37add7d90ec75dcf274",
+  "freeze_manifest_path": "config/v86-scientific-freeze-001.json",
+  "freeze_manifest_sha256": "77dadfb3cd3a38d69037ef011e2799a42c0655e51dc794d4bfed0494af538293",
+  "freeze_manifest_git_blob": "66fe19d09df3f6423b983a5cf980358b4d63a5a1",
+  "reviews": [
+    {
+      "pr_number": 47,
+      "pr_head": "39992aac8510c1b554aa59512e01ebc6356dbd08",
+      "run_id": 50636070499,
+      "job_ids": [
+        156245484390,
+        156245484736
+      ],
+      "tests_per_job": 9,
+      "conclusion": "success"
+    },
+    {
+      "pr_number": 48,
+      "pr_head": "b7a2a91668ced83dedadb6bf1110eab0b4eeadb4",
+      "run_id": 50636378028,
+      "job_ids": [
+        156246450462,
+        156246450649
+      ],
+      "tests_per_job": 9,
+      "conclusion": "success"
+    }
+  ],
+  "scientific_latest_git_blob": "b6b8c92e84d2ece33fab21fe6fda241743be25e3",
+  "metrics": {
+    "V86_FREEZE_PASS": 1,
+    "V86_IMPLEMENTATION_REVIEW_REPLICAS": 2,
+    "V86_FREEZE_REVIEW_REPLICAS": 2,
+    "V86_SYNTHETIC_TEST_INVOCATIONS": 36,
+    "V86_SOURCE_PINS": 21,
+    "V86_METADATA_BLOB_PINS": 38,
+    "V86_HISTORICAL_INPUT_SHA256_PINS": 20,
+    "V86_PERMIT_PRESENT": 0,
+    "V86_SCIENTIFIC_DISPATCHED": 0,
+    "SCIENTIFIC_EXECUTION": 0,
+    "TRAINING_AUTHORIZED": 0,
+    "TRAINING_STARTED": 0,
+    "BLIND_ACCESS": 0,
+    "CHECKPOINT_ACCESS": 0,
+    "REAL_CORPUS_ACCESS": 0,
+    "EXTERNAL_POOL_ACCESS": 0
+  },
+  "private_conversation_data_included": false,
+  "limitations": [
+    "Synthetic engineering review only; the scientific workflow has not been dispatched and its authorization-success path has not been exercised end to end on GitHub Actions.",
+    "38 input identities checked via Git metadata only; 20 historical SHA-256 pins, not 38; all byte-level checks remain deferred to an explicitly authorized execution.",
+    "No full historical mixture traversal, scientific comparison, model capability validation or training has occurred."
+  ],
+  "next_action": "REQUEST_EXPLICIT_V86_CONTROLLED_SCIENTIFIC_EXECUTION_AUTHORIZATION"
+}
