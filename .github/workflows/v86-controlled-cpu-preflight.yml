@@ -1,0 +1,115 @@
+name: V86 controlled CPU workflow preflight (synthetic only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/v86_controlled_cpu_preflight.py'
+      - 'tools/v86_controlled_cpu_preflight_aggregate.py'
+      - '.github/workflows/v86-controlled-cpu-preflight.yml'
+      - 'docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v86-synthetic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  replica:
+    name: V86 synthetic replica ${{ matrix.replica }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    env:
+      PYTHONPATH: .
+      PYTHONDONTWRITEBYTECODE: '1'
+      V86_REPLICA: ${{ matrix.replica }}
+      V86_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /mini_kuzai/tokenizer_v56.py
+            /mini_kuzai/phase03_conversation.py
+            /mini_kuzai/phase03_segmentation.py
+            /mini_kuzai/phase03_v62_trainer.py
+            /config/v85-cpu-tensor-requirements.txt
+            /config/v85-controlled-cpu-allowlist.json
+            /docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md
+            /automation/dev-flow/receipts/V86-start.json
+            /tools/v86_controlled_cpu_preflight.py
+            /tools/v86_controlled_cpu_preflight_aggregate.py
+            /.github/workflows/v86-controlled-cpu-preflight.yml
+            /docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md
+      - name: Verify isolation and install pinned CPU dependencies
+        run: |
+          set -euo pipefail
+          test ! -e data
+          test ! -e mini_kuzai/__init__.py
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test "$(git hash-object config/v85-cpu-tensor-requirements.txt)" = "be056563e6427331f6e4e12a750e50e6d88e1e6d"
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          python3 -m venv "$RUNNER_TEMP/v86"
+          "$RUNNER_TEMP/v86/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -r config/v85-cpu-tensor-requirements.txt
+          "$RUNNER_TEMP/v86/bin/python" -m pip check
+      - name: Run independent synthetic reference comparisons
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/v86/bin/python" tools/v86_controlled_cpu_preflight.py --output "$RUNNER_TEMP/replica.json"
+          test ! -e data
+          test -z "$(git status --porcelain)"
+          cd "$RUNNER_TEMP"
+          sha256sum -c replica.json.sha256
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v86-preflight-${{ matrix.replica }}
+          path: |
+            ${{ runner.temp }}/replica.json
+            ${{ runner.temp }}/replica.json.sha256
+          retention-days: 7
+          if-no-files-found: error
+
+  aggregate:
+    name: V86 GOGIT synthetic aggregate
+    needs: replica
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      V86_PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v86_controlled_cpu_preflight_aggregate.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: v86-preflight-*
+          path: ${{ runner.temp }}/v86-replicas
+          merge-multiple: false
+      - name: Verify hashes and independent aggregate equality
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 tools/v86_controlled_cpu_preflight_aggregate.py --directory "$RUNNER_TEMP/v86-replicas" --output "$RUNNER_TEMP/v86-gogit.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v86-gogit.json.sha256
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v86-gogit-synthetic-aggregate
+          path: |
+            ${{ runner.temp }}/v86-gogit.json
+            ${{ runner.temp }}/v86-gogit.json.sha256
+          retention-days: 7
+          if-no-files-found: error
