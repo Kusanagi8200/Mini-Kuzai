@@ -1,0 +1,247 @@
+name: V86 controlled scientific execution (manual authorization required)
+
+on:
+  workflow_dispatch:
+    inputs:
+      authorization_commit:
+        description: Exact main commit introducing only the reviewed permit
+        required: true
+        type: string
+      freeze_commit:
+        description: Exact commit of the frozen implementation manifest
+        required: true
+        type: string
+      freeze_sha256:
+        description: Reviewed freeze manifest SHA-256
+        required: true
+        type: string
+      permit_sha256:
+        description: Explicit execution permit SHA-256
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: v86-controlled-science-${{ inputs.authorization_commit }}
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: .
+  PYTHONDONTWRITEBYTECODE: '1'
+  V86_AUTH_COMMIT: ${{ inputs.authorization_commit }}
+  V86_FREEZE_COMMIT: ${{ inputs.freeze_commit }}
+  V86_FREEZE_SHA256: ${{ inputs.freeze_sha256 }}
+  V86_PERMIT_SHA256: ${{ inputs.permit_sha256 }}
+
+jobs:
+  gate:
+    name: V86 metadata-only authorization gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v86_scientific_gate.py
+            /tools/v86_scientific_runner.py
+            /tools/v86_scientific_aggregate.py
+            /tests/test_v86_scientific_workflow.py
+            /.github/workflows/v86-controlled-scientific-execution.yml
+            /.github/workflows/v86-scientific-freeze-review.yml
+            /docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md
+            /tools/v86_controlled_cpu_preflight.py
+            /tools/v86_controlled_cpu_preflight_aggregate.py
+            /.github/workflows/v86-controlled-cpu-preflight.yml
+            /docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md
+            /config/v85-controlled-cpu-allowlist.json
+            /config/v85-cpu-tensor-requirements.txt
+            /docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md
+            /automation/dev-flow/requests/V86-start.json
+            /automation/dev-flow/receipts/V86-start.json
+            /reports/assistant-results/history/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.json
+            /mini_kuzai/tokenizer_v56.py
+            /mini_kuzai/phase03_conversation.py
+            /mini_kuzai/phase03_segmentation.py
+            /mini_kuzai/phase03_v62_trainer.py
+            /config/v86-scientific-freeze-001.json
+            /config/v86-execution-authorization-001.json
+      - name: Fail closed before any data checkout
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 -m tools.v86_scientific_gate --authorize
+      - name: Reject repeated permit dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m tools.v86_scientific_gate --unique-dispatch
+
+  replica:
+    name: V86 controlled replica ${{ matrix.replica }}
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    env:
+      V86_REPLICA: ${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v86_scientific_gate.py
+            /tools/v86_scientific_runner.py
+            /tools/v86_scientific_aggregate.py
+            /tests/test_v86_scientific_workflow.py
+            /.github/workflows/v86-controlled-scientific-execution.yml
+            /.github/workflows/v86-scientific-freeze-review.yml
+            /docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md
+            /tools/v86_controlled_cpu_preflight.py
+            /tools/v86_controlled_cpu_preflight_aggregate.py
+            /.github/workflows/v86-controlled-cpu-preflight.yml
+            /docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md
+            /config/v85-controlled-cpu-allowlist.json
+            /config/v85-cpu-tensor-requirements.txt
+            /docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md
+            /automation/dev-flow/requests/V86-start.json
+            /automation/dev-flow/receipts/V86-start.json
+            /reports/assistant-results/history/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.json
+            /mini_kuzai/tokenizer_v56.py
+            /mini_kuzai/phase03_conversation.py
+            /mini_kuzai/phase03_segmentation.py
+            /mini_kuzai/phase03_v62_trainer.py
+            /config/v86-scientific-freeze-001.json
+            /config/v86-execution-authorization-001.json
+      - name: Independently revalidate permit and metadata
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 -m tools.v86_scientific_gate --authorize --paths-output "$RUNNER_TEMP/v86-paths"
+      - name: Install reviewed CPU wheel lock
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          python3 -m venv "$RUNNER_TEMP/v86"
+          "$RUNNER_TEMP/v86/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -r config/v85-cpu-tensor-requirements.txt
+          "$RUNNER_TEMP/v86/bin/python" -m pip check
+      - name: Expand strictly approved file set only after authorization
+        run: |
+          set -euo pipefail
+          test ! -e data
+          mapfile -t paths < "$RUNNER_TEMP/v86-paths"
+          test "${#paths[@]}" = 38
+          git sparse-checkout add "${paths[@]}"
+      - name: Controlled preparation and full in-memory parity (no model)
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/v86/bin/python" -m tools.v86_scientific_runner --output "$RUNNER_TEMP/result.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c result.json.sha256
+      - name: Remove checked-out controlled files
+        if: always()
+        run: |
+          set -euo pipefail
+          if test -e data; then
+            git sparse-checkout set --no-cone \
+              '/tools/v86_scientific_gate.py' \
+              '/tools/v86_scientific_runner.py' \
+              '/tools/v86_scientific_aggregate.py' \
+              '/tests/test_v86_scientific_workflow.py' \
+              '/.github/workflows/v86-controlled-scientific-execution.yml' \
+              '/.github/workflows/v86-scientific-freeze-review.yml' \
+              '/docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md' \
+              '/tools/v86_controlled_cpu_preflight.py' \
+              '/tools/v86_controlled_cpu_preflight_aggregate.py' \
+              '/.github/workflows/v86-controlled-cpu-preflight.yml' \
+              '/docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md' \
+              '/config/v85-controlled-cpu-allowlist.json' \
+              '/config/v85-cpu-tensor-requirements.txt' \
+              '/docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md' \
+              '/automation/dev-flow/requests/V86-start.json' \
+              '/automation/dev-flow/receipts/V86-start.json' \
+              '/reports/assistant-results/history/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.json' \
+              '/mini_kuzai/tokenizer_v56.py' \
+              '/mini_kuzai/phase03_conversation.py' \
+              '/mini_kuzai/phase03_segmentation.py' \
+              '/mini_kuzai/phase03_v62_trainer.py' \
+              '/config/v86-scientific-freeze-001.json' \
+              '/config/v86-execution-authorization-001.json'
+          fi
+          test ! -e data
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v86-controlled-${{ matrix.replica }}
+          path: |
+            ${{ runner.temp }}/result.json
+            ${{ runner.temp }}/result.json.sha256
+          retention-days: 7
+          if-no-files-found: error
+
+  aggregate:
+    name: V86 controlled scientific aggregate
+    needs: replica
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v86_scientific_gate.py
+            /tools/v86_scientific_runner.py
+            /tools/v86_scientific_aggregate.py
+            /tests/test_v86_scientific_workflow.py
+            /.github/workflows/v86-controlled-scientific-execution.yml
+            /.github/workflows/v86-scientific-freeze-review.yml
+            /docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md
+            /tools/v86_controlled_cpu_preflight.py
+            /tools/v86_controlled_cpu_preflight_aggregate.py
+            /.github/workflows/v86-controlled-cpu-preflight.yml
+            /docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md
+            /config/v85-controlled-cpu-allowlist.json
+            /config/v85-cpu-tensor-requirements.txt
+            /docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md
+            /automation/dev-flow/requests/V86-start.json
+            /automation/dev-flow/receipts/V86-start.json
+            /reports/assistant-results/history/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.json
+            /mini_kuzai/tokenizer_v56.py
+            /mini_kuzai/phase03_conversation.py
+            /mini_kuzai/phase03_segmentation.py
+            /mini_kuzai/phase03_v62_trainer.py
+            /config/v86-scientific-freeze-001.json
+            /config/v86-execution-authorization-001.json
+      - name: Independently verify authorization
+        run: python3 -m tools.v86_scientific_gate --authorize
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: v86-controlled-*
+          path: ${{ runner.temp }}/v86-replicas
+          merge-multiple: false
+      - name: Verify identical aggregate evidence and sidecars
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 -m tools.v86_scientific_aggregate --directory "$RUNNER_TEMP/v86-replicas" --output "$RUNNER_TEMP/v86-gogit.json"
+          cd "$RUNNER_TEMP"
+          sha256sum -c v86-gogit.json.sha256
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v86-controlled-scientific-aggregate
+          path: |
+            ${{ runner.temp }}/v86-gogit.json
+            ${{ runner.temp }}/v86-gogit.json.sha256
+          retention-days: 7
+          if-no-files-found: error

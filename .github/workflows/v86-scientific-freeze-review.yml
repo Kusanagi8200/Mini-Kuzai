@@ -1,0 +1,84 @@
+name: V86 scientific freeze review (synthetic only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/v86_scientific_gate.py'
+      - 'tools/v86_scientific_runner.py'
+      - 'tools/v86_scientific_aggregate.py'
+      - 'tests/test_v86_scientific_workflow.py'
+      - '.github/workflows/v86-controlled-scientific-execution.yml'
+      - '.github/workflows/v86-scientific-freeze-review.yml'
+      - 'docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md'
+      - 'config/v86-scientific-freeze-001.json'
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: V86 freeze review replica ${{ matrix.replica }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2]
+    env:
+      PYTHONPATH: .
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/v86_scientific_gate.py
+            /tools/v86_scientific_runner.py
+            /tools/v86_scientific_aggregate.py
+            /tests/test_v86_scientific_workflow.py
+            /.github/workflows/v86-controlled-scientific-execution.yml
+            /.github/workflows/v86-scientific-freeze-review.yml
+            /docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md
+            /tools/v86_controlled_cpu_preflight.py
+            /tools/v86_controlled_cpu_preflight_aggregate.py
+            /.github/workflows/v86-controlled-cpu-preflight.yml
+            /docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md
+            /config/v85-controlled-cpu-allowlist.json
+            /config/v85-cpu-tensor-requirements.txt
+            /docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md
+            /automation/dev-flow/requests/V86-start.json
+            /automation/dev-flow/receipts/V86-start.json
+            /reports/assistant-results/history/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.json
+            /mini_kuzai/tokenizer_v56.py
+            /mini_kuzai/phase03_conversation.py
+            /mini_kuzai/phase03_segmentation.py
+            /mini_kuzai/phase03_v62_trainer.py
+            /config/v86-scientific-freeze-001.json
+            /config/v86-execution-authorization-001.json
+      - name: Verify real gate remains blocked and all file metadata pins
+        run: |
+          set -euo pipefail
+          test ! -e data
+          test ! -e config/v86-execution-authorization-001.json
+          python3 -m tools.v86_scientific_gate --closed-review
+          if python3 -m tools.v86_scientific_gate --authorize; then exit 1; fi
+          test ! -e data
+      - name: Install reviewed CPU wheel lock
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 -c 'import sys; assert sys.version_info[:2] == (3,12)'
+          python3 -m venv "$RUNNER_TEMP/v86"
+          "$RUNNER_TEMP/v86/bin/python" -m pip --isolated --no-cache-dir install --require-hashes --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -r config/v85-cpu-tensor-requirements.txt
+          "$RUNNER_TEMP/v86/bin/python" -m pip check
+      - name: Synthetic loader, gate, parity and aggregate contracts
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/v86/bin/python" -c 'import torch; assert torch.__version__ == "2.6.0+cpu" and torch.version.cuda is None'
+          "$RUNNER_TEMP/v86/bin/python" tests/test_v86_scientific_workflow.py -v
+          test ! -e data
+          python3 -m tools.v86_scientific_gate --closed-review
+          test -z "$(git status --porcelain)"
