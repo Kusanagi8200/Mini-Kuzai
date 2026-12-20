@@ -296,7 +296,13 @@ Current frozen rules -->
 | [MAJ-THEKUZNETWORK.md](MAJ-THEKUZNETWORK.md) | Cross-repository THE KUZ NETWORK maintenance command |
 | [docs/DEV-FLOW-REPRISE-2026-11-01.md](docs/DEV-FLOW-REPRISE-2026-11-01.md) | Detailed operational checkpoint |
 
+## Local agent integration - STEP 09B
+
+[KUZAI-AGENTS](https://github.com/Kusanagi8200/KUZAI-AGENTS) is an independent local orchestration project. KUZ-AUDIT, KUZ-MINI and KUZ-CI have passed bounded orchestration acceptance. KUZ-MINI reads a pinned historical V86 numerical snapshot only. KUZ-CI currently performs bounded arithmetic, not CI dispatch. The read-only PHP monitor is technically qualified; its layout is versioned in [PR #33](https://github.com/Kusanagi8200/KUZAI-AGENTS/pull/33). No scientific execution, training, checkpoint mutation, BLIND access or V87 start is authorized by this integration. Further tools and workflow integration require separate qualification.
+
 ## Related repositories
+
+- Local agent orchestration --> [Kusanagi8200/KUZAI-AGENTS](https://github.com/Kusanagi8200/KUZAI-AGENTS)
 
 - Mini-Kuzai YouTube pipeline --> [Kusanagi8200/Mini-Kuzai_YOUTUBE](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE)
 - LinkedIn bridge --> [Kusanagi8200/KUZ-DIN](https://github.com/Kusanagi8200/KUZ-DIN)
