@@ -211,7 +211,8 @@ def fixtures():
         pair("abc ab abc", "abc"),
         pair("café Ω 😀", "日本語\tabc\n"),
         pair("  abc \t ab\n", "a  b"),
-        pair("x" * 2025, "y"),
+        # The synthetic newline merge reduces the literal overhead by one ID.
+        pair("x" * 2026, "y"),
         pair("x" * 1024, "y") * 3,
         pair("abc", "ab") + pair("2", "3") + pair("4", "5"),
         *[pair(f"a{i}", f"b{i}") + pair("z", "終") for i in range(4)],
