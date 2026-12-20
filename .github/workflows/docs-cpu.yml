@@ -1,0 +1,28 @@
+name: Documentation CPU validation
+on:
+  pull_request:
+    paths:
+      - README.md
+      - .github/workflows/docs-cpu.yml
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("README.md").read_text(encoding="utf-8")
+          assert "\x00" not in text
+          assert sum(line.startswith("```") for line in text.splitlines()) % 2 == 0
+          assert text.count("## Local agent integration - STEP 09B") == 1
+          assert "https://github.com/Kusanagi8200/KUZAI-AGENTS" in text
+          assert "No scientific execution, training, checkpoint mutation, BLIND access or V87 start" in text
+          print("DOCUMENTATION_CPU=PASS")
+          PY
