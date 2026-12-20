@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "step": "V86",
+  "report": "reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-FINAL-001.json",
+  "report_sha256": "13a1e333151696f240cea99e30019d3537c65dc65a355333155c00384f6af950",
+  "evidence": {
+    "V86_CONTROLLED_TRAIN_RECORDS": 107,
+    "V86_CONTROLLED_TRAIN_TOKENS": 24539,
+    "V86_CONTROLLED_VALIDATION_RECORDS": 36,
+    "V86_CONTROLLED_VALIDATION_TOKENS": 9242,
+    "V86_HOSTED_REPLICAS": 2,
+    "V86_ARRAY_MISMATCHES": 0,
+    "V86_INPUT_GIT_BLOB_MATCHES": 38,
+    "V86_FROZEN_INPUT_SHA256_MATCHES": 20,
+    "V86_TRAIN_TERMINAL_BOUNDARIES": 107,
+    "V86_TRAIN_INTERMEDIATE_BOUNDARIES": 17,
+    "V86_TELEMETRY_RESERVE_ACCEPTED": 1
+  },
+  "timeline": {
+    "duration_seconds": 60,
+    "segments": [
+      {
+        "duration_seconds": 12,
+        "badge": "V86 SCIENTIFIC FINAL",
+        "headline": "Controlled reproducibility validated",
+        "body": "Two independent GitHub-hosted CPU runs. No new training."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "DATA PREPARATION",
+        "headline": "107 TRAIN / 36 VALIDATION records",
+        "body": "33,781 exposure tokens across the controlled splits."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "INTEGRITY",
+        "headline": "38 file identities matched",
+        "body": "20 historical SHA-256 pins verified. All 38 hashes calculated."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "BOUNDARY PARITY",
+        "headline": "Zero TRAIN array differences",
+        "body": "107 terminal and 17 intermediate boundaries. Batch sizes 1 and 8."
+      },
+      {
+        "duration_seconds": 12,
+        "badge": "SCOPE & LIMITS",
+        "headline": "Peak memory not recorded",
+        "body": "Operator accepted the gap. No rerun, BLIND or model evaluation."
+      }
+    ]
+  },
+  "narration": "Mini Kuzai version eighty six validates reproducibility on the controlled data preparation pipeline. Two independent hosted CPU runs processed one hundred seven training records and thirty six validation records, covering thirty three thousand seven hundred eighty one exposure tokens. All thirty eight file identities matched, including twenty historical SHA two fifty six checks. Training targets and boundary masks matched the historical implementation at both batch sizes, with zero array differences. Results and input hashes agree across both runs. Peak memory was not recorded. The operator accepted this limitation without repeating the experiment. No new training, external corpus, blind access, or model evaluation took place.",
+  "youtube": {
+    "title": "MINI-KUZAI V86 | Controlled Scientific Reproducibility FINAL",
+    "description": "V86 validates reproducibility of controlled data preparation. Two independent hosted CPU runs processed 107 TRAIN records and 36 VALIDATION records, 33,781 exposure tokens in total. All 38 file identities matched and 20 historical SHA-256 pins were verified. TRAIN targets and boundary masks matched at batch sizes 1 and 8 with zero array differences. Peak memory was not recorded and the limitation was accepted without a rerun. No new training, BLIND access, external corpus or model evaluation. Public evidence → GitHub repository Kusanagi8200/Mini-Kuzai, Discussion 45.\n\nBUILD LOCAL. KEEP CONTROL. OWN THE STACK.",
+    "tags": [
+      "Mini-Kuzai",
+      "KUZAI",
+      "LLM",
+      "AI research",
+      "Reproducibility",
+      "Open source",
+      "Scientific milestone"
+    ],
+    "publication_mode": "public"
+  },
+  "linkedin": {
+    "title": "Mini-Kuzai V86 // Controlled scientific reproducibility",
+    "text": "Mini-Kuzai V86 closes a controlled scientific reproducibility milestone.\n\nTwo independent GitHub-hosted CPU runs verified preparation on 107 TRAIN and 36 VALIDATION records, totalling 33,781 exposure tokens. All 38 Git file identities matched; SHA-256 was calculated for all 38, including 20 historical pins. The TRAIN targets and masks matched elementwise at batch sizes 1 and 8 with zero differences, covering 107 terminal and 17 intermediate boundaries.\n\nPeak memory was not recorded. The operator accepted this telemetry limitation without repeating the experiment. No model evaluation, new training, external corpus or BLIND access took place. This is a controlled pipeline reproducibility result, not a claim about model competence or full-corpus parity.\n\nScientific evidence: https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-FINAL-001.json\n\nBUILD LOCAL. KEEP CONTROL. OWN THE STACK."
+  }
+}

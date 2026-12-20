@@ -1,0 +1,29 @@
+name: V86 FINAL publication metadata preflight
+on:
+  pull_request:
+    paths:
+      - 'tools/public-audits/phase03_v86_final_public_projection_001.py'
+      - 'reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-FINAL-001.json'
+      - 'automation/dev-flow/editorial/V86-final.json'
+      - '.github/workflows/v86-final-publication-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/public-audits/phase03_v86_final_public_projection_001.py
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-FINAL-001.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-REVIEW-001.json
+            /automation/dev-flow/editorial/V86-final.json
+      - name: Verify public projection and editorial only
+        run: |
+          set -euo pipefail
+          test ! -e data
+          python3 tools/public-audits/phase03_v86_final_public_projection_001.py
