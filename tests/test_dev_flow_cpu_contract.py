@@ -53,5 +53,27 @@ class DevFlowContract(unittest.TestCase):
             worker.process_one(Path("V999-start.json"),False)
             gate.assert_not_called()
 
+    def test_exact_request_bytes(self):
+        import hashlib
+        from tempfile import TemporaryDirectory
+        raw = b'{"schema_version":1,"command":"START-DEV-FLOW","step":"V999"}\r\n'
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "V999-start.json"
+            path.write_bytes(raw)
+            with patch.object(worker,"ROOT",root), patch.object(worker.subprocess,"check_output",return_value=raw):
+                request, digest = worker.load_committed_request(path)
+                self.assertEqual(request["step"],"V999")
+                self.assertEqual(digest,hashlib.sha256(raw).hexdigest())
+                path.write_bytes(raw.replace(b"\r\n",b"\n"))
+                with self.assertRaises(worker.DevFlowError):
+                    worker.load_committed_request(path)
+            for invalid in (raw.replace(b'"schema_version":1',b'"schema_version":true'),
+                            raw.replace(b'"schema_version":1',b'"schema_version":1,"schema_version":1')):
+                path.write_bytes(invalid)
+                with patch.object(worker,"ROOT",root), patch.object(worker.subprocess,"check_output",return_value=invalid):
+                    with self.assertRaises(worker.DevFlowError):
+                        worker.load_committed_request(path)
+
 if __name__ == "__main__":
     unittest.main()
