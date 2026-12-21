@@ -70,3 +70,28 @@ class DevFlowRequestTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExactRequestBytesTests(unittest.TestCase):
+    def test_exact_bytes_and_rejections(self):
+        import hashlib
+        import tempfile
+        from unittest.mock import patch
+        raw = b'{"schema_version":1,"command":"START-DEV-FLOW","step":"V999"}\r\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "V999-start.json"
+            path.write_bytes(raw)
+            with patch.object(D, "ROOT", root), patch.object(D.subprocess, "check_output", return_value=raw):
+                request, digest = D.load_committed_request(path)
+                self.assertEqual(request["step"], "V999")
+                self.assertEqual(digest, hashlib.sha256(raw).hexdigest())
+                path.write_bytes(raw.replace(b"\r\n", b"\n"))
+                with self.assertRaises(D.DevFlowError):
+                    D.load_committed_request(path)
+            for invalid in (raw.replace(b'"schema_version":1', b'"schema_version":true'),
+                            raw.replace(b'"schema_version":1', b'"schema_version":1,"schema_version":1')):
+                path.write_bytes(invalid)
+                with patch.object(D, "ROOT", root), patch.object(D.subprocess, "check_output", return_value=invalid):
+                    with self.assertRaises(D.DevFlowError):
+                        D.load_committed_request(path)

@@ -15,6 +15,14 @@ AUTHORIZATION = "config/v85-execution-authorization-001.json"
 SCOPE = "TECHNICAL_ONLY"
 
 
+def evidence_path(rel):
+    # V85 pinned the then-current V84 latest pointer. Its immutable history
+    # has the identical Git blob; never validate against a moving pointer.
+    if rel == "reports/assistant-results/latest.json":
+        return "reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json"
+    return rel
+
+
 class TechnicalFinalError(RuntimeError):
     pass
 
@@ -50,7 +58,7 @@ def projection(root):
     require(not (root / AUTHORIZATION).exists() and not (root / AUTHORIZATION).is_symlink(),
             "Scientific execution authorization must be absent")
     for rel, expected in closure["evidence_git_blob_pins"].items():
-        require(blob(read(root, rel)) == expected, "Pinned engineering evidence mismatch")
+        require(blob(read(root, evidence_path(rel))) == expected, "Pinned engineering evidence mismatch")
     m = closure["verified_metrics"]
     require(all(type(v) is int and v >= 0 for v in m.values()), "Invalid metric type")
     require(all(m[k] == 0 for k in ("SCIENTIFIC_EXECUTION", "TRAINING_STARTED",
@@ -84,7 +92,7 @@ def verify(root, relative=REPORT, *, editorial=True):
     require(payload == projection(root), "Technical report is not exact engineering projection")
     closure = json.loads(read(root, CLOSURE))
     paths = [root / REPORT, root / CLOSURE, root / "tools/v85_technical_final.py"]
-    paths += [root / p for p in closure["evidence_git_blob_pins"]]
+    paths += [root / evidence_path(p) for p in closure["evidence_git_blob_pins"]]
     if editorial:
         copy = json.loads(read(root, EDITORIAL))
         require(copy.get("report") == REPORT and copy.get("step") == "V85" and

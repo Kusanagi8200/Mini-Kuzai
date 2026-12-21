@@ -127,7 +127,7 @@ def request_sha256(text: str) -> str:
 
 
 def validate_request_payload(payload: dict, filename: str) -> dict:
-    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+    if not isinstance(payload, dict) or type(payload.get("schema_version")) is not int or payload["schema_version"] != 1:
         fail("Unsupported DEV-FLOW request schema")
 
     command = payload.get("command")
@@ -184,20 +184,28 @@ def load_committed_request(path: Path) -> tuple[dict, str]:
     except ValueError as exc:
         raise DevFlowError("Request outside repository") from exc
 
-    text = path.read_text(encoding="utf-8")
-    committed = git("show", f"HEAD:{relative}")
-
-    if committed != text.rstrip("\n"):
-        # git show strips the final line terminator from command output.
-        if committed + "\n" != text:
-            fail("Request differs from committed main")
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
 
     try:
-        payload = json.loads(text)
-    except (OSError, ValueError) as exc:
-        raise DevFlowError("Invalid DEV-FLOW JSON") from exc
+        with path.open("rb") as handle:
+            raw = handle.read(4097)
+        if not 0 < len(raw) <= 4096:
+            fail("Invalid request size")
+        committed = subprocess.check_output(
+            ["git", "show", f"HEAD:{relative}"], cwd=ROOT, timeout=60)
+        if committed != raw:
+            fail("Request differs from committed main")
+        payload = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise DevFlowError("Invalid committed DEV-FLOW request") from exc
 
-    return validate_request_payload(payload, path.name), request_sha256(text)
+    return validate_request_payload(payload, path.name), hashlib.sha256(raw).hexdigest()
 
 
 def receipt_path(request: dict) -> Path:
@@ -397,6 +405,26 @@ def commit_receipt(path: Path, request: dict, source_commit: str) -> str:
     return receipt_commit
 
 
+def require_start_gate(request: dict, digest: str, source_commit: str) -> None:
+    # Fixed privileged integration boundary. No fallback on missing evidence.
+    gate = Path("/opt/kuzai-agents/start-worker-gate.py")
+    if gate.is_symlink() or not gate.is_file():
+        fail("START gate unavailable")
+    for item in (gate, gate.parent):
+        st = item.stat()
+        if st.st_uid != 0 or st.st_mode & 0o022:
+            fail("START gate ownership or permissions invalid")
+    result = run(["/usr/bin/python3", "-I", "-B", str(gate),
+                  request["step"], digest, source_commit], timeout=600, check=False)
+    if result.returncode != 0 or result.stdout.strip() != "START_GATE=PASS":
+        fail("START gate rejected request")
+    if git("rev-parse", "HEAD") != source_commit or git("status", "--porcelain"):
+        fail("START source changed during gate")
+    remote = git("ls-remote", EXPECTED_REMOTE, f"refs/heads/{EXPECTED_BRANCH}").split()
+    if remote != [source_commit, f"refs/heads/{EXPECTED_BRANCH}"]:
+        fail("START remote changed during gate")
+
+
 def process_one(path: Path, publish: bool) -> None:
     source_commit = git("rev-parse", "HEAD")
     request, digest = load_committed_request(path)
@@ -407,6 +435,8 @@ def process_one(path: Path, publish: bool) -> None:
     print(f"STEP={request['step']}")
     print(f"MODE={'PUBLISH' if publish else 'DRY_RUN'}")
 
+    if publish and request["action"] == "start":
+        require_start_gate(request, digest, source_commit)
     output, url = invoke_publisher(request, publish)
     if output:
         print(output)
