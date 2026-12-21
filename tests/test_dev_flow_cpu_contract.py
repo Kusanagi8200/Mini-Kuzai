@@ -33,5 +33,25 @@ class DevFlowContract(unittest.TestCase):
                 self.assertEqual(worker.pending_requests(),[])
                 publisher.assert_not_called()
 
+    def test_start_gate_blocks_publisher(self):
+        request = dict(command="START-DEV-FLOW", step="V999", action="start", report=None)
+        with patch.object(worker,"git",return_value="a"*40), \
+             patch.object(worker,"load_committed_request",return_value=(request,"b"*64)), \
+             patch.object(worker,"require_start_gate",side_effect=worker.DevFlowError("denied")) as gate, \
+             patch.object(worker,"invoke_publisher") as publisher:
+            with self.assertRaises(worker.DevFlowError):
+                worker.process_one(Path("V999-start.json"),True)
+            gate.assert_called_once_with(request,"b"*64,"a"*40)
+            publisher.assert_not_called()
+
+    def test_dry_run_does_not_invoke_gate(self):
+        request = dict(command="START-DEV-FLOW", step="V999", action="start", report=None)
+        with patch.object(worker,"git",return_value="a"*40), \
+             patch.object(worker,"load_committed_request",return_value=(request,"b"*64)), \
+             patch.object(worker,"require_start_gate") as gate, \
+             patch.object(worker,"invoke_publisher",return_value=("",None)):
+            worker.process_one(Path("V999-start.json"),False)
+            gate.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()
