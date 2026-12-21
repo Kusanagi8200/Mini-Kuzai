@@ -397,6 +397,26 @@ def commit_receipt(path: Path, request: dict, source_commit: str) -> str:
     return receipt_commit
 
 
+def require_start_gate(request: dict, digest: str, source_commit: str) -> None:
+    # Fixed privileged integration boundary. No fallback on missing evidence.
+    gate = Path("/opt/kuzai-agents/start-worker-gate.py")
+    if gate.is_symlink() or not gate.is_file():
+        fail("START gate unavailable")
+    for item in (gate, gate.parent):
+        st = item.stat()
+        if st.st_uid != 0 or st.st_mode & 0o022:
+            fail("START gate ownership or permissions invalid")
+    result = run(["/usr/bin/python3", "-I", "-B", str(gate),
+                  request["step"], digest, source_commit], timeout=600, check=False)
+    if result.returncode != 0 or result.stdout.strip() != "START_GATE=PASS":
+        fail("START gate rejected request")
+    if git("rev-parse", "HEAD") != source_commit or git("status", "--porcelain"):
+        fail("START source changed during gate")
+    remote = git("ls-remote", EXPECTED_REMOTE, f"refs/heads/{EXPECTED_BRANCH}").split()
+    if remote != [source_commit, f"refs/heads/{EXPECTED_BRANCH}"]:
+        fail("START remote changed during gate")
+
+
 def process_one(path: Path, publish: bool) -> None:
     source_commit = git("rev-parse", "HEAD")
     request, digest = load_committed_request(path)
@@ -407,6 +427,8 @@ def process_one(path: Path, publish: bool) -> None:
     print(f"STEP={request['step']}")
     print(f"MODE={'PUBLISH' if publish else 'DRY_RUN'}")
 
+    if publish and request["action"] == "start":
+        require_start_gate(request, digest, source_commit)
     output, url = invoke_publisher(request, publish)
     if output:
         print(output)
