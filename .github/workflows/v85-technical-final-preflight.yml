@@ -36,7 +36,7 @@ jobs:
             /reports/assistant-results/history/V85-HOSTED-NORMALIZATION-CHECK-001.json
             /reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json
             /reports/assistant-results/history/PHASE03-SMOLTALK-V85-TECHNICAL-FINAL-001.json
-            /reports/assistant-results/latest.json
+            /reports/assistant-results/history/PHASE03-SMOLTALK-V84-MATCHED-FLIP-SET-CONTROL-001.json
             /automation/dev-flow/receipts/V85-start.json
             /automation/dev-flow/editorial/V85-final.json
       - run: |
