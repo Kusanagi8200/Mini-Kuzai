@@ -127,7 +127,7 @@ def request_sha256(text: str) -> str:
 
 
 def validate_request_payload(payload: dict, filename: str) -> dict:
-    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+    if not isinstance(payload, dict) or type(payload.get("schema_version")) is not int or payload["schema_version"] != 1:
         fail("Unsupported DEV-FLOW request schema")
 
     command = payload.get("command")
@@ -184,20 +184,28 @@ def load_committed_request(path: Path) -> tuple[dict, str]:
     except ValueError as exc:
         raise DevFlowError("Request outside repository") from exc
 
-    text = path.read_text(encoding="utf-8")
-    committed = git("show", f"HEAD:{relative}")
-
-    if committed != text.rstrip("\n"):
-        # git show strips the final line terminator from command output.
-        if committed + "\n" != text:
-            fail("Request differs from committed main")
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
 
     try:
-        payload = json.loads(text)
-    except (OSError, ValueError) as exc:
-        raise DevFlowError("Invalid DEV-FLOW JSON") from exc
+        with path.open("rb") as handle:
+            raw = handle.read(4097)
+        if not 0 < len(raw) <= 4096:
+            fail("Invalid request size")
+        committed = subprocess.check_output(
+            ["git", "show", f"HEAD:{relative}"], cwd=ROOT, timeout=60)
+        if committed != raw:
+            fail("Request differs from committed main")
+        payload = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise DevFlowError("Invalid committed DEV-FLOW request") from exc
 
-    return validate_request_payload(payload, path.name), request_sha256(text)
+    return validate_request_payload(payload, path.name), hashlib.sha256(raw).hexdigest()
 
 
 def receipt_path(request: dict) -> Path:
