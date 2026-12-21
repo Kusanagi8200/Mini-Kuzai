@@ -75,5 +75,48 @@ class DevFlowContract(unittest.TestCase):
                     with self.assertRaises(worker.DevFlowError):
                         worker.load_committed_request(path)
 
+    def test_final_gate_blocks_publisher(self):
+        request = dict(command="FINAL-DEV-FLOW", step="V999", action="close",
+                       report="reports/assistant-results/history/PHASE03-SMOLTALK-V999-TEST.json")
+        with patch.object(worker,"git",return_value="a"*40), \
+             patch.object(worker,"load_committed_request",return_value=(request,"b"*64)), \
+             patch.object(worker,"ensure_final_has_start_receipt"), \
+             patch.object(worker,"require_final_gate",side_effect=worker.DevFlowError("denied")) as gate, \
+             patch.object(worker,"require_start_gate") as start, \
+             patch.object(worker,"invoke_publisher") as publisher:
+            with self.assertRaises(worker.DevFlowError):
+                worker.process_one(Path("V999-final.json"),True)
+            gate.assert_called_once_with(request,"b"*64,"a"*40)
+            start.assert_not_called()
+            publisher.assert_not_called()
+
+    def test_final_dry_run_never_requires_authorization(self):
+        request = dict(command="FINAL-DEV-FLOW", step="V999", action="close", report="test")
+        with patch.object(worker,"git",return_value="a"*40), \
+             patch.object(worker,"load_committed_request",return_value=(request,"b"*64)), \
+             patch.object(worker,"ensure_final_has_start_receipt"), \
+             patch.object(worker,"require_final_gate") as gate, \
+             patch.object(worker,"invoke_publisher",return_value=("",None)) as publisher:
+            worker.process_one(Path("V999-final.json"),False)
+            gate.assert_not_called()
+            publisher.assert_called_once_with(request,False)
+
+    def test_synthetic_authorized_start_and_final_reach_only_mock_publisher(self):
+        for action,command in (("start","START-DEV-FLOW"),("close","FINAL-DEV-FLOW")):
+            request = dict(command=command,step="V999",action=action,report=None)
+            events = []
+            with patch.object(worker,"git",return_value="a"*40), \
+                 patch.object(worker,"load_committed_request",return_value=(request,"b"*64)), \
+                 patch.object(worker,"ensure_final_has_start_receipt"), \
+                 patch.object(worker,"require_start_gate",side_effect=lambda *a:events.append("start")), \
+                 patch.object(worker,"require_final_gate",side_effect=lambda *a:events.append("close")), \
+                 patch.object(worker,"invoke_publisher",side_effect=lambda *a:(events.append("publisher") or "", "fixture")), \
+                 patch.object(worker,"write_receipt",return_value=worker.ROOT/"fixture.json") as receipt, \
+                 patch.object(worker,"commit_receipt",return_value="c"*40):
+                worker.process_one(Path("fixture.json"),True)
+                self.assertEqual(events,[action,"publisher"])
+                receipt.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()
