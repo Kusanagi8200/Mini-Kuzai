@@ -1,52 +1,35 @@
-# MAJ-THEKUZNETWORK
+#### **`MAJ-THEKUZNETWORK`**
 
-Operator command --> `MAJ-THEKUZNETWORK`
+Operator command --> `MAJ-THEKUZNETWORK` / `MAJTHEKUZNETWORK`
 
-## Mandatory scope
+#### **`MANDATORY SCOPE - NINE REPOSITORIES`**
 
-Every invocation must inspect all five canonical THE KUZ NETWORK repositories -->
+- [Mini-Kuzai](https://github.com/Kusanagi8200/Mini-Kuzai)
+- [Mini-Kuzai_YOUTUBE](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE)
+- [KUZAI.ORG-VS2](https://github.com/Kusanagi8200/KUZAI.ORG-VS2)
+- [KUZ-DIN](https://github.com/Kusanagi8200/KUZ-DIN)
+- [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT)
+- [KUZAI-AGENTS](https://github.com/Kusanagi8200/KUZAI-AGENTS)
+- [KUZAI-MONITOR](https://github.com/Kusanagi8200/KUZAI-MONITOR)
+- [KUZAI-TRAIN](https://github.com/Kusanagi8200/KUZAI-TRAIN)
+- [Kusanagi8200](https://github.com/Kusanagi8200/Kusanagi8200)
 
-- `Kusanagi8200/Mini-Kuzai_YOUTUBE`
-- `Kusanagi8200/Mini-Kuzai`
-- `Kusanagi8200/KUZAI.ORG-VS2`
-- `Kusanagi8200/KUZ-DIN`
-- `Kusanagi8200/KUZAI-CHAT`
+#### **`REQUIRED BEHAVIOR`**
 
-## Required actions
+1. Inspect current main and recent commits of every repository.
+2. Review shared code/configuration dependencies and current README and documentation.
+3. Compare statuses, links, GOGIT evidence and cross-channel receipts; distinguish dated historical evidence from current observations.
+4. Create a recoverable timestamped Git backup and verify SHA-256 integrity before edits.
+5. Correct only verified inconsistencies in current documentation, preserving frozen protocols, immutable reports, receipts, dated snapshots and Git history.
+6. Apply the network README conventions: badges under main title, gray code-styled headings, short hyphens, canonical signature.
+7. Check exact diff, relative links and applicable CPU-only CI; synchronize non-forced main and verify published source.
+8. Keep credentials, tokens, private data and raw sensitive logs out of reports.
+9. Record each repository as UPDATED or NO CHANGE with reason and report any blocker. No deployment, service restart or public media replay is implied.
 
-1. Read current main and recent commits for all five repositories.
-2. Review current code/configuration where project changes can propagate across repositories.
-3. Review README files and current operational/project documentation.
-4. Compare cross-repository project state, links and publication evidence.
-5. Create a recoverable Git backup before modifying existing tracked content.
-6. Correct only verified defects or inconsistencies.
-7. Update README and current documentation in every repository whose verified state changed.
-8. Preserve frozen protocols, historical reports, receipts and dated snapshots as immutable evidence.
-9. Never expose secrets or private data.
-10. Report every repository as UPDATED or NO CHANGE with the reason.
+#### **`FINAL CLOSURE VERIFICATION`**
 
-## DEV-FLOW boundary
+For V83 and later, normal maintenance follows verified historical FINAL closure: committed Mini-Kuzai scientific or explicitly technical FINAL receipt, committed Mini-Kuzai_YOUTUBE cross-channel receipt, verified YouTube, LinkedIn native video and GitHub fallback, read-only closure audit, and automatic `Vxx-FINAL-DEV-FLOW-AUTO-VERIFY-001` with `FINAL_FLOW=PASS` and `MEDIA_RECEIPT=PASS`. Recovery/audit may precede closure only to repair publication infrastructure. A historical journal-based closure does not establish direct current LinkedIn header verification, global duplicate absence or full automatic closure. Follow the stricter current authorization gates; never substitute journal evidence for mandatory direct proof.
 
-`MAJ-THEKUZNETWORK` does not authorize training, optimizer steps, BLIND access, checkpoint mutation or a new scientific protocol.
-
-When the next Mini-Kuzai scientific step reaches its public development boundary, ChatGPT must explicitly warn that `START-DEV-FLOW` is required before launch.
-
-After every verified `FINAL-DEV-FLOW`, run `MAJ-THEKUZNETWORK` before advancing the next Vxx step.
-
-## FINAL closure verification
-
-For V83 and later, a `FINAL-DEV-FLOW` is operationally complete only after all of the following are verified -->
-
-- the Mini-Kuzai scientific FINAL receipt is committed
-- the cross-channel media receipt is committed in `Mini-Kuzai_YOUTUBE`
-- YouTube, LinkedIn native video and GitHub media fallback are verified
-- the read-only end-to-end closure audit passes
-- the automatic GOGIT report `Vxx-FINAL-DEV-FLOW-AUTO-VERIFY-001` exists and reports `FINAL_FLOW=PASS` and `MEDIA_RECEIPT=PASS`
-
-Normal `MAJ-THEKUZNETWORK` execution follows that verified closure. Recovery/audit work may run earlier only to repair the publication system itself.
-
-This closure evidence never authorizes training, BLIND access, optimizer steps or checkpoint mutation.
-
----
+Mini-Kuzai scientific authority remains independent. Before any future scientific development boundary explicitly warn the operator that `START-DEV-FLOW` is required. After verified FINAL, run this maintenance before advancing the next Vxx. The command never authorizes V87, training, optimizer steps, BLIND access, checkpoint mutation or a new scientific protocol. KUZAI-TRAIN remains independently gated.
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

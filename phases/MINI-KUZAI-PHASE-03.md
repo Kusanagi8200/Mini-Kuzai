@@ -466,9 +466,9 @@ V80 closure --> the exact V79 comparison was replayed against frozen decision-bo
 
 V81 closure --> the frozen V62 cycle-2 checkpoint was resumed under an explicit bounded continuation authorization. The unchanged frozen trainer stopped at the maximum authorized exposure boundary after 136 optimizer steps and 1,181,302 exposure tokens. Best validation loss improved from 4.732514 to 4.030447. The window is closed, 362 exposure tokens remain unusable below the ceiling, BLIND was not accessed, and no further training is authorized.
 
-## Current status - 2026-12-19
+## **`Current status - 2026-12-22`**
 
-**V84 --> SCIENTIFIC CLOSED / GITHUB FINAL PUBLISHED / YOUTUBE FINAL PUBLIC / LINKEDIN NATIVE VIDEO PUBLISHED / CROSS-CHANNEL MEDIA RECEIPT COMMITTED / AUTOMATIC CLOSURE GOGIT PASS. V85 --> ENGINEERING CLOSED / SCIENTIFIC EXECUTION DEFERRED.**
+**V84 --> SCIENTIFIC CLOSED / GITHUB FINAL PUBLISHED / YOUTUBE FINAL PUBLIC / LINKEDIN NATIVE VIDEO PUBLISHED / CROSS-CHANNEL MEDIA RECEIPT COMMITTED / AUTOMATIC CLOSURE GOGIT PASS. V85 --> ENGINEERING CLOSED / SCIENTIFIC EXECUTION DEFERRED. V86 --> CONTROLLED SCIENTIFIC FINAL PASS / HISTORICAL MEDIA CLOSURE PASS.**
 
 ```text
 Primary project axis       --> COGNITIVE AND CREATIVE PERSONA
@@ -517,7 +517,10 @@ Semantic validation        --> NOT COMPLETE
 Semantic claim             --> NO
 V85 engineering status     --> CLOSED / SCIENTIFIC EXECUTION DEFERRED
 V85 technical FINAL        --> TRI-CHANNEL VERIFIED / GOGIT PASS
-Next scientific step       --> PAUSED / OPERATOR DECISION REQUIRED
+V86 controlled validation  --> PASS / 2 hosted CPU replicas / 0 array mismatches
+V86 peak-memory telemetry  --> UNAVAILABLE / RESERVATION ACCEPTED
+V86 semantic validation    --> NOT COMPLETE
+V87                        --> NOT STARTED / OPERATOR DECISION REQUIRED
 ```
 
 The current scientific conclusion remains narrow.
@@ -551,7 +554,13 @@ V84 closure evidence -->
 - [Cross-channel media receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V84-final.json) --> committed
 - [Automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V84-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) --> PASS
 
-V84 remains the latest validated scientific step. V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19). V85 is technically closed (`ENGINEERING_CLOSED_SCIENTIFIC_EXECUTION_DEFERRED`); the real full-corpus comparison was not executed. The synthetic checks are not a scientific result. Training and BLIND access remain prohibited. V86 is restricted to the controlled corpus, with execution subject to a separate pinned authorization.
+V84 remains the latest validated checkpoint diagnostic before the V86 controlled-corpus review. V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19). V85 is technically closed (`ENGINEERING_CLOSED_SCIENTIFIC_EXECUTION_DEFERRED`); the real full-corpus comparison was not executed. The synthetic checks are not a scientific result. Training and BLIND access remain prohibited. V86 was restricted to the controlled corpus under a separate pinned authorization.
+
+V86 controlled scientific validation CLOSED / PASS (2026-12-20): two independent GitHub-hosted CPU replicas, 107 TRAIN / 36 VALIDATION records, 24,539 / 9,242 exposure token IDs, zero array mismatches, 38 Git blob matches and 20 frozen SHA-256 matches. Peak memory was not observed and the operator accepted that reservation without rerun. No full-corpus or semantic competence claim, checkpoint access, BLIND access or training. V87 has not started.
+
+[Scientific FINAL GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai/blob/main/reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-FINAL-001.json), [GitHub FINAL](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/45#discussioncomment-20569226), [YouTube FINAL](https://www.youtube.com/shorts/fYm3IFbIbdA), [cross-channel receipt](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/automation/publication-receipts/V86-final.json), [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V86-FINAL-DEV-FLOW-AUTO-VERIFY-001.json).
+
+The historical V86 FINAL receipt and automatic media closure are verified. The later [STEP 12-03E integration audit](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-12-03E-INTEGRATION-001.json) passed technical integration, START/FINAL runtime gates and YouTube live checks; LinkedIn evidence is journal-only, live header verification and full automatic closure remain unqualified. No republication or new START is authorized.
 
 Immutable V81 closure evidence -->
 
@@ -562,7 +571,7 @@ Immutable V81 closure evidence -->
 
 ## Historical checkpoint chronology - V53 to V59
 
-The following corpus and mixture narrative is preserved as a historical sequence. The latest validated scientific status is the V84 closure above; V85 is a separate engineering closure.
+The following corpus and mixture narrative is preserved as a historical sequence. The current scientific status is the V86 controlled scientific closure above; V85 remains a separate engineering closure.
 
 
 V53 closed canonical TRAIN at 107 records across all 29 TRAIN semantic groups.
@@ -1051,3 +1060,5 @@ Publication closure -->
 V62 remains frozen. No new training or BLIND access is authorized.
 
 The next research proposal must be separately frozen and reviewed before execution.
+
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
