@@ -1,23 +1,14 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-23T19:41:23Z
-SOURCE_COMMIT=91ee77ab7b3443fbb0be1d220f578de2f2dc356f
+TIMESTAMP_UTC=2026-12-23T19:43:09Z
+SOURCE_COMMIT=b0c5f94dd51902af6edff06a4c3a86ae4a5ce5ce
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=MINI-KUZAI-FINAL-DOC-PREFLIGHT-001
-## main...origin/main
-91ee77ab7b3443fbb0be1d220f578de2f2dc356f
-/root/mini-kuzai-final-doc-20261223T194121Z-cDuUui/README.md: Réussi
+STEP_ID=MINI-KUZAI-FINAL-DOC-BACKUP-002
+700 root:root /root/Mini-Kuzai-backups
 BACKUP_PATH=/root/mini-kuzai-final-doc-20261223T194121Z-cDuUui
 BACKUP_INTEGRITY=PASS
-=== DOCUMENTATION REFERENCES ===
-README.md:285:V84 remains the latest validated scientific step. V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19). V85 is technically closed (`ENGINEERING_CLOSED_SCIENTIFIC_EXECUTION_DEFERRED`); the real full-corpus comparison was not executed. The synthetic checks are not a scientific result. Training and BLIND access remain prohibited. V86 is restricted to the controlled corpus, with execution subject to a separate pinned authorization.
-docs/V86-CONTROLLED-BOUNDARY-PROTOCOL-001.md:11:V84 remains the latest validated scientific step. V85 engineering closure is verified, including controlled token parity and synthetic traversal; its real full-corpus comparison was deferred. Preserve all historical evidence and latest scientific pointer. No model or checkpoint is required.
-docs/V86-CONTROLLED-CPU-WORKFLOW-PREFLIGHT-001.md:5:Engineering preflight only. V86 START and LinkedIn delivery are verified; V84 remains the latest validated scientific milestone. V85 technical closure is preserved.
-docs/discussions/steps/V86-start.md:21:- V84 remains the latest validated scientific result. Historical V81 lineage: 136 optimizer steps, 1,181,302 tokens, best validation loss 4.030447.
-phases/MINI-KUZAI-PHASE-03.md:557:V84 remains the latest validated checkpoint diagnostic before the V86 controlled-corpus review. V85 technical FINAL: [GitHub Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38#discussioncomment-20547138), [YouTube](https://www.youtube.com/shorts/nU2TWAGcWio), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7540077197269590016/); [automatic closure GOGIT](https://github.com/Kusanagi8200/Mini-Kuzai_YOUTUBE/blob/main/reports/assistant-results/history/V85-FINAL-DEV-FLOW-AUTO-VERIFY-001.json) PASS (2026-12-19). V85 is technically closed (`ENGINEERING_CLOSED_SCIENTIFIC_EXECUTION_DEFERRED`); the real full-corpus comparison was not executed. The synthetic checks are not a scientific result. Training and BLIND access remain prohibited. V86 was restricted to the controlled corpus under a separate pinned authorization.
-tools/GOGIT.md:98:V84 remains the latest completed scientific and cross-channel step. V85 START is published ([Discussion #38](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/38)); the [V85 engineering milestone is closed](../docs/V85-ENGINEERING-CLOSURE-001.md) with [verified hosted CPU evidence](../reports/assistant-results/history/V85-RUNTIME-FREEZE-REVIEW-001.json). The full historical scientific run is deferred, not completed, and no scientific FINAL or media request was created. Further training is not authorized, BLIND remains closed, and no subsequent step is authorized.
 TRAINING_STARTED=0
 V87_STARTED=0
 STEP_STATUS=PASS
