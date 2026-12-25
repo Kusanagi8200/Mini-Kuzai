@@ -1,36 +1,9 @@
-#### **`Mini-Kuzai - LLM`**
-
-<!-- KUZAI-EXTENSA-OPERATIONAL-START -->
-## Operational inference architecture - 2026-12-25
-
-The KUZ NETWORK uses Extensa v0.8.2 with Qwen4-35B-A3B
-(NVFP4 MoE), DFlash2 speculative decoding and INT8 KV cache
-as its primary local inference backend.
-
-- Production context capacity: 16,384 tokens.
-- Experimental context qualification: up to 131,072 tokens.
-- Local OpenAI-compatible API: 127.0.0.1:8087.
-- Dedicated systemd service: kuz-tensa.service.
-- Hardware: Intel Core i9-13900H, 32 GB RAM,
-  NVIDIA RTX 5060 Laptop GPU with 8 GB VRAM.
-- Previous llama.cpp inference service: stopped and disabled.
-- No automatic fallback.
-- REST, SSE, tool calling and controlled shutdown qualified.
-
-The 128K experimental context is not enabled in production.
-Historical llama.cpp documentation remains historical evidence.
-
-Extensa provides external inference assistance.
-The scientific from-scratch LLM remains a separate research project.
-No V87 execution, training or BLIND access has been initiated.
-<!-- KUZAI-EXTENSA-OPERATIONAL-END -->
-
-
-<!-- KUZAI-INFERENCE-ARCHITECTURE -->
-**Shared inference architecture:** [Extensa / Qwen4 integration decision](INFERENCE-ARCHITECTURE.md).
-
+#### **`MINI-KUZAI - LLM`**
 
 [![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/Mini-Kuzai)&#8202;![MINI-KUZAI](https://img.shields.io/badge/MINI--KUZAI-FFFFFF?style=flat-square)&#8202;![PYTHON](https://img.shields.io/badge/PYTHON-2EA043?style=flat-square)&#8202;![PYTORCH](https://img.shields.io/badge/PYTORCH-2EA043?style=flat-square)&#8202;![CUDA](https://img.shields.io/badge/CUDA-2EA043?style=flat-square)&#8202;![TRANSFORMER](https://img.shields.io/badge/TRANSFORMER-2EA043?style=flat-square)&#8202;![FROM SCRATCH](https://img.shields.io/badge/FROM%20SCRATCH-555555?style=flat-square)&#8202;![PHASE 03](https://img.shields.io/badge/PHASE%2003-D73A49?style=flat-square)
+
+
+---
 
 #### **`BUILD A LANGUAGE MODEL FROM SCRATCH, TRAIN IT LOCALLY AND INSPECT WHAT HAPPENS INSIDE A TRANSFORMER.`**
 
@@ -39,7 +12,10 @@ No V87 execution, training or BLIND access has been initiated.
 
 ![Mini-Kuzai project illustration](Mini-Kuzai-Project.png)
 
-## **`Project overview`**
+
+---
+
+#### **`PROJECT OVERVIEW`**
 
 **Mini-Kuzai** is an experimental autoregressive language model developed **from scratch** with Python and PyTorch and inspected locally with NVIDIA CUDA.
 
@@ -47,7 +23,10 @@ It is not built from pretrained weights and is not presented as a production cha
 
 The current trained state remains on the **V62 run lineage**, but V81 explicitly resumed the frozen cycle-2 checkpoint and completed the remaining authorized initial-window budget. The continuation is now closed and no further optimizer step is authorized.
 
-## **`Current checkpoint and project state - 2026-12-22`**
+
+---
+
+#### **`CURRENT CHECKPOINT AND PROJECT STATE - 2026-12-22`**
 
 | Component | Verified state |
 | --- | --- |
@@ -74,7 +53,10 @@ The current trained state remains on the **V62 run lineage**, but V81 explicitly
 | V86 cross-channel FINAL | **Historical receipt and GOGIT PASS** |
 | V87 | **NOT STARTED** |
 
-## **`Development phases`**
+
+---
+
+#### **`DEVELOPMENT PHASES`**
 
 | Phase | Purpose | Documentation |
 | --- | --- | --- |
@@ -84,7 +66,10 @@ The current trained state remains on the **V62 run lineage**, but V81 explicitly
 
 Historical detailed chronology remains available in [README-DETAILED-20261031T192526Z.md](README-DETAILED-20261031T192526Z.md).
 
-## **`Phase 03 research path`**
+
+---
+
+#### **`PHASE 03 RESEARCH PATH`**
 
 | Steps | Focus |
 | --- | --- |
@@ -106,7 +91,10 @@ Historical detailed chronology remains available in [README-DETAILED-20261031T19
 | **V85** | Hosted CPU preparation, historical normalization and full synthetic structural traversal verified; real full-corpus scientific run deferred |
 | **V86** | Controlled TRAIN/VALIDATION preparation and boundary-mask reproducibility; two CPU replicas PASS; no training |
 
-## **`V81 verified result`**
+
+---
+
+#### **`V81 VERIFIED RESULT`**
 
 V81 resumed the frozen V62 cycle-2 checkpoint under an explicit bounded continuation authorization. The frozen V62 trainer and objective were reused unchanged with `--resume`; no tokenizer, architecture, corpus, stream-weight or scheduler change was introduced.
 
@@ -136,7 +124,10 @@ Primary evidence -->
 - [V81 FINAL receipt](automation/dev-flow/receipts/V81-final.json)
 - [Discussion #13](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/13)
 
-## **`V82 verified result`**
+
+---
+
+#### **`V82 VERIFIED RESULT`**
 
 V82 is a read-only post-continuation replication control. It reused the same frozen validation positions and diagnostic coordinate after V81. No optimizer step, checkpoint mutation, BLIND access or semantic validation was authorized.
 
@@ -165,7 +156,10 @@ Primary evidence -->
 - [V82 FINAL receipt](automation/dev-flow/receipts/V82-final.json)
 - [Discussion #14](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/14)
 
-## **`V83 verified result`**
+
+---
+
+#### **`V83 VERIFIED RESULT`**
 
 V83 is a read-only final-checkpoint coordinate-refit control. It first reproduced the V82 post-V81 result exactly in the inherited coordinate, then recomputed the TRAIN-derived mean, PC1 and frequency-residualized output profile on the same final V81 checkpoint before re-evaluating the identical frozen VALIDATION prefix pairs.
 
@@ -194,7 +188,10 @@ Primary evidence -->
 - [V83 FINAL receipt](automation/dev-flow/receipts/V83-final.json)
 - [Discussion #15](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/15)
 
-## **`V84 verified result`**
+
+---
+
+#### **`V84 VERIFIED RESULT`**
 
 V84 compared the OLD and TRAIN-refitted diagnostic coordinates on the same frozen final V81 checkpoint and 9,170 VALIDATION lexical positions. The prediction/sign aggregate partitions were identical: 6 common, 32 OLD-only, 28 REFIT-only and 9,104 neither. OLD and REFIT totals were 38 and 34 respectively; the union was 66 and Jaccard overlap was 9.09%. Four REFIT events were within both the 1e-4 and 1e-3 boundary bands; none of the six common events qualified in both arms. V82/V83 replays, two identical independent V84 passes and checkpoint SHA-256 integrity passed. This is coordinate-dependent numerical sensitivity only; it is not evidence of reasoning, semantics or training readiness. Prediction and sign statistics are not independent evidence.
 
@@ -205,7 +202,10 @@ Primary evidence -->
 - [V84 FINAL receipt](automation/dev-flow/receipts/V84-final.json)
 - [Discussion #22](https://github.com/Kusanagi8200/Mini-Kuzai/discussions/22)
 
-## **`V86 verified controlled scientific result`**
+
+---
+
+#### **`V86 VERIFIED CONTROLLED SCIENTIFIC RESULT`**
 
 V86 controlled scientific validation CLOSED / PASS (2026-12-20): two independent GitHub-hosted CPU replicas, 107 TRAIN / 36 VALIDATION records, 24,539 / 9,242 exposure token IDs, zero array mismatches, 38 Git blob matches and 20 frozen SHA-256 matches. Peak memory was not observed and the operator accepted that reservation without rerun. No full-corpus or semantic competence claim, checkpoint access, BLIND access or training. V87 has not started.
 
@@ -213,7 +213,10 @@ V86 controlled scientific validation CLOSED / PASS (2026-12-20): two independent
 
 The most recent scientific FINAL is the immutable V86 report linked above. The existing latest.json is the V86 review and latest.txt still describes V84; this documentation does not rewrite either pointer or any historical evidence.
 
-## **`DEV-FLOW publication system`**
+
+---
+
+#### **`DEV-FLOW PUBLICATION SYSTEM`**
 
 Mini-Kuzai separates scientific authority from communication publication.
 
@@ -272,7 +275,10 @@ The historical V86 FINAL receipt and automatic media closure are verified. The l
 
 A downstream communication failure never invalidates the underlying scientific result.
 
-## **`Cross-channel media flow - validated before V81`**
+
+---
+
+#### **`CROSS-CHANNEL MEDIA FLOW - VALIDATED BEFORE V81`**
 
 `FLOW-PRESENTATION-001` is a **non-scientific integration test** used to validate the extended publication path before V81.
 
@@ -291,7 +297,10 @@ Verified publication -->
 
 The test proves the media primitives required for V81 publication. It is **not V81 scientific evidence**.
 
-## **`V83+ publication orchestration`**
+
+---
+
+#### **`V83+ PUBLICATION ORCHESTRATION`**
 
 The publication runtime has been hardened after the V82 closure. For V83+ a bounded reconciler can advance one verified FINAL through all idempotent communication stages and produce the final GOGIT closure automatically -->
 
@@ -316,7 +325,10 @@ V84 remains the latest validated checkpoint diagnostic; V86 is the latest contro
 
 START publication and scientific execution are separate authorization boundaries. Historical scientific reports remain immutable.
 
-## **`Safety boundary`**
+
+---
+
+#### **`SAFETY BOUNDARY`**
 
 Current frozen rules -->
 
@@ -328,7 +340,10 @@ Current frozen rules -->
 - media generation is never scientific evidence
 - historical reports, receipts and frozen datasets remain immutable evidence
 
-## **`Repository map`**
+
+---
+
+#### **`REPOSITORY MAP`**
 
 | Area | Purpose |
 | --- | --- |
@@ -346,11 +361,17 @@ Current frozen rules -->
 | [docs/DEV-FLOW-REPRISE-2026-11-01.md](docs/DEV-FLOW-REPRISE-2026-11-01.md) | Detailed operational checkpoint |
 
 <!-- Legacy documentation CPU contract marker: ## Local agent integration - STEP 09B -->
-## **`Local agent integration - STEP 09B`**
+
+---
+
+#### **`LOCAL AGENT INTEGRATION - STEP 09B`**
 
 [KUZAI-AGENTS](https://github.com/Kusanagi8200/KUZAI-AGENTS) is an independent local orchestration project. KUZ-AUDIT, KUZ-MINI and KUZ-CI have passed bounded orchestration acceptance. KUZ-MINI retains its pinned historical V86 numerical snapshot profile. STEP 10C additionally qualified a separate read-only scientific profile, restricted to five allowlisted public V84-V86 reports, with pinned SHA-256, three producer hashes and verified provenance chains. [Live scientific runtime qualification](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10C-SCIENTIFIC-RUNTIME-001.json) passed all eight indicators, including KUZAI-MONITOR telemetry, isolation and unchanged model PID. This is agent-tool qualification, not a new Mini-Kuzai scientific execution; V85 remains technical-only and V86 retains its telemetry reservation. STEP 10D is now qualified: KUZ-CI retains its bounded arithmetic profiles and has a separate read-only CI status tool using five fixed observations of public CPU workflows from an anonymous external collector. [Live CI status qualification](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10D-CI-RUNTIME-001.json) passed all ten indicators, including exact MONITOR batch, isolation, and unchanged model and agent PIDs during the audit. Observations are bounded and not current HEAD or authorization; no direct GitHub credentials, refresh or CI dispatch by KUZ-CI. STEP 10E cross-profile qualification and monitor telemetry passed all 18 live indicators on 2026-12-21 ([GOGIT report](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10E-CROSS-PROFILE-RUNTIME-001.json)); CPU CI #191 passed. STEP 10 is technically accepted. STEP 10E passed 18/18 checks ([GOGIT](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10E-CROSS-PROFILE-RUNTIME-001.json)); STEP 11 components and STEP 12 START/FINAL technical runtime gates are qualified ([STEP 12-03E](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-12-03E-INTEGRATION-001.json)). INTEGRATION_PASS=1; LINKEDIN_LIVE_HEADER_VERIFIED=0; FULL_AUTOMATIC_CLOSURE=0. No new authorized START/FINAL publication was exercised. The read-only PHP monitor is technically qualified; its layout is versioned in [PR #33](https://github.com/Kusanagi8200/KUZAI-AGENTS/pull/33). No scientific execution, training, checkpoint mutation, BLIND access or V87 start is authorized by this integration. Further tools and workflow integration require separate qualification.
 
-## **`Related repositories`**
+
+---
+
+#### **`RELATED REPOSITORIES`**
 
 - Local agent orchestration --> [Kusanagi8200/KUZAI-AGENTS](https://github.com/Kusanagi8200/KUZAI-AGENTS)
 
@@ -361,8 +382,11 @@ Current frozen rules -->
 
 ---
 
-#### **`Independent training research`**
+#### **`INDEPENDENT TRAINING RESEARCH`**
 
 [KUZAI-TRAIN](https://github.com/Kusanagi8200/KUZAI-TRAIN) STEP 02A is a separate CPU-only feasibility study ([GOGIT](https://github.com/Kusanagi8200/KUZAI-TRAIN/blob/main/reports/assistant-results/history/KUZAI-TRAIN-02A-TRAINING-STRATEGY-STUDY-001.json)); it does not inherit Mini-Kuzai data, checkpoints or authorization. [KUZAI-MONITOR](https://github.com/Kusanagi8200/KUZAI-MONITOR) is the independent local dashboard.
+
+
+---
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
