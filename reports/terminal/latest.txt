@@ -1,39 +1,42 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-26T15:01:36Z
-SOURCE_COMMIT=38de250f22d88a55342f52eb603e92427af38b69
+TIMESTAMP_UTC=2026-12-26T15:04:26Z
+SOURCE_COMMIT=3984714d0855b867b9415b2d0330eaa05addb5f3
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=PRE-V87-02D-PROMPT-PATCH
-PREFLIGHT=PASS
+STEP_ID=PRE-V87-02E-CONTROLLED-DEPLOYMENT
 source.py: Réussi
 runtime.py: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261226T150136Z-PRE-V87-02D-45aP9v
+PREFLIGHT=PASS
+runtime.py: Réussi
+source.py: Réussi
+source_head.txt: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261226T150418Z-PRE-V87-02E-c5jTE8
 BACKUP_INTEGRITY=PASS
-PATCH_TARGET=PASS
-PYTHON_SYNTAX=PASS
- tools/agent_runtime_daemon.py | 7 +++++--
+[main ab71e03] fix: enforce exact training telemetry response contract
  1 file changed, 5 insertions(+), 2 deletions(-)
-PATCH_SCOPE=PASS
-test_historical (test_training_live_runtime.TrainingLiveRuntimeTests.test_historical) ... ok
-test_root_only (test_training_live_runtime.TrainingLiveRuntimeTests.test_root_only) ... ok
-test_synthetic_live (test_training_live_runtime.TrainingLiveRuntimeTests.test_synthetic_live) ... ok
-test_unavailable (test_training_live_runtime.TrainingLiveRuntimeTests.test_unavailable) ... ok
-test_unknown (test_training_live_runtime.TrainingLiveRuntimeTests.test_unknown) ... ok
-test_wrong_answer (test_training_live_runtime.TrainingLiveRuntimeTests.test_wrong_answer) ... ok
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.352s
-
-OK
-REGRESSION_TESTS=PASS
-PRODUCTION_UNCHANGED=PASS
-COMMIT_CREATED=0
-PUSH_EXECUTED=0
-SERVICE_RESTARTED=0
+To https://github.com/Kusanagi8200/KUZAI-AGENTS.git
+   d620d60..ab71e03  main -> main
+SOURCE_PUBLICATION=PASS
+COMMIT=ab71e03cc9ecfdd9d1c950fc659f15ab57bae952
+ACTIVE_AGENT_TASKS=0
+DEPLOYMENT=PASS
+AGENTS_RESTART=PASS
+AGENTS_SECURITY=PASS
+ACCEPTED=1
+ANSWER_PASS=1
+REQUESTS=2
+TOOLS=1
+TRAIN_LIVE_RUNTIME=PASS
+MONITOR_BATCH=PASS
+MONITOR_TOOL=PASS
+MONITOR_LLM=PASS
+TRAINING_INACTIVE=PASS
+EXTENSA_PID_UNCHANGED=PASS
+PRODUCTION_REQUALIFICATION=PASS
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=REVIEW_SOURCE_PATCH
+NEXT_ACTION=REVIEW_PRE_V87_02_CLOSURE
