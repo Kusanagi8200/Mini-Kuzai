@@ -32,4 +32,6 @@ For V83 and later, normal maintenance follows verified historical FINAL closure:
 
 Mini-Kuzai scientific authority remains independent. Before any future scientific development boundary explicitly warn the operator that `START-DEV-FLOW` is required. After verified FINAL, run this maintenance before advancing the next Vxx. The command never authorizes V87, training, optimizer steps, BLIND access, checkpoint mutation or a new scientific protocol. KUZAI-TRAIN remains independently gated.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
