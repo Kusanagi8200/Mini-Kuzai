@@ -1,201 +1,196 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:42:14Z
-SOURCE_COMMIT=b1c3eb873d916c5383892e63370513608b395a75
+TIMESTAMP_UTC=2026-12-29T20:46:06Z
+SOURCE_COMMIT=f8e68ed29408f0ee92d9d84e9477fc4a8651b5fd
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03E-01
-=== GIT ===
-## main...origin/main
-SOURCE_SYNC=PASS
-=== BACKUP ===
-./core/agent_engine.py: OK
-./core/agent_telemetry.py: OK
-./core/v87_result.py: OK
-./original-head.txt: OK
-./tests/test_v87_daemon.py: OK
-./tests/test_v87_engine.py: OK
-./tests/test_v87_export.py: OK
-./tests/test_v87_result.py: OK
-./tests/test_v87_runtime_migration.py: OK
-./tools/agent_runtime_daemon.py: OK
-./tools/export_v87_result.py: OK
-./tools/public-audits/cross_profile_runtime.py: OK
-./tools/v87_runtime_migration.py: OK
-./tracked-changes.patch: OK
-./worktree-status.txt: OK
-BACKUP_INTEGRITY=PASS
-=== SYSTEMD RECOVERY CAPABILITIES ===
-systemd 255 (255.4-1ubuntu8.18)
-SYSTEMD_RUN_OPTION=--property:PASS
-SYSTEMD_RUN_OPTION=--wait:PASS
-SYSTEMD_RUN_OPTION=--pipe:PASS
-SYSTEMD_RUN_OPTION=--expand-environment:PASS
-SYSTEMD_RUN_OPTION=--unit:PASS
-=== SERVICES ===
-Restart=on-failure
-TimeoutStartUSec=1min 30s
-TimeoutStopUSec=20s
-MainPID=941
-KillMode=control-group
-Id=kuzai-agents.service
-ActiveState=active
-SubState=running
-Restart=no
-TimeoutStartUSec=1min 30s
-TimeoutStopUSec=30s
-MainPID=254868
-KillMode=mixed
-Id=kuz-tensa.service
-ActiveState=active
-SubState=running
-Id=kuzai-monitor-export.timer
-ActiveState=active
-SubState=waiting
-Id=kuzai-train-export.timer
-ActiveState=active
-SubState=waiting
-=== AGENTS SECURITY BOUNDARY ===
-User=kuzai-agents
-Group=kuzai-agents
-ReadWritePaths=
-ReadOnlyPaths=
-ProtectHome=yes
-ProtectSystem=strict
-NoNewPrivileges=yes
-RuntimeDirectory=kuzai-agents
-StateDirectory=kuzai-agents
-FragmentPath=/etc/systemd/system/kuzai-agents.service
-DropInPaths=
-=== AUTOMATED MAINTENANCE INVENTORY ===
-MAINTENANCE_REFERENCES=0
-RUNNING_MAINTENANCE_PROCESSES=0
-=== SYSTEMD TIMERS ===
-NEXT                            LEFT LAST                              PASSED UNIT                           ACTIVATES
-Tue 2026-12-29 21:42:30 CET      16s Tue 2026-12-29 21:42:00 CET      13s ago mini-kuzai-dev-flow.timer      mini-kuzai-dev-flow.service
-Tue 2026-12-29 21:42:48 CET      33s Tue 2026-12-29 21:41:48 CET      26s ago mini-kuzai-youtube-final.timer mini-kuzai-youtube-final.service
-Tue 2026-12-29 21:50:00 CET     7min Tue 2026-12-29 21:40:00 CET 2min 14s ago sysstat-collect.timer          sysstat-collect.service
-Tue 2026-12-29 22:09:00 CET    26min Tue 2026-12-29 21:39:00 CET 3min 13s ago phpsessionclean.timer          phpsessionclean.service
-Tue 2026-12-29 22:30:17 CET    48min Tue 2026-12-29 21:32:39 CET     9min ago anacron.timer                  anacron.service
-Wed 2026-12-30 00:00:00 CET 2h 17min Tue 2026-12-29 16:29:55 CET            - dpkg-db-backup.timer           dpkg-db-backup.service
-Wed 2026-12-30 00:00:00 CET 2h 17min Tue 2026-12-29 16:29:55 CET            - logrotate.timer                logrotate.service
-Wed 2026-12-30 00:07:00 CET 2h 24min -                                      - sysstat-summary.timer          sysstat-summary.service
-Wed 2026-12-30 01:47:36 CET  4h 5min Tue 2026-12-29 17:15:01 CET 4h 27min ago apt-daily.timer                apt-daily.service
-Wed 2026-12-30 02:35:13 CET 4h 52min Tue 2026-12-29 21:07:50 CET    34min ago motd-news.timer                motd-news.service
-Wed 2026-12-30 06:38:10 CET       8h Tue 2026-12-29 16:31:57 CET            - apt-daily-upgrade.timer        apt-daily-upgrade.service
-Wed 2026-12-30 07:09:41 CET       9h Tue 2026-12-29 18:59:04 CET 2h 43min ago man-db.timer                   man-db.service
-Wed 2026-12-30 16:49:18 CET      19h Tue 2026-12-29 16:49:18 CET 4h 52min ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
-Sun 2027-01-03 03:10:56 CET   4 days Mon 2026-12-28 19:26:31 CET            - e2scrub_all.timer              e2scrub_all.service
-Mon 2027-01-04 00:27:29 CET   5 days Mon 2026-12-28 20:39:17 CET            - fstrim.timer                   fstrim.service
--                                  - Tue 2026-12-29 21:42:14 CET    107ms ago kuzai-monitor-export.timer     kuzai-monitor-export.service
--                                  - Tue 2026-12-29 21:42:14 CET     76ms ago kuzai-train-export.timer       kuzai-train-export.service
--                                  - -                                      - ua-timer.timer                 ua-timer.service
-
-18 timers listed.
-=== EXISTING MIGRATION CONTRACT ===
-MODULE=tools/install_agent_runtime.py
-CONSTANT=CODE_FILES|VALUE=('core/agent_engine.py', 'core/agent_telemetry.py', 'core/agent_stream.py', 'tools/agent_runtime_daemon.py')
-FUNCTION=require|LINES=29-31
-FUNCTION=run|LINES=33-34
-FUNCTION=sha|LINES=36-38
-FUNCTION=account_absent|LINES=40-50
-FUNCTION=wait_ready|LINES=52-64
-FUNCTION=main|LINES=66-163
-MODULE=tools/runtime_maintenance.py
-FUNCTION=readonly|LINES=24-25
-FUNCTION=integrity|LINES=27-29
-FUNCTION=backup_database|LINES=31-38
-FUNCTION=verify_restore|LINES=40-48
-FUNCTION=new_backup|LINES=50-60
-FUNCTION=verified_files|LINES=62-71
-FUNCTION=atomic_copy|LINES=73-86
-FUNCTION=update|LINES=88-116
-FUNCTION=wait_start|LINES=118-120
-FUNCTION=recover|LINES=122-147
-FUNCTION=main|LINES=149-171
-MODULE=tools/cross_profile_deploy.py
-CONSTANT=FILES|VALUE=tuple((CODE / name for name in CODE_FILES)) + (MONITOR, INDEX, PHP, CI)
-FUNCTION=pid|LINES=40-41
-FUNCTION=no_tasks|LINES=43-45
-FUNCTION=safe_file|LINES=47-51
-FUNCTION=old_blob|LINES=53-54
-FUNCTION=rel|LINES=56-57
-FUNCTION=stage_bytes|LINES=59-74
-FUNCTION=manifest|LINES=76-78
-FUNCTION=verify_backup|LINES=80-91
-FUNCTION=backup|LINES=93-109
-FUNCTION=preflight|LINES=111-150
-FUNCTION=rollback|LINES=152-167
-FUNCTION=deploy|LINES=169-220
-FUNCTION=main|LINES=222-240
-MODULE=tools/v87_runtime_migration.py
-CONSTANT=LEGACY|VALUE=('core/agent_engine.py', 'core/agent_telemetry.py', 'core/agent_stream.py', 'tools/agent_runtime_daemon.py')
-CONSTANT=ADDITIONS|VALUE=('core/v87_result.py', 'tools/export_v87_result.py')
-CONSTANT=CODE_FILES|VALUE=LEGACY + ADDITIONS
-CONSTANT=SNAPSHOT|VALUE='v87-result.json'
-CONSTANT=FILES|VALUE=CODE_FILES + (SNAPSHOT,)
-CONSTANT=SCHEMA|VALUE='v87-runtime-backup-001'
-FUNCTION=require|LINES=32-34
-FUNCTION=sha|LINES=37-38
-FUNCTION=safe_directory|LINES=41-53
-FUNCTION=isolated_runtime|LINES=56-70
-FUNCTION=read_file|LINES=73-94
-FUNCTION=sync_directory|LINES=97-103
-FUNCTION=atomic_write|LINES=106-137
-FUNCTION=inventory|LINES=140-162
-FUNCTION=backup|LINES=165-217
-FUNCTION=verify_backup|LINES=220-274
-FUNCTION=restore|LINES=277-305
-FUNCTION=migrate|LINES=308-364
-=== PRODUCTION RUNTIME INTEGRITY ===
-core/agent_engine.py: OK
-core/agent_telemetry.py: OK
-core/agent_stream.py: OK
-tools/agent_runtime_daemon.py: OK
-V87_RUNTIME_FILE=core/v87_result.py:ABSENT
-V87_RUNTIME_FILE=tools/export_v87_result.py:ABSENT
-V87_RUNTIME_FILE=v87-result.json:ABSENT
-=== FILESYSTEM AND RECOVERY STORAGE ===
-/root/KUZAI-AGENTS-backups|root:root|755
-/      ext4
-/opt/kuzai-agents|root:root|755
-/      ext4
-/opt/kuzai-agents/core|root:root|755
-/      ext4
-/opt/kuzai-agents/tools|root:root|755
-/      ext4
-/var/lib/kuzai-agents|kuzai-agents:kuzai-agents|700
-/      ext4
-/run/kuzai-agents|kuzai-agents:kuzai-agents|700
-/run   tmpfs
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/nvme0n1p2  937G  105G  785G  12% /
-/dev/nvme0n1p2  937G  105G  785G  12% /
-=== DATABASE AND TASKS ===
-DATABASE_QUICK_CHECK=PASS
-RUNNING_AGENT_TASKS=0
-DATABASE_ROWS=tasks|93
-DATABASE_ROWS=requests|186
-DATABASE_ROWS=tool_events|94
-=== EXTENSA API ===
-EXTENSA_API=PASS
-MODEL=qwen4-35b-a3b
-=== SYNTHETIC RESULT ===
+STEP_ID=V87-C-004B-03E-02
+SOURCE_INTEGRITY=PASS
 synthetic-result.json: OK
-=== FINAL STATUS ===
-DEPLOYMENT_PREFLIGHT_INVENTORY=PASS
-MAINTENANCE_INVENTORY_COMPLETE=1
+=== QUALIFICATION SYSTEMD ET SIGKILL ===
+=== INTERRUPTION 1/7 ===
+TEST_DIRECTORY=/root/v87-migration-kill-1-ay1a7xy4
+PERSISTENT_BACKUP=PASS
+Running as unit: v87-migration-kill-1-ay1a7xy4.service; invocation ID: 045ec8362bc6491181cc17d1d1d31cc2
+MIGRATION_WRITE_COMPLETED=1
+SIGKILL_INJECTION_POSITION=1
+INDEPENDENT_ROLLBACK=PASS
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 176ms
+CPU time consumed: 89ms
+Memory peak: 8.1M
+Memory swap peak: 0B
+UNIT_RESULT=signal
+EXEC_MAIN_CODE=2
+EXEC_MAIN_STATUS=9
+SIGKILL_CONFIRMED=PASS
+BACKUP_INTEGRITY=PASS
+ROLLBACK_INVENTORY=PASS
+PRODUCTION_UNCHANGED=PASS
+INTERRUPTION_TEST_1=PASS
+=== INTERRUPTION 2/7 ===
+TEST_DIRECTORY=/root/v87-migration-kill-2-iscvwim5
+PERSISTENT_BACKUP=PASS
+Running as unit: v87-migration-kill-2-iscvwim5.service; invocation ID: f9548daa59c3410898cbbd6fa151fcc5
+MIGRATION_WRITE_COMPLETED=1
+MIGRATION_WRITE_COMPLETED=2
+SIGKILL_INJECTION_POSITION=2
+INDEPENDENT_ROLLBACK=PASS
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 189ms
+CPU time consumed: 96ms
+Memory peak: 8.2M
+Memory swap peak: 0B
+UNIT_RESULT=signal
+EXEC_MAIN_CODE=2
+EXEC_MAIN_STATUS=9
+SIGKILL_CONFIRMED=PASS
+BACKUP_INTEGRITY=PASS
+ROLLBACK_INVENTORY=PASS
+PRODUCTION_UNCHANGED=PASS
+INTERRUPTION_TEST_2=PASS
+=== INTERRUPTION 3/7 ===
+TEST_DIRECTORY=/root/v87-migration-kill-3-44fhj_01
+PERSISTENT_BACKUP=PASS
+Running as unit: v87-migration-kill-3-44fhj_01.service; invocation ID: fa16e629963441a7aa6187db97d2c372
+MIGRATION_WRITE_COMPLETED=1
+MIGRATION_WRITE_COMPLETED=2
+MIGRATION_WRITE_COMPLETED=3
+SIGKILL_INJECTION_POSITION=3
+INDEPENDENT_ROLLBACK=PASS
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 197ms
+CPU time consumed: 97ms
+Memory peak: 7.9M
+Memory swap peak: 0B
+UNIT_RESULT=signal
+EXEC_MAIN_CODE=2
+EXEC_MAIN_STATUS=9
+SIGKILL_CONFIRMED=PASS
+BACKUP_INTEGRITY=PASS
+ROLLBACK_INVENTORY=PASS
+PRODUCTION_UNCHANGED=PASS
+INTERRUPTION_TEST_3=PASS
+=== INTERRUPTION 4/7 ===
+TEST_DIRECTORY=/root/v87-migration-kill-4-mcuwp622
+PERSISTENT_BACKUP=PASS
+Running as unit: v87-migration-kill-4-mcuwp622.service; invocation ID: f5fa1bcef89e4ae0a8ffd91718997ff4
+MIGRATION_WRITE_COMPLETED=1
+MIGRATION_WRITE_COMPLETED=2
+MIGRATION_WRITE_COMPLETED=3
+MIGRATION_WRITE_COMPLETED=4
+SIGKILL_INJECTION_POSITION=4
+INDEPENDENT_ROLLBACK=PASS
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 200ms
+CPU time consumed: 99ms
+Memory peak: 8.1M
+Memory swap peak: 0B
+UNIT_RESULT=signal
+EXEC_MAIN_CODE=2
+EXEC_MAIN_STATUS=9
+SIGKILL_CONFIRMED=PASS
+BACKUP_INTEGRITY=PASS
+ROLLBACK_INVENTORY=PASS
+PRODUCTION_UNCHANGED=PASS
+INTERRUPTION_TEST_4=PASS
+=== INTERRUPTION 5/7 ===
+TEST_DIRECTORY=/root/v87-migration-kill-5-7g2wo6iq
+PERSISTENT_BACKUP=PASS
+Running as unit: v87-migration-kill-5-7g2wo6iq.service; invocation ID: e06530f187dc4158b34d996ad6f6d910
+MIGRATION_WRITE_COMPLETED=1
+MIGRATION_WRITE_COMPLETED=2
+MIGRATION_WRITE_COMPLETED=3
+MIGRATION_WRITE_COMPLETED=4
+MIGRATION_WRITE_COMPLETED=5
+SIGKILL_INJECTION_POSITION=5
+INDEPENDENT_ROLLBACK=PASS
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 201ms
+CPU time consumed: 92ms
+Memory peak: 7.7M
+Memory swap peak: 0B
+UNIT_RESULT=signal
+EXEC_MAIN_CODE=2
+EXEC_MAIN_STATUS=9
+SIGKILL_CONFIRMED=PASS
+BACKUP_INTEGRITY=PASS
+ROLLBACK_INVENTORY=PASS
+PRODUCTION_UNCHANGED=PASS
+INTERRUPTION_TEST_5=PASS
+=== INTERRUPTION 6/7 ===
+TEST_DIRECTORY=/root/v87-migration-kill-6-si55n7on
+PERSISTENT_BACKUP=PASS
+Running as unit: v87-migration-kill-6-si55n7on.service; invocation ID: 9f553756534c43fdb31d08bd9569e6d1
+MIGRATION_WRITE_COMPLETED=1
+MIGRATION_WRITE_COMPLETED=2
+MIGRATION_WRITE_COMPLETED=3
+MIGRATION_WRITE_COMPLETED=4
+MIGRATION_WRITE_COMPLETED=5
+MIGRATION_WRITE_COMPLETED=6
+SIGKILL_INJECTION_POSITION=6
+INDEPENDENT_ROLLBACK=PASS
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 220ms
+CPU time consumed: 95ms
+Memory peak: 7.9M
+Memory swap peak: 0B
+UNIT_RESULT=signal
+EXEC_MAIN_CODE=2
+EXEC_MAIN_STATUS=9
+SIGKILL_CONFIRMED=PASS
+BACKUP_INTEGRITY=PASS
+ROLLBACK_INVENTORY=PASS
+PRODUCTION_UNCHANGED=PASS
+INTERRUPTION_TEST_6=PASS
+=== INTERRUPTION 7/7 ===
+TEST_DIRECTORY=/root/v87-migration-kill-7-wyu0j9jd
+PERSISTENT_BACKUP=PASS
+Running as unit: v87-migration-kill-7-wyu0j9jd.service; invocation ID: c47d8a27f53348b9885fb7ae526f20a8
+MIGRATION_WRITE_COMPLETED=1
+MIGRATION_WRITE_COMPLETED=2
+MIGRATION_WRITE_COMPLETED=3
+MIGRATION_WRITE_COMPLETED=4
+MIGRATION_WRITE_COMPLETED=5
+MIGRATION_WRITE_COMPLETED=6
+MIGRATION_WRITE_COMPLETED=7
+SIGKILL_INJECTION_POSITION=7
+INDEPENDENT_ROLLBACK=PASS
+Finished with result: signal
+Main processes terminated with: code=killed/status=KILL
+Service runtime: 240ms
+CPU time consumed: 106ms
+Memory peak: 7.6M
+Memory swap peak: 0B
+UNIT_RESULT=signal
+EXEC_MAIN_CODE=2
+EXEC_MAIN_STATUS=9
+SIGKILL_CONFIRMED=PASS
+BACKUP_INTEGRITY=PASS
+ROLLBACK_INVENTORY=PASS
+PRODUCTION_UNCHANGED=PASS
+INTERRUPTION_TEST_7=PASS
+SIGKILL_ROLLBACK_TESTS=7/7
+INDEPENDENT_RECOVERY_QUALIFIED=1
+ISOLATED_TRANSACTION_QUALIFIED=1
+=== CONTROLES FINAUX ===
+AGENTS_PID_UNCHANGED=PASS
+EXTENSA_PID_UNCHANGED=PASS
+EXTENSA_API=PASS
+WORKTREE_CLEAN=PASS
 PRODUCTION_RECOVERY_QUALIFIED=0
 PRODUCTION_DEPLOYMENT_ENABLED=0
-V87_NATIVE_COLLECTION_QUALIFIED=0
 RUNTIME_DEPLOYED=0
-SOURCE_MODIFIED=0
-CONFIG_MODIFIED=0
-DATABASE_MODIFIED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03E-02
+NEXT_ACTION=V87-C-004B-03E-03
