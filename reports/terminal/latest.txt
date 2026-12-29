@@ -1,166 +1,103 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:47:12Z
-SOURCE_COMMIT=ddaf19482fc5fe62bd70da96ccdb1357a73f3b94
+TIMESTAMP_UTC=2026-12-29T19:48:20Z
+SOURCE_COMMIT=bfe3bee4c201f3c4b3256a4f7345f40eaf081359
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-003B-COLLECTION
-=== COLLECTE SCIENTIFIQUE ===
+STEP_ID=V87-C-003C-ISOLATED-QUALIFICATION
+=== PREFLIGHT ===
+Python 3.12.3
+=== TESTS ISOLES ===
+test_repeated_id_fails (test_agent_engine.EngineTests.test_repeated_id_fails) ... ok
+test_strict_dispatch (test_agent_engine.EngineTests.test_strict_dispatch) ... ok
+test_success_and_private_telemetry (test_agent_engine.EngineTests.test_success_and_private_telemetry) ... ok
+test_transport_failure_and_usage_missing (test_agent_engine.EngineTests.test_transport_failure_and_usage_missing) ... ok
+test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
+test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
 
-FILE=core/agent_engine.py
-LINE=98 FUNCTION=checked_profile ARGS=allowed_tools
-LINE=106 FUNCTION=validate_snapshot ARGS=data
-LINE=115 FUNCTION=validate_mini_snapshot ARGS=data
-LINE=124 FUNCTION=read_snapshot ARGS=path,validator
-LINE=141 FUNCTION=read_public_audit ARGS=
-LINE=144 FUNCTION=read_mini_kuzai ARGS=
-LINE=147 FUNCTION=validate_gogit_snapshot ARGS=data
-LINE=157 FUNCTION=read_gogit_monitor ARGS=
-LINE=160 FUNCTION=read_scientific_history ARGS=
-LINE=174 FUNCTION=validate_train_status ARGS=data
-LINE=184 FUNCTION=read_train_status ARGS=
-LINE=211 FUNCTION=ci_need ARGS=ok
-LINE=216 FUNCTION=ci_integer ARGS=value,low
-LINE=221 FUNCTION=ci_classification ARGS=status,conclusion
-LINE=229 FUNCTION=ci_empty_observation ARGS=key,workflow,event
-LINE=235 FUNCTION=validate_ci_status_snapshot ARGS=data,now
-LINE=262 FUNCTION=invalid_ci_constant ARGS=_
-LINE=266 FUNCTION=read_github_ci_status ARGS=
-LINE=294 FUNCTION=tool_schema ARGS=name
-LINE=324 FUNCTION=unique_object ARGS=pairs
-LINE=332 FUNCTION=dispatch ARGS=name,raw,allowed_tools
-LINE=371 CLASS=NoRedirect
-  LINE=372 METHOD=redirect_request
-LINE=375 FUNCTION=request ARGS=messages,tool_names
-LINE=386 FUNCTION=usage_from ARGS=result
-LINE=396 FUNCTION=timing_from ARGS=result
-LINE=405 CLASS=AgentEngine
-  LINE=406 METHOD=__init__
-  LINE=412 METHOD=run
+----------------------------------------------------------------------
+Ran 6 tests in 0.616s
 
-FILE=core/flow_collection.py
-LINE=7 FUNCTION=collect ARGS=phase,control,database,monitor,clock,sleep,ci_source
+OK
+AGENT_ENGINE_TESTS=PASS
+test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
+test_ci_contract_rejections (test_agent_orchestration.OrchestrationTests.test_ci_contract_rejections) ... ok
+test_final_result_failure (test_agent_orchestration.OrchestrationTests.test_final_result_failure) ... ok
+test_first_gate_stops (test_agent_orchestration.OrchestrationTests.test_first_gate_stops) ... ok
+test_numeric_handoff (test_agent_orchestration.OrchestrationTests.test_numeric_handoff) ... ok
+test_real_engine_handoff_with_fake_local_transport (test_agent_orchestration.OrchestrationTests.test_real_engine_handoff_with_fake_local_transport) ... ok
+test_second_format_gate_stops (test_agent_orchestration.OrchestrationTests.test_second_format_gate_stops) ... ok
+test_second_payload_mismatch_stops (test_agent_orchestration.OrchestrationTests.test_second_payload_mismatch_stops) ... ok
+test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_tool_contract_failure) ... ok
+test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
 
-FILE=core/flow_receipts.py
-LINE=4 FUNCTION=consistent ARGS=final,media,closure
+----------------------------------------------------------------------
+Ran 10 tests in 0.999s
 
-FILE=core/report_storage.py
-LINE=11 FUNCTION=sha256 ARGS=data
-LINE=15 FUNCTION=backup_latest ARGS=reports,backup_root
-LINE=37 FUNCTION=reserve_history ARGS=reports,step
+OK
+AGENT_ORCHESTRATION_TESTS=PASS
+TEST_MODULE=test_scientific_runtime.py
+test_profile (test_scientific_runtime.ScientificRuntimeTest.test_profile) ... ok
+test_tamper (test_scientific_runtime.ScientificRuntimeTest.test_tamper) ... ok
 
-FILE=core/training_live.py
-LINE=22 FUNCTION=unique ARGS=pairs
-LINE=31 FUNCTION=number ARGS=value
-LINE=39 FUNCTION=decode ARGS=raw,now
-LINE=125 FUNCTION=read_live ARGS=
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
 
-FILE=tools/agent_runtime_daemon.py
-LINE=27 FUNCTION=security_status ARGS=
-LINE=44 FUNCTION=synthetic ARGS=
-LINE=66 FUNCTION=project_audit ARGS=
-LINE=89 FUNCTION=gogit_audit ARGS=
-LINE=107 FUNCTION=scientific_audit ARGS=
-LINE=125 FUNCTION=train_status_audit ARGS=
-LINE=162 FUNCTION=train_live_audit ARGS=
-LINE=234 FUNCTION=ci_status_audit ARGS=
-LINE=265 FUNCTION=mini_audit ARGS=
-LINE=288 CLASS=StageFailure
-  LINE=290 METHOD=__init__
-LINE=294 FUNCTION=verify_integer ARGS=answer,expected
-LINE=300 FUNCTION=verify_payload ARGS=payload,expected
-LINE=305 FUNCTION=pipeline_steps ARGS=run_stage,audit,mini
-LINE=341 FUNCTION=workflow_tool_payload ARGS=messages
-LINE=349 FUNCTION=orchestrate ARGS=
-LINE=391 FUNCTION=authorize ARGS=peer_uid,command
-LINE=394 FUNCTION=main ARGS=
+OK
+MODULE_STATUS=PASS
+TEST_MODULE=test_scientific_export.py
+test_bad_source (test_scientific_export.ScientificExportTests.test_bad_source) ... ok
+test_publication (test_scientific_export.ScientificExportTests.test_publication) ... ok
 
-FILE=tools/export_scientific_history.py
-LINE=26 FUNCTION=require ARGS=ok
-LINE=30 FUNCTION=acquire ARGS=sha
-LINE=39 FUNCTION=build ARGS=get
-LINE=61 FUNCTION=publish ARGS=data,dest
-LINE=86 FUNCTION=main ARGS=
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
 
-FILE=tools/scientific_projection.py
-LINE=7 FUNCTION=blob ARGS=data
-LINE=9 FUNCTION=unique ARGS=pairs
-LINE=16 FUNCTION=project ARGS=step,raw,producer
+OK
+MODULE_STATUS=PASS
+TEST_MODULE=test_scientific_projection.py
+test_projection (test_scientific_projection.ScientificProjectionTests.test_projection) ... ok
+test_registry (test_scientific_projection.ScientificProjectionTests.test_registry) ... ok
 
-FILE=tools/export_kuzai_train_status.py
-LINE=57 FUNCTION=require ARGS=ok
-LINE=62 FUNCTION=blob ARGS=raw
-LINE=66 FUNCTION=acquire ARGS=key
-LINE=78 FUNCTION=snapshot_bytes ARGS=data
-LINE=85 FUNCTION=build ARGS=get
-LINE=124 FUNCTION=publish ARGS=data,dest
-LINE=153 FUNCTION=main ARGS=
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
 
-FILE=tools/public-audits/scientific_runtime.py
-LINE=13 FUNCTION=pid ARGS=
-LINE=15 FUNCTION=main ARGS=
+OK
+MODULE_STATUS=PASS
+TEST_MODULE=test_scientific_monitor.py
+test_audit_contract (test_scientific_monitor.ScientificMonitorTest.test_audit_contract) ... ok
+test_scientific_tool (test_scientific_monitor.ScientificMonitorTest.test_scientific_tool) ... ok
 
-FILE=tools/public-audits/agent_orchestration.py
-LINE=9 FUNCTION=main ARGS=
+----------------------------------------------------------------------
+Ran 2 tests in 0.104s
 
-FILE=tests/test_scientific_runtime.py
-LINE=9 CLASS=ScientificRuntimeTest
-  LINE=10 METHOD=test_profile
-  LINE=27 METHOD=test_tamper
-
-FILE=tests/test_scientific_export.py
-LINE=6 CLASS=ScientificExportTests
-  LINE=7 METHOD=test_bad_source
-  LINE=10 METHOD=test_publication
-
-FILE=tests/test_agent_orchestration.py
-LINE=11 CLASS=OrchestrationTests
-  LINE=12 METHOD=run_pipeline
-  LINE=23 METHOD=test_numeric_handoff
-  LINE=30 METHOD=test_first_gate_stops
-  LINE=35 METHOD=test_second_format_gate_stops
-  LINE=40 METHOD=test_second_payload_mismatch_stops
-  LINE=45 METHOD=test_final_result_failure
-  LINE=49 METHOD=test_transport_failure_stops
-  LINE=54 METHOD=test_tool_contract_failure
-  LINE=59 METHOD=test_actual_tool_payload_parser
-  LINE=67 METHOD=test_real_engine_handoff_with_fake_local_transport
-  LINE=86 METHOD=test_ci_contract_rejections
-SOURCE_STRUCTURE=PASS
-=== SERVICES ET TIMERS ===
-UNIT FILE                                  STATE     PRESET
-kuz-tensa.service                          enabled   enabled
-kuzai-agents.service                       enabled   enabled
-kuzai-git-rag.service                      enabled   enabled
-kuzai-monitor-export.service               static    -
-kuzai-train-export.service                 static    -
-mini-kuzai-dev-flow.service                static    -
-mini-kuzai-v87-recovery-1798573391.service transient -
-mini-kuzai-youtube-final.service           static    -
-kuzai-monitor-export.timer                 enabled   enabled
-kuzai-train-export.timer                   enabled   enabled
-mini-kuzai-dev-flow.timer                  enabled   enabled
-mini-kuzai-youtube-final.timer             enabled   enabled
-
-12 unit files listed.
-=== TIMERS ACTIFS ===
-Tue 2026-12-29 20:47:13 CET    790ms Tue 2026-12-29 20:47:07 CET       4s ago kuzai-train-export.timer       kuzai-train-export.service
-Tue 2026-12-29 20:47:14 CET       2s Tue 2026-12-29 20:47:09 CET       3s ago kuzai-monitor-export.timer     kuzai-monitor-export.service
-Tue 2026-12-29 20:47:29 CET      17s Tue 2026-12-29 20:46:29 CET      42s ago mini-kuzai-youtube-final.timer mini-kuzai-youtube-final.service
-Tue 2026-12-29 20:47:39 CET      27s Tue 2026-12-29 20:47:09 CET       2s ago mini-kuzai-dev-flow.timer      mini-kuzai-dev-flow.service
+OK
+MODULE_STATUS=PASS
+=== SIMULATION REPRISE DIFFEREE ===
+SIMULATED_TRANSPORT_FAILURE=PASS
+FAILED_PIPELINE_BLOCKED=PASS
+SNAPSHOT_PRESERVED=PASS
+KUZ_AUDIT=PASS
+KUZ_MINI=PASS
+KUZ_CI=PASS
+FRESH_PIPELINE_AFTER_RECOVERY=PASS
+EXPECTED_TRANSPORT_CALLS=PASS
+SNAPSHOT_IDEMPOTENCE=PASS
+SNAPSHOT_INTEGRITY=PASS
+TEMPORARY_FIXTURES_CLEANED=PASS
+ISOLATED_DEFERRED_SIMULATION=PASS
 === CONTROLES FINAUX ===
 EXTENSA_API=PASS
 AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
-COLLECTION_INVENTORY=PASS
+WORKTREES_UNCHANGED=PASS
 CONFIG_MODIFIED=0
-DATABASE_MODIFIED=0
+PRODUCTION_DATABASE_WRITES_BY_TEST=0
 SERVICE_RESTARTED=0
-AGENT_EXECUTION_TRIGGERED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
-DEFERRED_EXECUTION_QUALIFIED=0
+ISOLATED_QUALIFICATION=PASS
+LIVE_DEFERRED_EXECUTION_QUALIFIED=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-003C
+NEXT_ACTION=V87-C-003D
