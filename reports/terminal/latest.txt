@@ -1,302 +1,65 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:32:45Z
-SOURCE_COMMIT=df3fb0989cec24c20d2bae1a00d7a01eaab41648
+TIMESTAMP_UTC=2026-12-29T20:38:25Z
+SOURCE_COMMIT=cfaa724a87a7f07a1d83049f21ffd8abe8c1bac7
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03D-03
+STEP_ID=V87-C-004B-03D-04-COMMIT
 === PREFLIGHT GIT ===
-EXPECTED_FILES=12
-WORKTREE_SCOPE=PASS
-REMOTE_SYNC=PASS
-=== INTEGRITE DES SOURCES ===
-core/agent_engine.py: OK
-core/agent_telemetry.py: OK
-core/v87_result.py: OK
-tools/agent_runtime_daemon.py: OK
-tools/export_v87_result.py: OK
-tools/v87_runtime_migration.py: OK
-tools/public-audits/cross_profile_runtime.py: OK
-tests/test_v87_daemon.py: OK
-tests/test_v87_engine.py: OK
-tests/test_v87_export.py: OK
-tests/test_v87_result.py: OK
-tests/test_v87_runtime_migration.py: OK
+STAGED_SCOPE=PASS
+=== INTEGRITE DE LA SAUVEGARDE ===
+./core/agent_engine.py: OK
+./core/agent_telemetry.py: OK
+./core/v87_result.py: OK
+./original-head.txt: OK
+./tests/test_v87_daemon.py: OK
+./tests/test_v87_engine.py: OK
+./tests/test_v87_export.py: OK
+./tests/test_v87_result.py: OK
+./tests/test_v87_runtime_migration.py: OK
+./tools/agent_runtime_daemon.py: OK
+./tools/export_v87_result.py: OK
+./tools/public-audits/cross_profile_runtime.py: OK
+./tools/v87_runtime_migration.py: OK
+./tracked-changes.patch: OK
+./worktree-status.txt: OK
+BACKUP_INTEGRITY=PASS
+=== INTEGRITE DES FICHIERS INDEXES ===
+STAGED_INTEGRITY=core/agent_engine.py:PASS
+STAGED_INTEGRITY=core/agent_telemetry.py:PASS
+STAGED_INTEGRITY=core/v87_result.py:PASS
+STAGED_INTEGRITY=tools/agent_runtime_daemon.py:PASS
+STAGED_INTEGRITY=tools/export_v87_result.py:PASS
+STAGED_INTEGRITY=tools/v87_runtime_migration.py:PASS
+STAGED_INTEGRITY=tools/public-audits/cross_profile_runtime.py:PASS
+STAGED_INTEGRITY=tests/test_v87_daemon.py:PASS
+STAGED_INTEGRITY=tests/test_v87_engine.py:PASS
+STAGED_INTEGRITY=tests/test_v87_export.py:PASS
+STAGED_INTEGRITY=tests/test_v87_result.py:PASS
+STAGED_INTEGRITY=tests/test_v87_runtime_migration.py:PASS
 QUALIFIED_SOURCE_INTEGRITY=PASS
 === SERVICES ===
-=== SAUVEGARDE ===
-core/agent_engine.py: OK
-core/agent_stream.py: OK
-core/agent_telemetry.py: OK
-core/v87_result.py: OK
-tests/test_runtime_security.py: OK
-tests/test_v87_daemon.py: OK
-tests/test_v87_engine.py: OK
-tests/test_v87_export.py: OK
-tests/test_v87_result.py: OK
-tools/agent_runtime_daemon.py: OK
-tools/cross_profile_deploy.py: OK
-tools/export_v87_result.py: OK
-tools/install_agent_runtime.py: OK
-tools/public-audits/cross_profile_runtime.py: OK
-tools/runtime_maintenance.py: OK
-./core/agent_engine.py: OK
-./core/agent_telemetry.py: OK
-./core/v87_result.py: OK
-./original-head.txt: OK
-./tests/test_v87_daemon.py: OK
-./tests/test_v87_engine.py: OK
-./tests/test_v87_export.py: OK
-./tests/test_v87_result.py: OK
-./tests/test_v87_runtime_migration.py: OK
-./tools/agent_runtime_daemon.py: OK
-./tools/export_v87_result.py: OK
-./tools/public-audits/cross_profile_runtime.py: OK
-./tools/v87_runtime_migration.py: OK
-./tracked-changes.patch: OK
-./worktree-status.txt: OK
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T203238Z-V87-C-004B-03D-03-YUeXbw
-BACKUP_INTEGRITY=PASS
-=== VALIDATION PYTHON ===
-PYTHON_SYNTAX=core/agent_engine.py:PASS
-PYTHON_SYNTAX=core/agent_telemetry.py:PASS
-PYTHON_SYNTAX=core/v87_result.py:PASS
-PYTHON_SYNTAX=tools/agent_runtime_daemon.py:PASS
-PYTHON_SYNTAX=tools/export_v87_result.py:PASS
-PYTHON_SYNTAX=tools/v87_runtime_migration.py:PASS
-PYTHON_SYNTAX=tools/public-audits/cross_profile_runtime.py:PASS
-PYTHON_SYNTAX=tests/test_v87_daemon.py:PASS
-PYTHON_SYNTAX=tests/test_v87_engine.py:PASS
-PYTHON_SYNTAX=tests/test_v87_export.py:PASS
-PYTHON_SYNTAX=tests/test_v87_result.py:PASS
-PYTHON_SYNTAX=tests/test_v87_runtime_migration.py:PASS
-=== TESTS V87 ===
-test_missing_snapshot (test_v87_daemon.V87DaemonTests.test_missing_snapshot) ... ok
-test_root_only (test_v87_daemon.V87DaemonTests.test_root_only) ... ok
-test_success (test_v87_daemon.V87DaemonTests.test_success) ... ok
-test_transport_failure (test_v87_daemon.V87DaemonTests.test_transport_failure) ... ok
-test_wrong_answer (test_v87_daemon.V87DaemonTests.test_wrong_answer) ... ok
-test_wrong_tool (test_v87_daemon.V87DaemonTests.test_wrong_tool) ... ok
-test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected) ... ok
-test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot) ... ok
-test_dispatch (test_v87_engine.V87EngineTests.test_dispatch) ... ok
-test_engine_and_telemetry (test_v87_engine.V87EngineTests.test_engine_and_telemetry) ... ok
-test_missing_snapshot (test_v87_engine.V87EngineTests.test_missing_snapshot) ... ok
-test_mixed_profile_rejected (test_v87_engine.V87EngineTests.test_mixed_profile_rejected) ... ok
-test_other_agent_identities_rejected (test_v87_engine.V87EngineTests.test_other_agent_identities_rejected) ... ok
-test_other_profiles_rejected (test_v87_engine.V87EngineTests.test_other_profiles_rejected) ... ok
-test_profile (test_v87_engine.V87EngineTests.test_profile) ... ok
-test_schema (test_v87_engine.V87EngineTests.test_schema) ... ok
-test_build (test_v87_export.ExportTests.test_build) ... ok
-test_destination_symlink (test_v87_export.ExportTests.test_destination_symlink) ... ok
-test_idempotence (test_v87_export.ExportTests.test_idempotence) ... ok
-test_projection_tamper (test_v87_export.ExportTests.test_projection_tamper) ... ok
-test_publication (test_v87_export.ExportTests.test_publication) ... ok
-test_replace_failure_preserves_previous (test_v87_export.ExportTests.test_replace_failure_preserves_previous) ... ok
-test_scientific_scope_rejected (test_v87_export.ExportTests.test_scientific_scope_rejected) ... ok
-test_source_corruption (test_v87_export.ExportTests.test_source_corruption) ... ok
-test_source_digest_tamper (test_v87_export.ExportTests.test_source_digest_tamper) ... ok
-test_unknown_field (test_v87_export.ExportTests.test_unknown_field) ... ok
-test_writable_directory (test_v87_export.ExportTests.test_writable_directory) ... ok
-test_wrong_destination (test_v87_export.ExportTests.test_wrong_destination) ... ok
-test_bad_checksum_format (test_v87_result.FileTests.test_bad_checksum_format) ... ok
-test_checksum_symlink (test_v87_result.FileTests.test_checksum_symlink) ... ok
-test_corruption (test_v87_result.FileTests.test_corruption) ... ok
-test_directory_symlink (test_v87_result.FileTests.test_directory_symlink) ... ok
-test_source_symlink (test_v87_result.FileTests.test_source_symlink) ... ok
-test_valid_file (test_v87_result.FileTests.test_valid_file) ... ok
-test_writable_source (test_v87_result.FileTests.test_writable_source) ... ok
-test_boolean_integer_rejected (test_v87_result.ValidationTests.test_boolean_integer_rejected) ... ok
-test_checkpoint_write_rejected (test_v87_result.ValidationTests.test_checkpoint_write_rejected) ... ok
-test_duplicate_json_field (test_v87_result.ValidationTests.test_duplicate_json_field) ... ok
-test_invalid_allocator_order (test_v87_result.ValidationTests.test_invalid_allocator_order) ... ok
-test_invalid_constant (test_v87_result.ValidationTests.test_invalid_constant) ... ok
-test_invalid_numeric_types (test_v87_result.ValidationTests.test_invalid_numeric_types) ... ok
-test_invalid_steps (test_v87_result.ValidationTests.test_invalid_steps) ... ok
-test_invalid_vram_budget (test_v87_result.ValidationTests.test_invalid_vram_budget) ... ok
-test_missing_field (test_v87_result.ValidationTests.test_missing_field) ... ok
-test_non_synthetic_rejected (test_v87_result.ValidationTests.test_non_synthetic_rejected) ... ok
-test_oversized_input (test_v87_result.ValidationTests.test_oversized_input) ... ok
-test_scope_rejected (test_v87_result.ValidationTests.test_scope_rejected) ... ok
-test_unknown_root_field (test_v87_result.ValidationTests.test_unknown_root_field) ... ok
-test_valid (test_v87_result.ValidationTests.test_valid) ... ok
-test_wrong_step (test_v87_result.ValidationTests.test_wrong_step) ... ok
-test_absence_recorded (test_v87_runtime_migration.MigrationTests.test_absence_recorded) ... ok
-test_backup_manifest (test_v87_runtime_migration.MigrationTests.test_backup_manifest) ... ok
-test_changed_initial_state (test_v87_runtime_migration.MigrationTests.test_changed_initial_state) ... ok
-test_corrupted_source (test_v87_runtime_migration.MigrationTests.test_corrupted_source) ... ok
-test_existing_backup_rejected (test_v87_runtime_migration.MigrationTests.test_existing_backup_rejected) ... ok
-test_manifest_corruption (test_v87_runtime_migration.MigrationTests.test_manifest_corruption) ... ok
-test_missing_legacy (test_v87_runtime_migration.MigrationTests.test_missing_legacy) ... ok
-test_partial_failure_every_position (test_v87_runtime_migration.MigrationTests.test_partial_failure_every_position) ... ok
-test_production_path_denied (test_v87_runtime_migration.MigrationTests.test_production_path_denied) ... ok
-test_runtime_symlink (test_v87_runtime_migration.MigrationTests.test_runtime_symlink) ... ok
-test_success_and_restore (test_v87_runtime_migration.MigrationTests.test_success_and_restore) ... ok
-test_tampered_backup (test_v87_runtime_migration.MigrationTests.test_tampered_backup) ... ok
-
-----------------------------------------------------------------------
-Ran 62 tests in 2.333s
-
-OK
-V87_TESTS=PASS
-=== NON-REGRESSION ===
-test_repeated_id_fails (test_agent_engine.EngineTests.test_repeated_id_fails) ... ok
-test_strict_dispatch (test_agent_engine.EngineTests.test_strict_dispatch) ... ok
-test_success_and_private_telemetry (test_agent_engine.EngineTests.test_success_and_private_telemetry) ... ok
-test_transport_failure_and_usage_missing (test_agent_engine.EngineTests.test_transport_failure_and_usage_missing) ... ok
-test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
-test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.500s
-
-OK
-test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
-test_ci_contract_rejections (test_agent_orchestration.OrchestrationTests.test_ci_contract_rejections) ... ok
-test_final_result_failure (test_agent_orchestration.OrchestrationTests.test_final_result_failure) ... ok
-test_first_gate_stops (test_agent_orchestration.OrchestrationTests.test_first_gate_stops) ... ok
-test_numeric_handoff (test_agent_orchestration.OrchestrationTests.test_numeric_handoff) ... ok
-test_real_engine_handoff_with_fake_local_transport (test_agent_orchestration.OrchestrationTests.test_real_engine_handoff_with_fake_local_transport) ... ok
-test_second_format_gate_stops (test_agent_orchestration.OrchestrationTests.test_second_format_gate_stops) ... ok
-test_second_payload_mismatch_stops (test_agent_orchestration.OrchestrationTests.test_second_payload_mismatch_stops) ... ok
-test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_tool_contract_failure) ... ok
-test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
-
-----------------------------------------------------------------------
-Ran 10 tests in 0.968s
-
-OK
-test_cpu_delta (test_agent_stream.StreamingTests.test_cpu_delta) ... ok
-test_fragmented_tool (test_agent_stream.StreamingTests.test_fragmented_tool) ... ok
-test_identity_persistence_and_global_sample (test_agent_stream.StreamingTests.test_identity_persistence_and_global_sample) ... ok
-test_missing_done (test_agent_stream.StreamingTests.test_missing_done) ... ok
-test_multiple_tool_indexes_rejected (test_agent_stream.StreamingTests.test_multiple_tool_indexes_rejected) ... ok
-test_old_schema_requires_review (test_agent_stream.StreamingTests.test_old_schema_requires_review) ... ok
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.125s
-
-OK
-test_actual_sqlite_to_exact_batch (test_cross_profile_runtime.CrossProfileRuntimeTest.test_actual_sqlite_to_exact_batch) ... ok
-test_backup_manifest_and_atomic_copy (test_cross_profile_runtime.CrossProfileRuntimeTest.test_backup_manifest_and_atomic_copy) ... ok
-test_exact_contract (test_cross_profile_runtime.CrossProfileRuntimeTest.test_exact_contract) ... ok
-test_response_fail_closed (test_cross_profile_runtime.CrossProfileRuntimeTest.test_response_fail_closed) ... ok
-test_rollback_refuses_running_tasks (test_cross_profile_runtime.CrossProfileRuntimeTest.test_rollback_refuses_running_tasks) ... ok
-test_wrong_host_does_not_contact_services (test_cross_profile_runtime.CrossProfileRuntimeTest.test_wrong_host_does_not_contact_services) ... ok
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.361s
-
-OK
-test_profile (test_scientific_runtime.ScientificRuntimeTest.test_profile) ... ok
-test_tamper (test_scientific_runtime.ScientificRuntimeTest.test_tamper) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.001s
-
-OK
-test_bad_source (test_scientific_export.ScientificExportTests.test_bad_source) ... ok
-test_publication (test_scientific_export.ScientificExportTests.test_publication) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.015s
-
-OK
-test_main (test_scientific_audit_execution.ScientificAuditExecutionTest.test_main) ... ok
-
-----------------------------------------------------------------------
-Ran 1 test in 0.020s
-
-OK
-test_isolated_profile_and_empty_schema (test_ci_status_runtime.CIStatusProfileTest.test_isolated_profile_and_empty_schema) ... ok
-test_parent_symlink_and_writable_directory (test_ci_status_runtime.CIStatusProfileTest.test_parent_symlink_and_writable_directory) ... ok
-test_strict_files_and_freshness (test_ci_status_runtime.CIStatusProfileTest.test_strict_files_and_freshness) ... ok
-test_count_actual_tool_payload_and_persist_identity (test_ci_status_runtime.RuntimeAuditTest.test_count_actual_tool_payload_and_persist_identity) ... ok
-test_unavailable_never_calls_model (test_ci_status_runtime.RuntimeAuditTest.test_unavailable_never_calls_model) ... ok
-
-----------------------------------------------------------------------
-Ran 5 tests in 0.121s
-
-OK
-test_atomic_export (test_gogit_runtime.GogitRuntimeTest.test_atomic_export) ... ok
-test_profile (test_gogit_runtime.GogitRuntimeTest.test_profile) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.016s
-
-OK
-test_evidence_tamper (test_kuzai_train_status.TrainStatusTests.test_evidence_tamper) ... ok
-test_isolated_profile (test_kuzai_train_status.TrainStatusTests.test_isolated_profile) ... ok
-test_monitor_sqlite_php_renderer_boundary (test_kuzai_train_status.TrainStatusTests.test_monitor_sqlite_php_renderer_boundary) ... ok
-test_pinned_public_evidence (test_kuzai_train_status.TrainStatusTests.test_pinned_public_evidence) ... ok
-test_reader_digest_permissions_and_symlinks (test_kuzai_train_status.TrainStatusTests.test_reader_digest_permissions_and_symlinks) ... ok
-test_untrusted_or_live_snapshot_denied (test_kuzai_train_status.TrainStatusTests.test_untrusted_or_live_snapshot_denied) ... ok
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.216s
-
-OK
-test_historical (test_training_live_runtime.TrainingLiveRuntimeTests.test_historical) ... ok
-test_root_only (test_training_live_runtime.TrainingLiveRuntimeTests.test_root_only) ... ok
-test_synthetic_live (test_training_live_runtime.TrainingLiveRuntimeTests.test_synthetic_live) ... ok
-test_unavailable (test_training_live_runtime.TrainingLiveRuntimeTests.test_unavailable) ... ok
-test_unknown (test_training_live_runtime.TrainingLiveRuntimeTests.test_unknown) ... ok
-test_wrong_answer (test_training_live_runtime.TrainingLiveRuntimeTests.test_wrong_answer) ... ok
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.458s
-
-OK
-test_canary_bind_conflict (test_runtime_security.RuntimeSecurityTests.test_canary_bind_conflict) ... ok
-test_canary_rebind (test_runtime_security.RuntimeSecurityTests.test_canary_rebind) ... ok
-test_control_allowlist (test_runtime_security.RuntimeSecurityTests.test_control_allowlist) ... ok
-test_deploy_allowlist (test_runtime_security.RuntimeSecurityTests.test_deploy_allowlist) ... ok
-test_unit_restrictions (test_runtime_security.RuntimeSecurityTests.test_unit_restrictions) ... ok
-
-----------------------------------------------------------------------
-Ran 5 tests in 0.033s
-
-OK
-REGRESSION_TESTS=PASS
-=== VERIFICATION DU RUNTIME ===
-core/agent_engine.py: OK
-core/agent_telemetry.py: OK
-core/agent_stream.py: OK
-tools/agent_runtime_daemon.py: OK
-synthetic-result.json: OK
-RUNTIME_UNCHANGED=PASS
-AGENTS_PID_UNCHANGED=PASS
-EXTENSA_PID_UNCHANGED=PASS
-=== PREPARATION GIT ===
-./core/agent_engine.py: OK
-./core/agent_telemetry.py: OK
-./core/v87_result.py: OK
-./original-head.txt: OK
-./tests/test_v87_daemon.py: OK
-./tests/test_v87_engine.py: OK
-./tests/test_v87_export.py: OK
-./tests/test_v87_result.py: OK
-./tests/test_v87_runtime_migration.py: OK
-./tools/agent_runtime_daemon.py: OK
-./tools/export_v87_result.py: OK
-./tools/public-audits/cross_profile_runtime.py: OK
-./tools/v87_runtime_migration.py: OK
-./tracked-changes.patch: OK
-./worktree-status.txt: OK
-=== STAGED FILES ===
-M	core/agent_engine.py
-M	core/agent_telemetry.py
-A	core/v87_result.py
-A	tests/test_v87_daemon.py
-A	tests/test_v87_engine.py
-A	tests/test_v87_export.py
-A	tests/test_v87_result.py
-A	tests/test_v87_runtime_migration.py
-M	tools/agent_runtime_daemon.py
-A	tools/export_v87_result.py
-M	tools/public-audits/cross_profile_runtime.py
-A	tools/v87_runtime_migration.py
+=== COMMIT LOCAL ===
+[main 33397a9] feat: integrate V87 synthetic result collection and isolated runtime migration
+ 12 files changed, 1865 insertions(+), 4 deletions(-)
+ create mode 100644 core/v87_result.py
+ create mode 100644 tests/test_v87_daemon.py
+ create mode 100644 tests/test_v87_engine.py
+ create mode 100644 tests/test_v87_export.py
+ create mode 100644 tests/test_v87_result.py
+ create mode 100644 tests/test_v87_runtime_migration.py
+ create mode 100644 tools/export_v87_result.py
+ create mode 100644 tools/v87_runtime_migration.py
+=== VERIFICATION DU COMMIT ===
+COMMITTED_SOURCE_INTEGRITY=PASS
+=== VERIFICATION DISTANTE ===
+LOCAL_AHEAD=1
+REMOTE_UNCHANGED=PASS
+=== CONTROLES FINAUX ===
+## main...origin/main [ahead 1]
+33397a9 feat: integrate V87 synthetic result collection and isolated runtime migration
+33397a9 feat: integrate V87 synthetic result collection and isolated runtime migration
  core/agent_engine.py                         |  31 +++
  core/agent_telemetry.py                      |   2 +-
  core/v87_result.py                           | 187 ++++++++++++++
@@ -310,36 +73,21 @@ A	tools/v87_runtime_migration.py
  tools/public-audits/cross_profile_runtime.py |   5 +-
  tools/v87_runtime_migration.py               | 364 +++++++++++++++++++++++++++
  12 files changed, 1865 insertions(+), 4 deletions(-)
-=== GIT STATUS ===
-## main...origin/main
-M  core/agent_engine.py
-M  core/agent_telemetry.py
-A  core/v87_result.py
-A  tests/test_v87_daemon.py
-A  tests/test_v87_engine.py
-A  tests/test_v87_export.py
-A  tests/test_v87_result.py
-A  tests/test_v87_runtime_migration.py
-M  tools/agent_runtime_daemon.py
-A  tools/export_v87_result.py
-M  tools/public-audits/cross_profile_runtime.py
-A  tools/v87_runtime_migration.py
-STAGED_FILES=12
-STAGED_SCOPE=PASS
-STAGED_DIFF_CHECK=PASS
-COMMIT_READY=1
-MIGRATION_ISOLATED_QUALIFIED=1
-ROLLBACK_ISOLATED_QUALIFIED=1
-V87_NATIVE_COLLECTION_QUALIFIED=0
+COMMIT=33397a92488678aa2bdb1fc243855d8e7c0227c5
+COMMITTED_FILES=12
+PREVIOUSLY_QUALIFIED_TESTS=119
+WORKTREE_CLEAN=PASS
+AGENTS_PID_UNCHANGED=PASS
+EXTENSA_PID_UNCHANGED=PASS
+EXTENSA_API=PASS
+SOURCE_COMMITTED=1
+SOURCE_PUSHED=0
+PUSH_READY=1
 PRODUCTION_DEPLOYMENT_ENABLED=0
 RUNTIME_DEPLOYED=0
-SOURCE_COMMITTED=0
-SOURCE_PUSHED=0
-CONFIG_MODIFIED=0
-DATABASE_MODIFIED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03D-04-COMMIT
+NEXT_ACTION=V87-C-004B-03D-05-PUSH
