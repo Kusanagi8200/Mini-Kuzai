@@ -1,13 +1,13 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:38:25Z
-SOURCE_COMMIT=cfaa724a87a7f07a1d83049f21ffd8abe8c1bac7
+TIMESTAMP_UTC=2026-12-29T20:39:58Z
+SOURCE_COMMIT=595fc568eec740d38b0bc74012a0979775fa2f75
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03D-04-COMMIT
+STEP_ID=V87-C-004B-03D-05-PUSH
 === PREFLIGHT GIT ===
-STAGED_SCOPE=PASS
+PREFLIGHT=PASS
 === INTEGRITE DE LA SAUVEGARDE ===
 ./core/agent_engine.py: OK
 ./core/agent_telemetry.py: OK
@@ -25,54 +25,43 @@ STAGED_SCOPE=PASS
 ./tracked-changes.patch: OK
 ./worktree-status.txt: OK
 BACKUP_INTEGRITY=PASS
-=== INTEGRITE DES FICHIERS INDEXES ===
-STAGED_INTEGRITY=core/agent_engine.py:PASS
-STAGED_INTEGRITY=core/agent_telemetry.py:PASS
-STAGED_INTEGRITY=core/v87_result.py:PASS
-STAGED_INTEGRITY=tools/agent_runtime_daemon.py:PASS
-STAGED_INTEGRITY=tools/export_v87_result.py:PASS
-STAGED_INTEGRITY=tools/v87_runtime_migration.py:PASS
-STAGED_INTEGRITY=tools/public-audits/cross_profile_runtime.py:PASS
-STAGED_INTEGRITY=tests/test_v87_daemon.py:PASS
-STAGED_INTEGRITY=tests/test_v87_engine.py:PASS
-STAGED_INTEGRITY=tests/test_v87_export.py:PASS
-STAGED_INTEGRITY=tests/test_v87_result.py:PASS
-STAGED_INTEGRITY=tests/test_v87_runtime_migration.py:PASS
+=== INTEGRITE DU COMMIT ===
+COMMITTED_INTEGRITY=core/agent_engine.py:PASS
+COMMITTED_INTEGRITY=core/agent_telemetry.py:PASS
+COMMITTED_INTEGRITY=core/v87_result.py:PASS
+COMMITTED_INTEGRITY=tests/test_v87_daemon.py:PASS
+COMMITTED_INTEGRITY=tests/test_v87_engine.py:PASS
+COMMITTED_INTEGRITY=tests/test_v87_export.py:PASS
+COMMITTED_INTEGRITY=tests/test_v87_result.py:PASS
+COMMITTED_INTEGRITY=tests/test_v87_runtime_migration.py:PASS
+COMMITTED_INTEGRITY=tools/agent_runtime_daemon.py:PASS
+COMMITTED_INTEGRITY=tools/export_v87_result.py:PASS
+COMMITTED_INTEGRITY=tools/public-audits/cross_profile_runtime.py:PASS
+COMMITTED_INTEGRITY=tools/v87_runtime_migration.py:PASS
 QUALIFIED_SOURCE_INTEGRITY=PASS
-=== SERVICES ===
-=== COMMIT LOCAL ===
-[main 33397a9] feat: integrate V87 synthetic result collection and isolated runtime migration
- 12 files changed, 1865 insertions(+), 4 deletions(-)
- create mode 100644 core/v87_result.py
- create mode 100644 tests/test_v87_daemon.py
- create mode 100644 tests/test_v87_engine.py
- create mode 100644 tests/test_v87_export.py
- create mode 100644 tests/test_v87_result.py
- create mode 100644 tests/test_v87_runtime_migration.py
- create mode 100644 tools/export_v87_result.py
- create mode 100644 tools/v87_runtime_migration.py
-=== VERIFICATION DU COMMIT ===
-COMMITTED_SOURCE_INTEGRITY=PASS
-=== VERIFICATION DISTANTE ===
-LOCAL_AHEAD=1
-REMOTE_UNCHANGED=PASS
+=== SERVICES AVANT PUSH ===
+=== PUSH GITHUB ===
+To https://github.com/Kusanagi8200/KUZAI-AGENTS.git
+   90f68d4..33397a9  main -> main
+=== SYNCHRONISATION DISTANTE ===
+From https://github.com/Kusanagi8200/KUZAI-AGENTS
+ * branch            main       -> FETCH_HEAD
+LOCAL_HEAD=33397a92488678aa2bdb1fc243855d8e7c0227c5
+TRACKING_HEAD=33397a92488678aa2bdb1fc243855d8e7c0227c5
+REMOTE_HEAD=33397a92488678aa2bdb1fc243855d8e7c0227c5
+REMOTE_SYNC=PASS
+=== VERIFICATION DU RUNTIME ===
+core/agent_engine.py: OK
+core/agent_telemetry.py: OK
+core/agent_stream.py: OK
+tools/agent_runtime_daemon.py: OK
+RUNTIME_UNCHANGED=PASS
 === CONTROLES FINAUX ===
-## main...origin/main [ahead 1]
+synthetic-result.json: OK
+## main...origin/main
 33397a9 feat: integrate V87 synthetic result collection and isolated runtime migration
-33397a9 feat: integrate V87 synthetic result collection and isolated runtime migration
- core/agent_engine.py                         |  31 +++
- core/agent_telemetry.py                      |   2 +-
- core/v87_result.py                           | 187 ++++++++++++++
- tests/test_v87_daemon.py                     | 177 +++++++++++++
- tests/test_v87_engine.py                     | 212 ++++++++++++++++
- tests/test_v87_export.py                     | 169 +++++++++++++
- tests/test_v87_result.py                     | 198 +++++++++++++++
- tests/test_v87_runtime_migration.py          | 201 +++++++++++++++
- tools/agent_runtime_daemon.py                | 109 +++++++-
- tools/export_v87_result.py                   | 214 ++++++++++++++++
- tools/public-audits/cross_profile_runtime.py |   5 +-
- tools/v87_runtime_migration.py               | 364 +++++++++++++++++++++++++++
- 12 files changed, 1865 insertions(+), 4 deletions(-)
+90f68d4 Fix DEV-FLOW runtime qualification for Extensa (#84)
+bf72ae1 test: mock active Extensa in CI monitor qualification
 COMMIT=33397a92488678aa2bdb1fc243855d8e7c0227c5
 COMMITTED_FILES=12
 PREVIOUSLY_QUALIFIED_TESTS=119
@@ -81,13 +70,15 @@ AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
 EXTENSA_API=PASS
 SOURCE_COMMITTED=1
-SOURCE_PUSHED=0
-PUSH_READY=1
+SOURCE_PUSHED=1
+MIGRATION_ISOLATED_QUALIFIED=1
+ROLLBACK_ISOLATED_QUALIFIED=1
 PRODUCTION_DEPLOYMENT_ENABLED=0
+V87_NATIVE_COLLECTION_QUALIFIED=0
 RUNTIME_DEPLOYED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03D-05-PUSH
+NEXT_ACTION=V87-C-004B-03E-01
