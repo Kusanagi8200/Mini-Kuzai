@@ -1,0 +1,29 @@
+name: MINI-KUZAI - V87 private input manifest (synthetic CPU)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ci-v87-private-manifest.yml"
+      - "tools/v87_private_manifest.py"
+      - "tests/test_v87_private_manifest_001.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-manifest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Public synthetic validation only
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -Eeuo pipefail
+          python3 -m unittest discover -s tests -p test_v87_private_manifest_001.py -v
+          printf '\n\n%s\n' '##### SECTION RESULTS FOR ASSISTANT ######'
+          printf '%s\n' 'STEP_ID=V87-A-PRIVATE-INPUT-MANIFEST-CONTRACT-001' 'SYNTHETIC_TESTS=PASS' 'PRIVATE_INPUT_MANIFEST_FROZEN=0' 'TRAINING_STARTED=0' 'BLIND_ACCESS=0'
