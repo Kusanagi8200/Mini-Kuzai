@@ -1,21 +1,12 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:14:22Z
-SOURCE_COMMIT=48981808d3294c4246f941d751553cb0ddc50943
+TIMESTAMP_UTC=2026-12-29T20:15:49Z
+SOURCE_COMMIT=610ae47f28cc75f8f90ac2f3b5c36dd90b322c8a
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03C-02-ENGINE-INTEGRATION
+STEP_ID=V87-C-004B-03C-02-R1
 === PREFLIGHT ===
-SOURCE_INTEGRITY=core/agent_engine.py:PASS
-SOURCE_INTEGRITY=core/agent_telemetry.py:PASS
-SOURCE_INTEGRITY=core/v87_result.py:PASS
-SOURCE_INTEGRITY=tests/test_v87_result.py:PASS
-SOURCE_INTEGRITY=tools/export_v87_result.py:PASS
-SOURCE_INTEGRITY=tests/test_v87_export.py:PASS
-synthetic-result.json: OK
-PREFLIGHT=PASS
-=== SAUVEGARDE ===
 core/agent_engine.py: OK
 core/agent_stream.py: OK
 core/agent_telemetry.py: OK
@@ -24,24 +15,28 @@ tests/test_v87_export.py: OK
 tests/test_v87_result.py: OK
 tools/agent_runtime_daemon.py: OK
 tools/export_v87_result.py: OK
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T201422Z-V87-C-004B-03C-02-ZWcDaT
+PREFLIGHT=PASS
+=== SAUVEGARDE ===
+tests/test_v87_engine.py: OK
+core/agent_engine.py: OK
+core/agent_telemetry.py: OK
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T201546Z-V87-C-004B-03C-02-R1-cx19Qv
 BACKUP_INTEGRITY=PASS
-=== INTEGRATION DU PROFIL ===
-SOURCE_UPDATED=core/agent_engine.py
-SOURCE_UPDATED=core/agent_telemetry.py
-SOURCE_UPDATED=tests/test_v87_engine.py
-ENGINE_INTEGRATION_SOURCE=PASS
+=== CORRECTION CIBLEE ===
+CHECKSUM_NEWLINE_CORRECTED=PASS
+PYTHON_SYNTAX=PASS
+TARGETED_CORRECTION=PASS
 === TESTS V87 ===
-test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected) ... ERROR
-test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot) ... ERROR
-test_dispatch (test_v87_engine.V87EngineTests.test_dispatch) ... ERROR
-test_engine_and_telemetry (test_v87_engine.V87EngineTests.test_engine_and_telemetry) ... ERROR
-test_missing_snapshot (test_v87_engine.V87EngineTests.test_missing_snapshot) ... ERROR
-test_mixed_profile_rejected (test_v87_engine.V87EngineTests.test_mixed_profile_rejected) ... ERROR
-test_other_agent_identities_rejected (test_v87_engine.V87EngineTests.test_other_agent_identities_rejected) ... ERROR
-test_other_profiles_rejected (test_v87_engine.V87EngineTests.test_other_profiles_rejected) ... ERROR
-test_profile (test_v87_engine.V87EngineTests.test_profile) ... ERROR
-test_schema (test_v87_engine.V87EngineTests.test_schema) ... ERROR
+test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected) ... ok
+test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot) ... ok
+test_dispatch (test_v87_engine.V87EngineTests.test_dispatch) ... ok
+test_engine_and_telemetry (test_v87_engine.V87EngineTests.test_engine_and_telemetry) ... ok
+test_missing_snapshot (test_v87_engine.V87EngineTests.test_missing_snapshot) ... ok
+test_mixed_profile_rejected (test_v87_engine.V87EngineTests.test_mixed_profile_rejected) ... ok
+test_other_agent_identities_rejected (test_v87_engine.V87EngineTests.test_other_agent_identities_rejected) ... ok
+test_other_profiles_rejected (test_v87_engine.V87EngineTests.test_other_profiles_rejected) ... ok
+test_profile (test_v87_engine.V87EngineTests.test_profile) ... ok
+test_schema (test_v87_engine.V87EngineTests.test_schema) ... ok
 test_build (test_v87_export.ExportTests.test_build) ... ok
 test_destination_symlink (test_v87_export.ExportTests.test_destination_symlink) ... ok
 test_idempotence (test_v87_export.ExportTests.test_idempotence) ... ok
@@ -77,167 +72,65 @@ test_unknown_root_field (test_v87_result.ValidationTests.test_unknown_root_field
 test_valid (test_v87_result.ValidationTests.test_valid) ... ok
 test_wrong_step (test_v87_result.ValidationTests.test_wrong_step) ... ok
 
-======================================================================
-ERROR: test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected)
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
+Ran 44 tests in 0.388s
+
+OK
+V87_ENGINE_TESTS=PASS
+=== TESTS DE NON-REGRESSION ===
+test_repeated_id_fails (test_agent_engine.EngineTests.test_repeated_id_fails) ... ok
+test_strict_dispatch (test_agent_engine.EngineTests.test_strict_dispatch) ... ok
+test_success_and_private_telemetry (test_agent_engine.EngineTests.test_success_and_private_telemetry) ... ok
+test_transport_failure_and_usage_missing (test_agent_engine.EngineTests.test_transport_failure_and_usage_missing) ... ok
+test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
+test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.498s
+
+OK
+test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
+test_ci_contract_rejections (test_agent_orchestration.OrchestrationTests.test_ci_contract_rejections) ... ok
+test_final_result_failure (test_agent_orchestration.OrchestrationTests.test_final_result_failure) ... ok
+test_first_gate_stops (test_agent_orchestration.OrchestrationTests.test_first_gate_stops) ... ok
+test_numeric_handoff (test_agent_orchestration.OrchestrationTests.test_numeric_handoff) ... ok
+test_real_engine_handoff_with_fake_local_transport (test_agent_orchestration.OrchestrationTests.test_real_engine_handoff_with_fake_local_transport) ... ok
+test_second_format_gate_stops (test_agent_orchestration.OrchestrationTests.test_second_format_gate_stops) ... ok
+test_second_payload_mismatch_stops (test_agent_orchestration.OrchestrationTests.test_second_payload_mismatch_stops) ... ok
+test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_tool_contract_failure) ... ok
+test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.789s
+
+OK
+test_cpu_delta (test_agent_stream.StreamingTests.test_cpu_delta) ... ok
+test_fragmented_tool (test_agent_stream.StreamingTests.test_fragmented_tool) ... ok
+test_identity_persistence_and_global_sample (test_agent_stream.StreamingTests.test_identity_persistence_and_global_sample) ... ok
+test_missing_done (test_agent_stream.StreamingTests.test_missing_done) ... ok
+test_multiple_tool_indexes_rejected (test_agent_stream.StreamingTests.test_multiple_tool_indexes_rejected) ... ok
+test_old_schema_requires_review (test_agent_stream.StreamingTests.test_old_schema_requires_review) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.146s
+
+OK
+test_actual_sqlite_to_exact_batch (test_cross_profile_runtime.CrossProfileRuntimeTest.test_actual_sqlite_to_exact_batch) ... ok
+test_backup_manifest_and_atomic_copy (test_cross_profile_runtime.CrossProfileRuntimeTest.test_backup_manifest_and_atomic_copy) ... ok
+test_exact_contract (test_cross_profile_runtime.CrossProfileRuntimeTest.test_exact_contract) ... FAIL
+test_response_fail_closed (test_cross_profile_runtime.CrossProfileRuntimeTest.test_response_fail_closed) ... ok
+test_rollback_refuses_running_tasks (test_cross_profile_runtime.CrossProfileRuntimeTest.test_rollback_refuses_running_tasks) ... ok
+test_wrong_host_does_not_contact_services (test_cross_profile_runtime.CrossProfileRuntimeTest.test_wrong_host_does_not_contact_services) ... ok
 
 ======================================================================
-ERROR: test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot)
+FAIL: test_exact_contract (test_cross_profile_runtime.CrossProfileRuntimeTest.test_exact_contract)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_dispatch (test_v87_engine.V87EngineTests.test_dispatch)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_engine_and_telemetry (test_v87_engine.V87EngineTests.test_engine_and_telemetry)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_missing_snapshot (test_v87_engine.V87EngineTests.test_missing_snapshot)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_mixed_profile_rejected (test_v87_engine.V87EngineTests.test_mixed_profile_rejected)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_other_agent_identities_rejected (test_v87_engine.V87EngineTests.test_other_agent_identities_rejected)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_other_profiles_rejected (test_v87_engine.V87EngineTests.test_other_profiles_rejected)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_profile (test_v87_engine.V87EngineTests.test_profile)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
-
-======================================================================
-ERROR: test_schema (test_v87_engine.V87EngineTests.test_schema)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py", line 34, in setUp
-    self.snapshot = build_snapshot(source)
-                    ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py", line 54, in build_snapshot
-    result, source_digest = read_result(source)
-                            ^^^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 178, in read_result
-    require(match is not None, "INVALID_CHECKSUM_FORMAT")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py", line 37, in require
-    raise ValueError(label)
-ValueError: INVALID_CHECKSUM_FORMAT
+  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_cross_profile_runtime.py", line 26, in test_exact_contract
+    self.assertTrue(a.denied_profiles())
+AssertionError: False is not true
 
 ----------------------------------------------------------------------
-Ran 44 tests in 0.073s
+Ran 6 tests in 0.376s
 
-FAILED (errors=10)
+FAILED (failures=1)
