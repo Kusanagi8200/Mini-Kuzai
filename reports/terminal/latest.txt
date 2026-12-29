@@ -1,34 +1,276 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T18:50:58Z
-SOURCE_COMMIT=e1c021300c87f4f177cd2d0f3a42bdf4797826d6
+TIMESTAMP_UTC=2026-12-29T18:54:57Z
+SOURCE_COMMIT=77430df50aad79db96e56f08e599e14a8323b3fb
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-A-EXTENSA-HEADROOM-APPLY-007
-=== PRECONDITIONS ===
+STEP_ID=V87-B-CPU-001
+EXECUTION_MODE=READ_ONLY
+TARGET_BACKEND=CPU
+V87_A_STATUS=SUSPENDED
+
+=== DEPOT MINI-KUZAI ===
+## main...origin/main
+77430df GOGIT-LITE: terminal results
+
+=== VALIDATION CONFIGURATION EXTENSA ===
 api_execution.py: OK
 kuz-tensa.service: OK
-BACKUP_PATH=/root/KUZ-TENSA-backups/20261229T184426Z-V87-HEADROOM-8dXd6C
-BACKUP_INTEGRITY=PASS
-AGENTS_PID_BEFORE=941
-EXTENSA_PID_BEFORE=161687
-=== GPU AVANT MODIFICATION ===
-memory.total [MiB], memory.used [MiB], memory.free [MiB]
-8151 MiB, 7644 MiB, 63 MiB
-=== VERIFICATION API AVANT MODIFICATION ===
-BASELINE_API=PASS
-=== APPLICATION DU PARAMETRE ===
-PATCH_STATUS=PASS
-PYTHON_SYNTAX=PASS
-EXPECTED_CHANGE_ONLY=PASS
-TARGET_HEADROOM_MIB=1280
-e23eea1dcbd8b8b954ddcaf0b1910b95e461894f637cf7b0fb8296decc05256c  /opt/KUZ-TENSA/service/api_execution.py
-=== REDEMARRAGE CONTROLE EXTENSA ===
-WAITING_EXTENSA_API=1
-STEP_STATUS=FAIL
-ROLLBACK_STARTED=1
-ROLLBACK_STATUS=PASS
-ORIGINAL_CONFIG_RESTORED=1
+EXTENSA_ORIGINAL_CONFIG=PASS
+
+=== SYSTEME ===
+fhc2
+7.0.0-38-generic
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+ 19:54:51 up  3:20,  2 users,  load average: 0.20, 0.29, 0.27
+
+=== TOPOLOGIE CPU ===
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  20
+On-line CPU(s) list:                     0-19
+Vendor ID:                               GenuineIntel
+BIOS Vendor ID:                          Intel(R) Corporation
+Model name:                              13th Gen Intel(R) Core(TM) i9-13900H
+BIOS Model name:                         13th Gen Intel(R) Core(TM) i9-13900H To Be Filled By O.E.M. CPU @ 4.8GHz
+BIOS CPU family:                         207
+CPU family:                              6
+Model:                                   186
+Thread(s) per core:                      2
+Core(s) per socket:                      14
+Socket(s):                               1
+Stepping:                                2
+CPU(s) scaling MHz:                      16%
+CPU max MHz:                             5400.0000
+CPU min MHz:                             400.0000
+BogoMIPS:                                5990.40
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities
+Virtualization:                          VT-x
+L1d cache:                               544 KiB (14 instances)
+L1i cache:                               704 KiB (14 instances)
+L2 cache:                                11.5 MiB (8 instances)
+L3 cache:                                24 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-19
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+=== COEURS ET THREADS ===
+CPU CORE SOCKET ONLINE    MAXMHZ   MINMHZ
+  0    0      0    yes 5200.0000 400.0000
+  1    0      0    yes 5200.0000 400.0000
+  2    1      0    yes 5200.0000 400.0000
+  3    1      0    yes 5200.0000 400.0000
+  4    2      0    yes 5400.0000 400.0000
+  5    2      0    yes 5400.0000 400.0000
+  6    3      0    yes 5400.0000 400.0000
+  7    3      0    yes 5400.0000 400.0000
+  8    4      0    yes 5200.0000 400.0000
+  9    4      0    yes 5200.0000 400.0000
+ 10    5      0    yes 5200.0000 400.0000
+ 11    5      0    yes 5200.0000 400.0000
+ 12    6      0    yes 4100.0000 400.0000
+ 13    7      0    yes 4100.0000 400.0000
+ 14    8      0    yes 4100.0000 400.0000
+ 15    9      0    yes 4100.0000 400.0000
+ 16   10      0    yes 4100.0000 400.0000
+ 17   11      0    yes 4100.0000 400.0000
+ 18   12      0    yes 4100.0000 400.0000
+ 19   13      0    yes 4100.0000 400.0000
+
+=== AFFINITE CPU ===
+20
+20
+pid 36424's current affinity list: 0-19
+
+=== MEMOIRE RAM ===
+               total        used        free      shared  buff/cache   available
+Mem:           31776       20088        8971         289        3456       11688
+Swap:           8191           0        8191
+MemTotal:       32539560 kB
+MemAvailable:   11969180 kB
+SwapTotal:       8388604 kB
+SwapFree:        8388604 kB
+Dirty:              5668 kB
+Writeback:             4 kB
+
+=== SWAP ===
+NAME      TYPE SIZE USED PRIO
+/swap.img file   8G   0B   -1
+
+=== PRESSION SYSTEME ===
+RESOURCE=cpu
+some avg10=0.44 avg60=0.56 avg300=0.51 total=104381266
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+RESOURCE=memory
+some avg10=0.00 avg60=0.00 avg300=0.00 total=8993
+full avg10=0.00 avg60=0.00 avg300=0.00 total=8993
+RESOURCE=io
+some avg10=0.01 avg60=0.19 avg300=0.57 total=61832575
+full avg10=0.01 avg60=0.17 avg300=0.46 total=59033376
+
+=== CHARGE CPU ===
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0      0 9186792 359796 3179344    0    0  6015   353 1364    0  0  1 99  0  0  0
+ 0  0      0 9163256 359824 3179596    0    0     0   340 4119 2819  1  1 97  0  0  0
+ 0  0      0 9169996 359836 3179596    0    0     0   192 1390 1025  1  1 99  0  0  0
+ 0  0      0 9153440 359836 3179596    0    0     0    20  759  465  0  0 99  0  0  0
+ 0  0      0 9122812 359836 3179596    0    0     0     0  800  549  0  0 99  0  0  0
+
+=== TEMPERATURES ===
+ucsi_source_psy_USBC000:001-isa-0000
+Adapter: ISA adapter
+in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
+curr1:         0.00 A  (max =  +0.00 A)
+
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0:  +45.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 0:        +40.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 4:        +40.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 8:        +40.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 12:       +38.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 16:       +39.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 20:       +41.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 24:       +44.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 25:       +44.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 26:       +44.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 27:       +44.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 28:       +42.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 29:       +42.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 30:       +42.0 C  (high = +100.0 C, crit = +100.0 C)
+Core 31:       +42.0 C  (high = +100.0 C, crit = +100.0 C)
+
+BAT1-acpi-0
+Adapter: ACPI interface
+in0:          17.27 V
+curr1:         0.00 A
+
+ucsi_source_psy_USBC000:002-isa-0000
+Adapter: ISA adapter
+in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
+curr1:         0.00 A  (max =  +0.00 A)
+
+mt7921_phy0-pci-3e00
+Adapter: PCI adapter
+temp1:        +36.0 C
+
+nvme-pci-e100
+Adapter: PCI adapter
+Composite:    +22.9 C  (low  =  -0.1 C, high = +76.8 C)
+                       (crit = +78.8 C)
+
+acpitz_0-acpi-0
+Adapter: ACPI interface
+temp1:        +45.0 C
+
+
+=== SERVICES ET RESSOURCES ===
+SERVICE=kuz-tensa.service
+MainPID=186299
+MemoryCurrent=19274231808
+MemoryPeak=21179703296
+CPUUsageNSec=39535386000
+EffectiveCPUs=
+TasksCurrent=31
+CPUWeight=[not set]
+CPUQuotaPerSecUSec=infinity
+AllowedCPUs=
+MemoryMax=infinity
+ActiveState=active
+SubState=running
+SERVICE=kuzai-agents.service
+MainPID=941
+MemoryCurrent=24158208
+MemoryPeak=25354240
+CPUUsageNSec=1935898000
+EffectiveCPUs=
+TasksCurrent=1
+CPUWeight=[not set]
+CPUQuotaPerSecUSec=1s
+AllowedCPUs=
+MemoryMax=536870912
+ActiveState=active
+SubState=running
+SERVICE=kuzai-monitor-export.timer
+ActiveState=active
+SubState=waiting
+SERVICE=kuzai-train-export.timer
+ActiveState=active
+SubState=waiting
+SERVICE=mini-kuzai-dev-flow.timer
+ActiveState=active
+SubState=waiting
+
+=== PROCESSUS PRINCIPAUX ===
+    PID    PPID %CPU %MEM   RSS NLWP COMMAND
+ 190655  186299  100  0.0 21432    2 nvidia-smi
+ 186314  186299  6.3 58.1 18923888 30 extensa
+      1       0  1.7  0.0 13736    1 systemd
+ 186299       1  0.7  0.0 18280    1 python
+    930       1  0.2  0.0 13828    5 redis-server
+ 190489  190488  0.2  0.0  7452    1 bash
+     15       2  0.1  0.0     0    1 rcu_preempt
+ 184308       2  0.1  0.0     0    1 kworker/u80:4-mt76
+ 149948       2  0.1  0.0     0    1 kworker/u80:2-events_power_efficient
+ 168109       2  0.1  0.0     0    1 kworker/6:2-cgroup_free
+ 179955       2  0.1  0.0     0    1 kworker/4:2-events
+ 184310       2  0.1  0.0     0    1 kworker/u80:6-events_power_efficient
+    378       1  0.1  0.1 38880    1 systemd-journal
+ 184311       2  0.0  0.0     0    1 kworker/u80:7-flush-259:0
+    725       2  0.0  0.0     0    1 napi/phy0-0
+
+=== RUNTIME PYTORCH CPU ===
+PYTHON_VERSION=3.12.3
+TORCH_VERSION=2.13.0+cu130
+CPU_COUNT=20
+CPU_AFFINITY_COUNT=20
+TORCH_THREADS=14
+TORCH_INTEROP_THREADS=14
+MKL_AVAILABLE=True
+MKLDNN_AVAILABLE=True
+OPENMP_AVAILABLE=True
+CUDA_VISIBLE_DEVICES_EMPTY=1
+CUDA_AVAILABLE=False
+CPU_RUNTIME=PASS
+
+=== GPU EXTENSA ===
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu, utilization.gpu [%]
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 7644 MiB, 63 MiB, 40, 0 %
+
+=== DISPONIBILITE API EXTENSA ===
+EXTENSA_API=PASS
+
+=== CONTROLE FINAL ===
+AGENTS_PID=941
+CONFIG_MODIFIED=0
+SERVICE_RESTARTED=0
+BENCHMARK_STARTED=0
 TRAINING_STARTED=0
+DATASET_ACCESSED=0
 BLIND_ACCESS=0
+GPU_COEXISTENCE_QUALIFIED=0
+CPU_COEXISTENCE_QUALIFIED=0
+STEP_STATUS=PASS
+NEXT_ACTION=V87-B-CPU-002
