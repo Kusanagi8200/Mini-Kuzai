@@ -1,75 +1,345 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:44:57Z
-SOURCE_COMMIT=9211170723388a8ec85174cf5f97935e76de8dcf
+TIMESTAMP_UTC=2026-12-29T19:46:05Z
+SOURCE_COMMIT=d1994bb8b63aae8f96242c977e780848b5cd368b
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-002B-R2
-=== PREFLIGHT ===
-SYSTEMD_EXPANSION_CONTROL=PASS
-PID_EXPANSION_TEST=PASS
-api_execution.py: OK
-kuz-tensa.service: OK
-ORIGINAL_CONFIG=PASS
-INITIAL_API=PASS
-INITIAL_EXTENSA_PID=245339
-INITIAL_AGENTS_PID=941
-=== INITIAL GPU ===
-memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
-8151 MiB, 7644 MiB, 63 MiB, 39
-=== ABRUPT FAILURE SIMULATION ===
-TRANSIENT_UNIT=mini-kuzai-v87-recovery-r2-1798573479
-Running as unit: mini-kuzai-v87-recovery-r2-1798573479.service; invocation ID: 78280f243bfc47388893b0608c69ef74
-SYNTHETIC_PROCESS_PID=247032
-STOPPING_EXTENSA=1
-EXTENSA_STOPPED=PASS
-GPU_FREE_MIB=7705
-GPU_RELEASE=PASS
-GPU_COMPUTE_PROCESSES=0
-AGENTS_ACTIVE_DURING_STOP=PASS
-MONITOR_TIMERS_ACTIVE_DURING_STOP=PASS
-FAILURE_INJECTION_ARMED=1
-FAILURE_SIGNAL=SIGKILL
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 7.414s
-CPU time consumed: 75ms
-Memory peak: 17.0M
-Memory swap peak: 0B
-TRANSIENT_TEST_EXIT_CODE=255
-=== FAILURE EVIDENCE ===
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=1
-=== AUTOMATIC RESTORATION ===
+STEP_ID=V87-C-003A-AGENTS-INVENTORY
+=== GIT KUZAI-AGENTS ===
+## main...origin/main
+90f68d454c64271d72a3dbb7e56c5e6fe3d494fe
+=== GIT MINI-KUZAI ===
+## main...origin/main
+d1994bb8b63aae8f96242c977e780848b5cd368b
+=== SERVICES ===
+SERVICE=kuzai-agents.service
+Restart=on-failure
+MainPID=941
+NRestarts=0
+ActiveState=active
+SubState=running
+SERVICE=kuz-tensa.service
+Restart=no
+MainPID=247088
+NRestarts=0
+ActiveState=active
+SubState=running
+SERVICE=kuzai-monitor-export.timer
+ActiveState=active
+SubState=waiting
+SERVICE=kuzai-train-export.timer
+ActiveState=active
+SubState=waiting
+=== API EXTENSA ===
 EXTENSA_API=PASS
-FINAL_EXTENSA_PID=247088
-FINAL_AGENTS_PID=941
-EXTENSA_RESTART_CONFIRMED=PASS
+=== INVENTAIRE CODE AGENTS ===
+config/kuzai-agents.service
+config/kuzai-monitor-export.service
+config/kuzai-monitor-export.timer
+core/agent_engine.py
+core/agent_stream.py
+core/agent_telemetry.py
+core/final_gate.py
+core/flow_ci_evidence.py
+core/flow_collection.py
+core/flow_contract.py
+core/flow_monitor.py
+core/flow_receipt_source.py
+core/flow_receipts.py
+core/git_transaction.py
+core/public_metrics.py
+core/public_report.py
+core/report_storage.py
+core/runtime_control.py
+core/start_authorization.py
+core/start_gate.py
+core/system_telemetry.py
+core/training_live.py
+tests/test_agent_engine.py
+tests/test_agent_orchestration.py
+tests/test_agent_stream.py
+tests/test_ci_status_design.py
+tests/test_ci_status_export.py
+tests/test_ci_status_monitor_gogit.py
+tests/test_ci_status_runtime.py
+tests/test_controlled_tool_choice.py
+tests/test_cross_profile_qualification.py
+tests/test_cross_profile_runtime.py
+tests/test_dev_flow_ci_proof.py
+tests/test_dev_flow_extensa_runtime.py
+tests/test_final_gate.py
+tests/test_final_provenance.py
+tests/test_final_runtime_binding.py
+tests/test_flow_ci_evidence.py
+tests/test_flow_collection.py
+tests/test_flow_contract.py
+tests/test_flow_monitor.py
+tests/test_flow_receipt_source.py
+tests/test_flow_receipts.py
+tests/test_gogit_projection.py
+tests/test_gogit_qualification_contract.py
+tests/test_gogit_runtime.py
+tests/test_gogit_telemetry.py
+tests/test_kuzai_train_status.py
+tests/test_mini_kuzai_tool.py
+tests/test_monitor_export.py
+tests/test_monitor_inventory_contract.py
+tests/test_monitor_layout.py
+tests/test_monitor_patch.py
+tests/test_monitor_semantics.py
+tests/test_monitor_wal.py
+tests/test_public_audit_tool.py
+tests/test_public_metrics.py
+tests/test_qwen35_production.py
+tests/test_runtime_maintenance.py
+tests/test_runtime_security.py
+tests/test_scientific_audit_execution.py
+tests/test_scientific_export.py
+tests/test_scientific_monitor.py
+tests/test_scientific_projection.py
+tests/test_scientific_runtime.py
+tests/test_start_authorization.py
+tests/test_start_evidence_adapter.py
+tests/test_start_gate.py
+tests/test_start_gate_hardening.py
+tests/test_start_privileged_gate.py
+tests/test_start_runtime_binding.py
+tests/test_step11_inventory.py
+tests/test_tool_inventory.py
+tests/test_train_status_route.py
+tests/test_training_live.py
+tests/test_training_live_runtime.py
+tools/agent_runtime_daemon.py
+tools/ci_status_projection.py
+tools/cross_profile_deploy.py
+tools/dev_flow_ci_proof.py
+tools/export_ci_status.py
+tools/export_gogit_monitor.py
+tools/export_kuzai_train_status.py
+tools/export_mini_kuzai_v86.py
+tools/export_public_audit.py
+tools/export_scientific_history.py
+tools/final-worker-gate.py
+tools/final_provenance.py
+tools/final_runtime_binding.py
+tools/gogit_projection.py
+tools/gogit_public.py
+tools/gogit_publish.py
+tools/install_agent_runtime.py
+tools/install_qwen35_profile.py
+tools/monitor_export.py
+tools/monitor_layout.py
+tools/monitor_patch.py
+tools/public-audits/agent_engine_live.py
+tools/public-audits/agent_mini_kuzai_readonly.py
+tools/public-audits/agent_orchestration.py
+tools/public-audits/agent_orchestration_v2.py
+tools/public-audits/agent_project_readonly.py
+tools/public-audits/agent_runtime_hardening.py
+tools/public-audits/agent_runtime_isolation.py
+tools/public-audits/agent_runtime_telemetry.py
+tools/public-audits/ci_status_runtime.py
+tools/public-audits/cross_profile_runtime.py
+tools/public-audits/documentation.py
+tools/public-audits/engine_version.py
+tools/public-audits/gogit_runtime.py
+tools/public-audits/gogit_selftest.py
+tools/public-audits/migration_preflight.py
+tools/public-audits/model_integrity.py
+tools/public-audits/monitor_final.py
+tools/public-audits/monitor_inventory.py
+tools/public-audits/qwen35_benchmark.py
+tools/public-audits/qwen35_budget_1024_on.py
+tools/public-audits/qwen35_budget_128_on.py
+tools/public-audits/qwen35_budget_2048_on.py
+tools/public-audits/qwen35_budget_512_on.py
+tools/public-audits/qwen35_budget_options.py
+tools/public-audits/qwen35_context_16384.py
+tools/public-audits/qwen35_context_32768.py
+tools/public-audits/qwen35_context_61440.py
+tools/public-audits/qwen35_context_8192.py
+tools/public-audits/qwen35_multi_tools.py
+tools/public-audits/qwen35_native_capacity.py
+tools/public-audits/qwen35_production.py
+tools/public-audits/qwen35_runtime.py
+tools/public-audits/qwen35_streaming.py
+tools/public-audits/qwen35_thinking_4096_on.py
+tools/public-audits/qwen35_thinking_8192_on.py
+tools/public-audits/qwen35_thinking_off.py
+tools/public-audits/qwen35_thinking_on.py
+tools/public-audits/qwen35_thinking_tools.py
+tools/public-audits/qwen35_tool_calling.py
+tools/public-audits/qwen_multi_tools.py
+tools/public-audits/qwen_streaming.py
+tools/public-audits/qwen_tool_calling.py
+tools/public-audits/scientific_runtime.py
+tools/public-audits/step11_flow_runtime.py
+tools/public-audits/step11_inventory.py
+tools/public-audits/step11_receipts.py
+tools/public-audits/step12_final_integration.py
+tools/public-audits/step12_start_runtime.py
+tools/runtime_maintenance.py
+tools/scientific_projection.py
+tools/start-worker-gate.py
+tools/start_evidence_adapter.py
+tools/start_privileged_gate.py
+=== MECANISMES DE REPRISE ===
+=== SYMBOLS AGENTS REPOSITORY ===
+FILE=core/agent_engine.py
+  LINE=332 SYMBOL=dispatch
+  LINE=405 SYMBOL=AgentEngine
+FILE=core/agent_telemetry.py
+  LINE=49 SYMBOL=Telemetry
+FILE=tests/test_agent_engine.py
+  LINE=22 SYMBOL=test_strict_dispatch
+  LINE=31 SYMBOL=test_success_and_private_telemetry
+  LINE=68 SYMBOL=test_transport_failure_and_usage_missing
+FILE=tests/test_agent_orchestration.py
+  LINE=45 SYMBOL=test_final_result_failure
+  LINE=49 SYMBOL=test_transport_failure_stops
+  LINE=54 SYMBOL=test_tool_contract_failure
+FILE=tests/test_agent_stream.py
+  LINE=13 SYMBOL=event
+  LINE=49 SYMBOL=test_identity_persistence_and_global_sample
+FILE=tests/test_ci_status_export.py
+  LINE=119 SYMBOL=test_failure_does_not_refresh_previous_pass
+  LINE=160 SYMBOL=test_agents_pr_scope
+  LINE=196 SYMBOL=test_timeout_cleans_up
+FILE=tests/test_ci_status_monitor_gogit.py
+  LINE=44 SYMBOL=test_real_private_telemetry_projects_only_named_metadata
+  LINE=104 SYMBOL=test_failures_block_qualification
+  LINE=120 SYMBOL=test_preflight_failure_never_calls_runtime_audit
+  LINE=126 SYMBOL=test_apache_denial_not_generic_command_failure
+  LINE=132 SYMBOL=test_bounded_gogit_timeout_preserves_other_audits
+FILE=tests/test_ci_status_runtime.py
+  LINE=137 SYMBOL=test_unavailable_never_calls_model
+  LINE=143 SYMBOL=test_count_actual_tool_payload_and_persist_identity
+FILE=tests/test_cross_profile_qualification.py
+  LINE=131 SYMBOL=test_fail_closed_missing_and_timeout
+FILE=tests/test_final_runtime_binding.py
+  LINE=48 SYMBOL=test_runtime_or_preflight_failure_and_changed_evidence
+  LINE=59 SYMBOL=test_expired_or_replayed_denied
+FILE=tests/test_gogit_qualification_contract.py
+  LINE=14 SYMBOL=test_scientific_timeout_preserves_other_audits
+FILE=tests/test_gogit_telemetry.py
+  LINE=7 SYMBOL=GogitTelemetryTest
+  LINE=8 SYMBOL=test_persistence
+FILE=tests/test_monitor_semantics.py
+  LINE=138 SYMBOL=test_unknown_rejection_and_unavailable
+FILE=tests/test_training_live_runtime.py
+  LINE=23 SYMBOL=test_unavailable
+FILE=tools/agent_runtime_daemon.py
+  LINE=288 SYMBOL=StageFailure
+FILE=tools/ci_status_projection.py
+  LINE=127 SYMBOL=unavailable
+FILE=tools/public-audits/ci_status_runtime.py
+  LINE=45 SYMBOL=inference_pid
+FILE=tools/public-audits/qwen35_multi_tools.py
+  LINE=19 SYMBOL=dispatch
+FILE=tools/public-audits/qwen_multi_tools.py
+  LINE=19 SYMBOL=dispatch
+FILE=tools/runtime_maintenance.py
+  LINE=122 SYMBOL=recover
+=== SYMBOLS MINI-KUZAI INTEGRATION ===
+FILE=tests/test_dev_flow_cpu_contract.py
+  LINE=29 SYMBOL=test_no_pending_no_publication
+FILE=tests/test_v87_comparison_contract_001.py
+  LINE=66 SYMBOL=test_invalid_utf8_negative_not_technical_failure
+FILE=tests/test_v87_gpu_budget_probe_001.py
+  LINE=111 SYMBOL=test_restoration_after_failure
+  LINE=143 SYMBOL=test_restoration_not_attempted_on_preflight_failure
+FILE=tools/dev_flow_worker.py
+  LINE=223 SYMBOL=pending_requests
+FILE=tools/v87_gpu_budget_probe.py
+  LINE=123 SYMBOL=inference_length
+FILE=tools/v87_private_manifest.py
+  LINE=155 SYMBOL=checkpoint_hashes
+=== RUNTIME AGENTS ===
+FILE=core/agent_engine.py
+  LINE=332 SYMBOL=dispatch
+  LINE=405 SYMBOL=AgentEngine
+FILE=core/agent_telemetry.py
+  LINE=49 SYMBOL=Telemetry
+FILE=tools/agent_runtime_daemon.py
+  LINE=288 SYMBOL=StageFailure
+=== SQLITE READ ONLY ===
+SQLITE_TABLE_COUNT=4
+TABLE=requests
+  COLUMN=request_id TYPE=TEXT PK=1
+  COLUMN=task_id TYPE=TEXT PK=0
+  COLUMN=turn TYPE=INTEGER PK=0
+  COLUMN=started_ms TYPE=INTEGER PK=0
+  COLUMN=elapsed_ms TYPE=INTEGER PK=0
+  COLUMN=client_cpu_ms TYPE=INTEGER PK=0
+  COLUMN=status TYPE=TEXT PK=0
+  COLUMN=prompt_tokens TYPE=INTEGER PK=0
+  COLUMN=completion_tokens TYPE=INTEGER PK=0
+  COLUMN=total_tokens TYPE=INTEGER PK=0
+  COLUMN=effective_output_tokens_s TYPE=REAL PK=0
+  COLUMN=prompt_tokens_s TYPE=REAL PK=0
+  COLUMN=generation_tokens_s TYPE=REAL PK=0
+  COLUMN=ttft_ms TYPE=INTEGER PK=0
+  COLUMN=first_visible_ms TYPE=INTEGER PK=0
+  COLUMN=transport TYPE=TEXT PK=0
+  COLUMN=finish_reason TYPE=TEXT PK=0
+  COLUMN=error_code TYPE=TEXT PK=0
+  INDEX=requests_task UNIQUE=0
+  INDEX=sqlite_autoindex_requests_2 UNIQUE=1
+  INDEX=sqlite_autoindex_requests_1 UNIQUE=1
+  ROW_COUNT=180
+TABLE=system_samples
+  COLUMN=sample_id TYPE=TEXT PK=1
+  COLUMN=collection_id TYPE=TEXT PK=0
+  COLUMN=sampled_ms TYPE=INTEGER PK=0
+  COLUMN=cpu_pct TYPE=REAL PK=0
+  COLUMN=ram_total_mib TYPE=INTEGER PK=0
+  COLUMN=ram_available_mib TYPE=INTEGER PK=0
+  COLUMN=gpu_util_pct TYPE=INTEGER PK=0
+  COLUMN=gpu_total_mib TYPE=INTEGER PK=0
+  COLUMN=gpu_used_mib TYPE=INTEGER PK=0
+  COLUMN=gpu_free_mib TYPE=INTEGER PK=0
+  COLUMN=gpu_temp_c TYPE=INTEGER PK=0
+  COLUMN=gpu_power_w TYPE=REAL PK=0
+  INDEX=samples_collection UNIQUE=0
+  INDEX=sqlite_autoindex_system_samples_1 UNIQUE=1
+  ROW_COUNT=0
+TABLE=tasks
+  COLUMN=task_id TYPE=TEXT PK=1
+  COLUMN=session_id TYPE=TEXT PK=0
+  COLUMN=agent_id TYPE=TEXT PK=0
+  COLUMN=created_ms TYPE=INTEGER PK=0
+  COLUMN=finished_ms TYPE=INTEGER PK=0
+  COLUMN=status TYPE=TEXT PK=0
+  COLUMN=batch_id TYPE=TEXT PK=0
+  INDEX=tasks_batch UNIQUE=0
+  INDEX=sqlite_autoindex_tasks_2 UNIQUE=1
+  INDEX=sqlite_autoindex_tasks_1 UNIQUE=1
+  ROW_COUNT=90
+TABLE=tool_events
+  COLUMN=event_id TYPE=TEXT PK=1
+  COLUMN=request_id TYPE=TEXT PK=0
+  COLUMN=tool_name TYPE=TEXT PK=0
+  COLUMN=started_ms TYPE=INTEGER PK=0
+  COLUMN=elapsed_ms TYPE=INTEGER PK=0
+  COLUMN=status TYPE=TEXT PK=0
+  INDEX=tools_request UNIQUE=0
+  INDEX=sqlite_autoindex_tool_events_1 UNIQUE=1
+  ROW_COUNT=91
+SQLITE_READ_ONLY=PASS
+SQLITE_RECORD_CONTENT_EXPORTED=0
+=== CONTROLES FINAUX ===
 AGENTS_PID_UNCHANGED=PASS
+EXTENSA_PID_UNCHANGED=PASS
 MONITOR_TIMERS_ACTIVE=PASS
-ORIGINAL_CONFIG_UNCHANGED=PASS
-=== FINAL GPU ===
-memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
-8151 MiB, 7644 MiB, 63 MiB, 41
-=== FINAL MEMORY ===
-               total        used        free      shared  buff/cache   available
-Mem:           31776       20493        8513         289        3508       11282
-Swap:           8191           0        8191
 CONFIG_MODIFIED=0
-SERVICE_RESTARTED=1
+DATABASE_MODIFIED=0
+SERVICE_RESTARTED=0
+AGENT_EXECUTION_TRIGGERED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
-CHECKPOINT_WRITES=0
 BLIND_ACCESS=0
-TRANSIENT_FAILURE_STATE_CLEARED=PASS
-NORMAL_LIFECYCLE=PASS
-ERROR_EXIT_RECOVERY=PASS
-AUTOMATIC_RESTORATION=PASS
-ABRUPT_FAILURE_RECOVERY_QUALIFIED=1
-SERVICE_LIFECYCLE_QUALIFIED=1
-SEQUENTIAL_EXECUTION_QUALIFIED=0
+AGENTS_INVENTORY=PASS
+DEFERRED_EXECUTION_QUALIFIED=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-003
+NEXT_ACTION=V87-C-003B
