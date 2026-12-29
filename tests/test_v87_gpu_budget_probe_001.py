@@ -54,6 +54,55 @@ class ProbeTests(unittest.TestCase):
             with self.assertRaises(P.ProbeError):
                 P.idle(1)
 
+    def test_cgroup_membership_exact_and_descendant_only(self):
+        group = P.EXTENSA_CGROUP
+        self.assertTrue(P.cgroup_member("0::" + group + "\n", group))
+        self.assertTrue(P.cgroup_member("0::" + group + "/child\n", group))
+        self.assertFalse(P.cgroup_member("0::" + group + "-other\n", group))
+        self.assertFalse(P.cgroup_member("0::/system.slice/other.service\n", group))
+        self.assertFalse(P.cgroup_member("1:cpu:" + group + "\n", group))
+        self.assertFalse(P.cgroup_member("0::" + group + "\n0::/other\n", group))
+
+    def test_extensa_launcher_and_cuda_child_in_same_cgroup(self):
+        with patch.object(P, "active", return_value=True), \
+             patch.object(P, "pid", return_value=927), \
+             patch.object(P, "cmd", return_value=P.EXTENSA_CGROUP), \
+             patch.object(P, "compute_pids", return_value={1020}), \
+             patch.object(P, "process_member", return_value=True) as member, \
+             patch.object(P, "process_exe", return_value=P.EXTENSA_EXE) as exe:
+            P.extensa_only(927)
+            member.assert_any_call(927, P.EXTENSA_CGROUP)
+            member.assert_any_call(1020, P.EXTENSA_CGROUP)
+            exe.assert_called_once_with(1020)
+
+    def test_reject_foreign_cuda_process_and_wrong_binary(self):
+        with patch.object(P, "active", return_value=True), \
+             patch.object(P, "pid", return_value=927), \
+             patch.object(P, "cmd", return_value=P.EXTENSA_CGROUP), \
+             patch.object(P, "compute_pids", return_value={1020}), \
+             patch.object(P, "process_member", side_effect=lambda p, g: p == 927), \
+             patch.object(P, "process_exe", return_value=P.EXTENSA_EXE):
+            with self.assertRaisesRegex(P.ProbeError, "OTHER_CUDA_PROCESS_PRESENT"):
+                P.extensa_only(927)
+        with patch.object(P, "active", return_value=True), \
+             patch.object(P, "pid", return_value=927), \
+             patch.object(P, "cmd", return_value=P.EXTENSA_CGROUP), \
+             patch.object(P, "compute_pids", return_value={1020}), \
+             patch.object(P, "process_member", return_value=True), \
+             patch.object(P, "process_exe", return_value="/tmp/extensa"):
+            with self.assertRaisesRegex(P.ProbeError, "UNEXPECTED_CUDA_EXECUTABLE"):
+                P.extensa_only(927)
+
+    def test_reject_cuda_process_set_change(self):
+        with patch.object(P, "active", return_value=True), \
+             patch.object(P, "pid", return_value=927), \
+             patch.object(P, "cmd", return_value=P.EXTENSA_CGROUP), \
+             patch.object(P, "compute_pids", side_effect=[{1020}, {1020, 1021}]), \
+             patch.object(P, "process_member", return_value=True), \
+             patch.object(P, "process_exe", return_value=P.EXTENSA_EXE):
+            with self.assertRaisesRegex(P.ProbeError, "CUDA_PROCESS_SET_CHANGED"):
+                P.extensa_only(927)
+
     def test_non_fhc2_root_rejected(self):
         with patch.object(P.socket, "gethostname", return_value="ci-runner"):
             with self.assertRaises(P.ProbeError):

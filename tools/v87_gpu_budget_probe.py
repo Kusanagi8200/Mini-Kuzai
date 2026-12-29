@@ -24,6 +24,8 @@ SCRIPT = ROOT / "tools/v87_gpu_budget_probe.py"
 MANIFEST = Path("/root/Mini-Kuzai/runs/v87-a-execution-qualification-001/INPUT-MANIFEST-001.json")
 RUN = Path("/root/Mini-Kuzai/runs/v62-margin-001")
 SERVICE = "kuz-tensa.service"
+EXTENSA_CGROUP = "/system.slice/kuz-tensa.service"
+EXTENSA_EXE = "/opt/KUZ-TENSA/extensa/build/extensa"
 AGENTS = "kuzai-agents.service"
 TIMERS = ("kuzai-monitor-export.timer", "kuzai-train-export.timer")
 PINS = {
@@ -148,6 +150,42 @@ def no_training():
             "KNOWN_TRAINING_PROCESS_PRESENT")
 
 
+def cgroup_member(raw, group):
+    # This deployment uses unified cgroup v2. Reject ambiguous/missing
+    # membership and similarly named sibling units (not path descendants).
+    rows = [line[3:] for line in raw.splitlines() if line.startswith("0::")]
+    return len(rows) == 1 and (rows[0] == group or rows[0].startswith(group + "/"))
+
+
+def process_member(process_pid, group):
+    require(type(process_pid) is int and process_pid > 0, "INVALID_PROCESS_PID")
+    return cgroup_member(Path(f"/proc/{process_pid}/cgroup").read_text(encoding="utf-8"), group)
+
+
+def process_exe(process_pid):
+    return os.readlink(f"/proc/{process_pid}/exe")
+
+
+def extensa_only(engine_pid):
+    """Allow only the real Extensa binary inside the active service cgroup.
+
+    MainPID can be the launcher, not the CUDA-using child. Never authorize
+    a CUDA process solely by PID, executable basename or process name.
+    """
+    require(active(SERVICE) and pid(SERVICE) == engine_pid and engine_pid > 0,
+            "EXTENSA_MAIN_PID_CHANGED")
+    group = cmd("systemctl", "show", "-p", "ControlGroup", "--value", SERVICE)
+    require(group == EXTENSA_CGROUP and process_member(engine_pid, group),
+            "EXTENSA_CGROUP_MISMATCH")
+    clients = compute_pids()
+    require(bool(clients), "EXTENSA_CUDA_PROCESS_MISSING")
+    for client in clients:
+        require(process_member(client, group), "OTHER_CUDA_PROCESS_PRESENT")
+        require(process_exe(client) == EXTENSA_EXE, "UNEXPECTED_CUDA_EXECUTABLE")
+    require(compute_pids() == clients and pid(SERVICE) == engine_pid
+            and active(SERVICE), "CUDA_PROCESS_SET_CHANGED")
+
+
 def idle(engine_pid):
     # Refuse any established backend connection and any nonzero GPU busy sample.
     # This is a conservative observation, not an atomic admission lock.
@@ -155,7 +193,7 @@ def idle(engine_pid):
         require(not cmd("ss", "-Htn", "state", "established", "( sport = :8087 )"),
                 "EXTENSA_CONNECTION_PRESENT")
         require(gpu()[3] == 0, "GPU_BUSY")
-        require(compute_pids() <= {engine_pid}, "OTHER_CUDA_PROCESS_PRESENT")
+        extensa_only(engine_pid)
         time.sleep(1)
 
 
@@ -337,6 +375,7 @@ def main():
         require(min(engine_pid, agent_pid) > 0, "SERVICE_PID_MISSING")
         expected = models()
         idle(engine_pid)
+        metrics["EXTENSA_CUDA_CGROUP_CHECK_PASS"] = 1
         metrics["GPU_FREE_BEFORE_MIB"] = gpu()[2]
         metrics["GPU_TOTAL_MIB"] = gpu()[0]
         metrics["INFER_SYNTHETIC_BATCH"] = INFERENCE_BATCH
