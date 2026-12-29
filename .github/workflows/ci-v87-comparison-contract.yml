@@ -1,0 +1,33 @@
+name: MINI-KUZAI - V87 comparison contract (synthetic CPU)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/ci-v87-comparison-contract.yml"
+      - "tools/v87_comparison_contract.py"
+      - "tests/test_v87_comparison_contract_001.py"
+      - "tools/public-audits/phase03_v63_automatic_language_screen_001.py"
+      - "phases/MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-FROZEN-001.md"
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify frozen identities and run synthetic tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -Eeuo pipefail
+          test "$(git hash-object phases/MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-FROZEN-001.md)" = c1af72257f8720bd8f4985eef52efd79e7c06740
+          test "$(git hash-object tools/public-audits/phase03_v63_automatic_language_screen_001.py)" = 13d243c8ae626d61ae08e26ee7deb354ab755adb
+          python3 -m unittest discover -s tests -p test_v87_comparison_contract_001.py -v
+          printf '\n\n%s\n' '##### SECTION RESULTS FOR ASSISTANT ######'
+          printf '%s\n' 'STEP_ID=V87-A-COMPARISON-CONTRACT-001' 'SYNTHETIC_CPU_TESTS=PASS' 'REAL_GENERATIONS=0' 'TRAINING_STARTED=0' 'BLIND_ACCESS=0' 'NEXT_ACTION=QUALIFY_PRIVATE_EXECUTION_MANIFEST'
