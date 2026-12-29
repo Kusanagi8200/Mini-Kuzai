@@ -1,0 +1,29 @@
+name: MINI-KUZAI - V87 GPU budget contract (synthetic CPU)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ci-v87-gpu-budget-probe.yml"
+      - "tools/v87_gpu_budget_probe.py"
+      - "tests/test_v87_gpu_budget_probe_001.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Synthetic CPU-only contract and restoration mocks
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -Eeuo pipefail
+          python3 -m unittest discover -s tests -p test_v87_gpu_budget_probe_001.py -v
+          printf '\n\n%s\n' '##### SECTION RESULTS FOR ASSISTANT ######'
+          printf '%s\n' 'STEP_ID=V87-A-GPU-BUDGET-CONTRACT-001' 'SYNTHETIC_CPU_TESTS=PASS' 'GPU_PROBE_EXECUTED=0' 'TRAINING_STARTED=0' 'BLIND_ACCESS=0'
