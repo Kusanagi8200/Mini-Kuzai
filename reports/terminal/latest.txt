@@ -1,127 +1,140 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:31:52Z
-SOURCE_COMMIT=7c606ccad594e6d67ee82e34832ccf3fe424582f
+TIMESTAMP_UTC=2026-12-29T19:38:00Z
+SOURCE_COMMIT=906922e9d520953707ec235826fe840cd766a24e
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-B-CPU-005-R2
-SYNTHETIC_DATA_ONLY=1
-CPU_AFFINITY=12-15
-CPU_THREADS=4
-PRECISION=FP32
-SOURCE_PINS=PASS
-CPU=12 SIBLINGS=12 MAX_KHZ=4100000
-CPU=13 SIBLINGS=13 MAX_KHZ=4100000
-CPU=14 SIBLINGS=14 MAX_KHZ=4100000
-CPU=15 SIBLINGS=15 MAX_KHZ=4100000
-CPU_TOPOLOGY=PASS
-RAPL_AVAILABLE=1
-=== INITIAL_STATE ===
-RAM_AVAILABLE_MIB=11227
-SWAP_USED_MIB=0
-CPU_TEMP_C=48.0
-GPU_STATE=7646, 61, 40, 3.41
-
-=== PHASE_A_EXTENSA_BASELINE ===
-BASELINE_1_TPS=140.06
-BASELINE_2_TPS=163.43
-BASELINE_3_TPS=166.30
-COOLDOWN_TEMP_C=55.0
-
-=== PHASE_B_ECORES_BASELINE ===
-WORKER_AFFINITY=PASS
-WORKER_READY=1
-LIVE_CPU_TEMP_C=65.0 RAM_AVAILABLE_MIB=9803 GPU_STATE=7646, 61, 48, 3.63
-CPU_PACKAGE_POWER_W=13.55
-LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9816 GPU_STATE=7646, 61, 47, 3.65
-CPU_PACKAGE_POWER_W=14.66
-LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9796 GPU_STATE=7646, 61, 46, 3.57
-CPU_PACKAGE_POWER_W=14.65
-LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9743 GPU_STATE=7646, 61, 46, 3.55
-CPU_PACKAGE_POWER_W=14.62
-LIVE_CPU_TEMP_C=65.0 RAM_AVAILABLE_MIB=9690 GPU_STATE=7646, 61, 45, 3.56
-CPU_PACKAGE_POWER_W=14.79
-LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9708 GPU_STATE=7646, 61, 45, 3.57
-CPU_PACKAGE_POWER_W=14.49
-LIVE_CPU_TEMP_C=60.0 RAM_AVAILABLE_MIB=9498 GPU_STATE=7646, 61, 44, 3.60
-CPU_PACKAGE_POWER_W=14.85
-LIVE_CPU_TEMP_C=56.0 RAM_AVAILABLE_MIB=9932 GPU_STATE=7646, 61, 44, 3.55
-CPU_PACKAGE_POWER_W=14.61
-LIVE_CPU_TEMP_C=63.0 RAM_AVAILABLE_MIB=10080 GPU_STATE=7646, 61, 44, 3.54
-CPU_PACKAGE_POWER_W=14.66
-LIVE_CPU_TEMP_C=58.0 RAM_AVAILABLE_MIB=10079 GPU_STATE=7646, 61, 44, 3.50
-CPU_PACKAGE_POWER_W=14.55
-LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9837 GPU_STATE=7646, 61, 43, 3.54
-CPU_PACKAGE_POWER_W=14.62
-LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9805 GPU_STATE=7646, 61, 43, 3.51
-CPU_PACKAGE_POWER_W=14.60
-LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9801 GPU_STATE=7646, 61, 43, 3.51
-CPU_PACKAGE_POWER_W=14.79
-LIVE_CPU_TEMP_C=63.0 RAM_AVAILABLE_MIB=9768 GPU_STATE=7646, 61, 43, 3.51
-CPU_PACKAGE_POWER_W=14.51
-LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9737 GPU_STATE=7646, 61, 43, 3.48
-CPU_PACKAGE_POWER_W=14.54
-LIVE_CPU_TEMP_C=60.0 RAM_AVAILABLE_MIB=9709 GPU_STATE=7646, 61, 43, 3.50
-CPU_PACKAGE_POWER_W=14.61
-LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9580 GPU_STATE=7646, 61, 43, 3.51
-CPU_PACKAGE_POWER_W=14.73
-LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9821 GPU_STATE=7646, 61, 43, 3.51
-CPU_PACKAGE_POWER_W=14.69
-LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9999 GPU_STATE=7646, 61, 43, 3.51
-CPU_PACKAGE_POWER_W=14.76
-LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=10073 GPU_STATE=7646, 61, 43, 3.51
-CPU_PACKAGE_POWER_W=14.55
-ITERATIONS=10/40
-ITERATIONS=20/40
-ITERATIONS=30/40
-ITERATIONS=40/40
-RESULT_JSON={"steps": 40, "seconds": 104.49101221800265, "positions_per_second": 6115.12881765262, "final_loss": 6.932369709014893, "peak_rss_mib": 1623.08984375}
-WORKER_EXIT_CODE=0
-COOLDOWN_TEMP_C=51.0
-
-=== PHASE_C_ECORES_CONCURRENT ===
-WORKER_AFFINITY=PASS
-WORKER_READY=1
-LIVE_CPU_TEMP_C=63.0 RAM_AVAILABLE_MIB=9962 GPU_STATE=7646, 61, 44, 15.04
-CPU_PACKAGE_POWER_W=18.22
-LIVE_CPU_TEMP_C=58.0 RAM_AVAILABLE_MIB=9589 GPU_STATE=7646, 61, 48, 18.74
-CPU_PACKAGE_POWER_W=26.95
-LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9615 GPU_STATE=7646, 61, 47, 19.33
-CPU_PACKAGE_POWER_W=25.88
-LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9609 GPU_STATE=7646, 61, 47, 16.25
-CPU_PACKAGE_POWER_W=28.09
-LIVE_CPU_TEMP_C=67.0 RAM_AVAILABLE_MIB=9672 GPU_STATE=7646, 61, 47, 11.73
-CPU_PACKAGE_POWER_W=25.96
-LIVE_CPU_TEMP_C=67.0 RAM_AVAILABLE_MIB=10024 GPU_STATE=7646, 61, 47, 11.95
-CPU_PACKAGE_POWER_W=26.89
-LIVE_CPU_TEMP_C=60.0 RAM_AVAILABLE_MIB=9518 GPU_STATE=7646, 61, 47, 17.53
-CPU_PACKAGE_POWER_W=25.63
-LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9750 GPU_STATE=7646, 61, 48, 13.63
-CPU_PACKAGE_POWER_W=26.65
-LIVE_CPU_TEMP_C=67.0 RAM_AVAILABLE_MIB=9718 GPU_STATE=7646, 61, 51, 24.36
-CPU_PACKAGE_POWER_W=27.31
-LIVE_CPU_TEMP_C=71.0 RAM_AVAILABLE_MIB=9775 GPU_STATE=7646, 61, 49, 19.92
-CPU_PACKAGE_POWER_W=27.08
-LIVE_CPU_TEMP_C=71.0 RAM_AVAILABLE_MIB=9992 GPU_STATE=7646, 61, 51, 25.36
-CPU_PACKAGE_POWER_W=27.80
-WORKER_EXIT_CODE=-15
-BENCHMARK_ERROR=TimeoutError:timed out
-
-=== POST_BENCHMARK_STATE ===
-SERVICE=kuz-tensa.service PID=186299 UNCHANGED=1
-SERVICE=kuzai-agents.service PID=941 UNCHANGED=1
+STEP_ID=V87-C-001-PREFLIGHT
+=== GIT ===
+## main...origin/main
+906922e9d520953707ec235826fe840cd766a24e
+906922e GOGIT-LITE: terminal results
+7c606cc GOGIT-LITE: terminal results
+ce76673 GOGIT-LITE: terminal results
+f43f74c GOGIT-LITE: terminal results
+7e34414 GOGIT-LITE: terminal results
+3422f6a GOGIT-LITE: terminal results
+36fa3aa GOGIT-LITE: terminal results
+77430df GOGIT-LITE: terminal results
+REMOTE_SYNC=PASS
+=== DOCUMENTATION V87 ===
+.github/workflows/ci-v87-comparison-contract.yml
+.github/workflows/ci-v87-gpu-budget-probe.yml
+README.md
+automation/dev-flow/receipts/V87-start.json
+automation/dev-flow/requests/V87-start.json
+docs/discussions/steps/V87-start.md
+phases/MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-FROZEN-001.md
+phases/MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-PROPOSAL-001.md
+tests/test_v87_comparison_contract_001.py
+tests/test_v87_gpu_budget_probe_001.py
+tools/v87_comparison_contract.py
+tools/v87_gpu_budget_probe.py
+=== ORCHESTRATION EXISTANTE ===
+tools/phase03_v59_training_protocol_preflight.py
+tools/phase03_v61_boundary_objective_preflight.py
+tools/phase03_v62_margin_objective_preflight.py
+tools/public-audits/phase03_v59_training_protocol_preflight.py
+tools/public-audits/phase03_v61_boundary_objective_preflight.py
+tools/public-audits/phase03_v62_margin_objective_preflight.py
+tools/public-audits/phase03_v63_diagnostic_preflight.py
+tools/public-audits/phase03_v63_diagnostic_preflight_002.py
+tools/public-audits/phase03_v64_runtime_trace_001.py
+tools/public-audits/phase03_v75_cpu_preflight_001.py
+tools/public-audits/phase03_v75_final_preflight_001.py
+tools/public-audits/phase03_v76_cpu_preflight_001.py
+tools/public-audits/phase03_v77_cpu_preflight_001.py
+tools/public-audits/phase03_v78_cpu_preflight_001.py
+tools/public-audits/phase03_v79_cpu_preflight_001.py
+tools/public-audits/phase03_v80_cpu_preflight_001.py
+tools/public-audits/phase03_v81_v62_continuation_authorization_preflight_001.py
+tools/public-audits/phase03_v82_cpu_preflight_001.py
+tools/public-audits/phase03_v82_final_preflight_001.py
+tools/public-audits/phase03_v83_cpu_preflight_001.py
+tools/public-audits/phase03_v83_final_preflight_001.py
+tools/public-audits/phase03_v84_approved_readonly_preflight_001.py
+tools/run_v59_training_protocol_preflight_job.py
+tools/run_v61_boundary_objective_preflight_job.py
+tools/run_v63_diagnostic_preflight_002_job.py
+tools/run_v63_diagnostic_preflight_job.py
+tools/run_v64_runtime_trace_001_job.py
+tools/run_v78_cpu_preflight_gogit_loop.py
+tools/run_v79_cpu_preflight_gogit_loop.py
+tools/v84_approved_readonly_preflight.py
+tools/v85_controlled_cpu_preflight.py
+tools/v85_design_freeze_preflight.py
+tools/v85_hosted_cpu_preflight.py
+tools/v85_transport_preflight_gogit.py
+tools/v86_controlled_cpu_preflight.py
+tools/v86_controlled_cpu_preflight_aggregate.py
+tools/v87_comparison_contract.py
+tools/v87_gpu_budget_probe.py
+=== MECANISME EXTENSA ===
+ad626f87d3ea986bfb0869633f168020d1996d4ba124b42f192e3d663f2b05cb  tools/v87_gpu_budget_probe.py
+55:def cmd(*args, timeout=30):
+57:                          timeout=timeout, check=True).stdout.strip()
+80:                         "--format=csv,noheader,nounits", timeout=10))
+84:    raw = cmd("nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader,nounits", timeout=10)
+91:    return subprocess.run(["systemctl", "is-active", "--quiet", name],
+93:                          timeout=10).returncode == 0
+97:    return int(cmd("systemctl", "show", "-p", "MainPID", "--value", name))
+103:    with opener.open("http://127.0.0.1:8087/health", timeout=4) as health:
+105:    with opener.open("http://127.0.0.1:8087/v1/models", timeout=4) as response:
+177:    group = cmd("systemctl", "show", "-p", "ControlGroup", "--value", SERVICE)
+313:        raw, _ = proc.communicate(timeout=5)
+320:    finally:
+322:            os.killpg(proc.pid, signal.SIGTERM)
+324:                proc.wait(timeout=10)
+327:                proc.wait(timeout=10)
+337:    signal.signal(signal.SIGINT, signal.SIG_IGN)
+338:    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+340:        cmd("systemctl", "start", SERVICE, timeout=90)
+358:    signal.signal(signal.SIGINT, interrupt)
+359:    signal.signal(signal.SIGTERM, interrupt)
+387:        cmd("systemctl", "stop", SERVICE, timeout=60)
+404:    finally:
+=== CONFIGURATION EXTENSA ORIGINALE ===
+api_execution.py: OK
+kuz-tensa.service: OK
+EXTENSA_ORIGINAL_CONFIG=PASS
+=== SERVICES ET TIMERS ===
+kuz-tensa.service=ACTIVE
+kuzai-agents.service=ACTIVE
+kuzai-monitor-export.timer=ACTIVE
+kuzai-train-export.timer=ACTIVE
+Restart=no
+TimeoutStartUSec=1min 30s
+TimeoutStopUSec=30s
+MainPID=186299
+Restart=on-failure
+MainPID=941
+=== API EXTENSA ===
 EXTENSA_API=PASS
-CPU_TEMP_C=67.0
-GPU_STATE=7646, 61, 49, 14.79
-RAM_SWAP_MIB=(10443, 0)
+=== GPU ET MEMOIRE ===
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 7646 MiB, 61 MiB, 39
+               total        used        free      shared  buff/cache   available
+Mem:           31776       20980        8031         296        3511       10796
+Swap:           8191           0        8191
+=== VERROU SCIENTIFIQUE ===
+TRAINING_LOCK_PRESENT=0
+=== DECISION ARCHITECTURALE ===
+V87_A_GPU_COEXISTENCE=NOT_QUALIFIED
+V87_B_CPU_COEXISTENCE=ABANDONED
+V87_C_EXECUTION_MODE=SEQUENTIAL
+TARGET_TRAINING_DEVICE=CUDA
+TARGET_TRAINING_PRECISION=BF16
+TARGET_EXTENSA_MODE=STOP_TRAIN_RESTORE
+TARGET_AGENTS_MODE=DEFERRED_ANALYSIS
+=== BILAN ===
+DOCUMENTATION_MODIFIED=0
 CONFIG_MODIFIED=0
+SERVICE_STOPPED=0
 SERVICE_RESTARTED=0
-CHECKPOINT_LOADS=0
-CHECKPOINT_WRITES=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
-CPU_COEXISTENCE_QUALIFIED=0
-STEP_STATUS=FAIL
-NEXT_ACTION=V87-B-CPU-005-R3
+PREFLIGHT_STATUS=PASS
+STEP_STATUS=PASS
+NEXT_ACTION=V87-C-001-DOC
