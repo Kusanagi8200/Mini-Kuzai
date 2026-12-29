@@ -1,191 +1,142 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:46:06Z
-SOURCE_COMMIT=f8e68ed29408f0ee92d9d84e9477fc4a8651b5fd
+TIMESTAMP_UTC=2026-12-29T20:47:33Z
+SOURCE_COMMIT=4c730d9b1c48e1b23be3c825a4f70460454c3dff
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03E-02
-SOURCE_INTEGRITY=PASS
-synthetic-result.json: OK
-=== QUALIFICATION SYSTEMD ET SIGKILL ===
-=== INTERRUPTION 1/7 ===
-TEST_DIRECTORY=/root/v87-migration-kill-1-ay1a7xy4
-PERSISTENT_BACKUP=PASS
-Running as unit: v87-migration-kill-1-ay1a7xy4.service; invocation ID: 045ec8362bc6491181cc17d1d1d31cc2
-MIGRATION_WRITE_COMPLETED=1
-SIGKILL_INJECTION_POSITION=1
-INDEPENDENT_ROLLBACK=PASS
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 176ms
-CPU time consumed: 89ms
-Memory peak: 8.1M
-Memory swap peak: 0B
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=PASS
+STEP_ID=V87-C-004B-03E-03
+=== SAUVEGARDE ===
+tools/install_agent_runtime.py: OK
+tools/runtime_maintenance.py: OK
+tools/cross_profile_deploy.py: OK
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T204731Z-V87-C-004B-03E-03-vzhe7i
 BACKUP_INTEGRITY=PASS
-ROLLBACK_INVENTORY=PASS
-PRODUCTION_UNCHANGED=PASS
-INTERRUPTION_TEST_1=PASS
-=== INTERRUPTION 2/7 ===
-TEST_DIRECTORY=/root/v87-migration-kill-2-iscvwim5
-PERSISTENT_BACKUP=PASS
-Running as unit: v87-migration-kill-2-iscvwim5.service; invocation ID: f9548daa59c3410898cbbd6fa151fcc5
-MIGRATION_WRITE_COMPLETED=1
-MIGRATION_WRITE_COMPLETED=2
-SIGKILL_INJECTION_POSITION=2
-INDEPENDENT_ROLLBACK=PASS
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 189ms
-CPU time consumed: 96ms
-Memory peak: 8.2M
-Memory swap peak: 0B
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=PASS
+=== IMPLEMENTATION DU GARDE-FOU ===
+MAINTENANCE_GUARD_CREATED=1
+HISTORICAL_ENTRYPOINTS_PROTECTED=6
+HISTORICAL_ALLOWLIST_UNCHANGED=1
+PYTHON_SYNTAX=PASS
+=== TESTS V87 ===
+test_missing_snapshot (test_v87_daemon.V87DaemonTests.test_missing_snapshot) ... ok
+test_root_only (test_v87_daemon.V87DaemonTests.test_root_only) ... ok
+test_success (test_v87_daemon.V87DaemonTests.test_success) ... ok
+test_transport_failure (test_v87_daemon.V87DaemonTests.test_transport_failure) ... ok
+test_wrong_answer (test_v87_daemon.V87DaemonTests.test_wrong_answer) ... ok
+test_wrong_tool (test_v87_daemon.V87DaemonTests.test_wrong_tool) ... ok
+test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected) ... ok
+test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot) ... ok
+test_dispatch (test_v87_engine.V87EngineTests.test_dispatch) ... ok
+test_engine_and_telemetry (test_v87_engine.V87EngineTests.test_engine_and_telemetry) ... ok
+test_missing_snapshot (test_v87_engine.V87EngineTests.test_missing_snapshot) ... ok
+test_mixed_profile_rejected (test_v87_engine.V87EngineTests.test_mixed_profile_rejected) ... ok
+test_other_agent_identities_rejected (test_v87_engine.V87EngineTests.test_other_agent_identities_rejected) ... ok
+test_other_profiles_rejected (test_v87_engine.V87EngineTests.test_other_profiles_rejected) ... ok
+test_profile (test_v87_engine.V87EngineTests.test_profile) ... ok
+test_schema (test_v87_engine.V87EngineTests.test_schema) ... ok
+test_build (test_v87_export.ExportTests.test_build) ... ok
+test_destination_symlink (test_v87_export.ExportTests.test_destination_symlink) ... ok
+test_idempotence (test_v87_export.ExportTests.test_idempotence) ... ok
+test_projection_tamper (test_v87_export.ExportTests.test_projection_tamper) ... ok
+test_publication (test_v87_export.ExportTests.test_publication) ... ok
+test_replace_failure_preserves_previous (test_v87_export.ExportTests.test_replace_failure_preserves_previous) ... ok
+test_scientific_scope_rejected (test_v87_export.ExportTests.test_scientific_scope_rejected) ... ok
+test_source_corruption (test_v87_export.ExportTests.test_source_corruption) ... ok
+test_source_digest_tamper (test_v87_export.ExportTests.test_source_digest_tamper) ... ok
+test_unknown_field (test_v87_export.ExportTests.test_unknown_field) ... ok
+test_writable_directory (test_v87_export.ExportTests.test_writable_directory) ... ok
+test_wrong_destination (test_v87_export.ExportTests.test_wrong_destination) ... ok
+test_absent_runtime_allowed (test_v87_maintenance_guard.MaintenanceGuardTests.test_absent_runtime_allowed) ... ok
+test_broken_symlink_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_broken_symlink_denied) ... ok
+test_complete_install_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_complete_install_denied) ... ok
+test_directory_marker_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_directory_marker_denied) ... ok
+test_each_partial_install_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_each_partial_install_denied) ... ok
+test_historical_allowlist_unchanged (test_v87_maintenance_guard.MaintenanceGuardTests.test_historical_allowlist_unchanged) ... ok
+test_historical_entrypoints_guarded (test_v87_maintenance_guard.MaintenanceGuardTests.test_historical_entrypoints_guarded) ... ok
+test_legacy_runtime_allowed (test_v87_maintenance_guard.MaintenanceGuardTests.test_legacy_runtime_allowed) ... ok
+test_bad_checksum_format (test_v87_result.FileTests.test_bad_checksum_format) ... ok
+test_checksum_symlink (test_v87_result.FileTests.test_checksum_symlink) ... ok
+test_corruption (test_v87_result.FileTests.test_corruption) ... ok
+test_directory_symlink (test_v87_result.FileTests.test_directory_symlink) ... ok
+test_source_symlink (test_v87_result.FileTests.test_source_symlink) ... ok
+test_valid_file (test_v87_result.FileTests.test_valid_file) ... ok
+test_writable_source (test_v87_result.FileTests.test_writable_source) ... ok
+test_boolean_integer_rejected (test_v87_result.ValidationTests.test_boolean_integer_rejected) ... ok
+test_checkpoint_write_rejected (test_v87_result.ValidationTests.test_checkpoint_write_rejected) ... ok
+test_duplicate_json_field (test_v87_result.ValidationTests.test_duplicate_json_field) ... ok
+test_invalid_allocator_order (test_v87_result.ValidationTests.test_invalid_allocator_order) ... ok
+test_invalid_constant (test_v87_result.ValidationTests.test_invalid_constant) ... ok
+test_invalid_numeric_types (test_v87_result.ValidationTests.test_invalid_numeric_types) ... ok
+test_invalid_steps (test_v87_result.ValidationTests.test_invalid_steps) ... ok
+test_invalid_vram_budget (test_v87_result.ValidationTests.test_invalid_vram_budget) ... ok
+test_missing_field (test_v87_result.ValidationTests.test_missing_field) ... ok
+test_non_synthetic_rejected (test_v87_result.ValidationTests.test_non_synthetic_rejected) ... ok
+test_oversized_input (test_v87_result.ValidationTests.test_oversized_input) ... ok
+test_scope_rejected (test_v87_result.ValidationTests.test_scope_rejected) ... ok
+test_unknown_root_field (test_v87_result.ValidationTests.test_unknown_root_field) ... ok
+test_valid (test_v87_result.ValidationTests.test_valid) ... ok
+test_wrong_step (test_v87_result.ValidationTests.test_wrong_step) ... ok
+test_absence_recorded (test_v87_runtime_migration.MigrationTests.test_absence_recorded) ... ok
+test_backup_manifest (test_v87_runtime_migration.MigrationTests.test_backup_manifest) ... ok
+test_changed_initial_state (test_v87_runtime_migration.MigrationTests.test_changed_initial_state) ... ok
+test_corrupted_source (test_v87_runtime_migration.MigrationTests.test_corrupted_source) ... ok
+test_existing_backup_rejected (test_v87_runtime_migration.MigrationTests.test_existing_backup_rejected) ... ok
+test_manifest_corruption (test_v87_runtime_migration.MigrationTests.test_manifest_corruption) ... ok
+test_missing_legacy (test_v87_runtime_migration.MigrationTests.test_missing_legacy) ... ok
+test_partial_failure_every_position (test_v87_runtime_migration.MigrationTests.test_partial_failure_every_position) ... ok
+test_production_path_denied (test_v87_runtime_migration.MigrationTests.test_production_path_denied) ... ok
+test_runtime_symlink (test_v87_runtime_migration.MigrationTests.test_runtime_symlink) ... ok
+test_success_and_restore (test_v87_runtime_migration.MigrationTests.test_success_and_restore) ... ok
+test_tampered_backup (test_v87_runtime_migration.MigrationTests.test_tampered_backup) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 2.229s
+
+OK
+=== REGRESSION HISTORIQUE ===
+test_canary_bind_conflict (test_runtime_security.RuntimeSecurityTests.test_canary_bind_conflict) ... ok
+test_canary_rebind (test_runtime_security.RuntimeSecurityTests.test_canary_rebind) ... ok
+test_control_allowlist (test_runtime_security.RuntimeSecurityTests.test_control_allowlist) ... ok
+test_deploy_allowlist (test_runtime_security.RuntimeSecurityTests.test_deploy_allowlist) ... ok
+test_unit_restrictions (test_runtime_security.RuntimeSecurityTests.test_unit_restrictions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.034s
+
+OK
+=== VERIFICATION DU RUNTIME REEL ===
+LEGACY_PRODUCTION_RUNTIME_ALLOWED=PASS
+core/agent_engine.py: OK
+core/agent_telemetry.py: OK
+core/agent_stream.py: OK
+tools/agent_runtime_daemon.py: OK
+=== VERIFICATION GIT ===
+ tools/cross_profile_deploy.py  | 4 ++++
+ tools/install_agent_runtime.py | 2 ++
+ tools/runtime_maintenance.py   | 3 +++
+ 3 files changed, 9 insertions(+)
+## main...origin/main
+ M tools/cross_profile_deploy.py
+ M tools/install_agent_runtime.py
+ M tools/runtime_maintenance.py
+?? tests/test_v87_maintenance_guard.py
+?? tools/v87_maintenance_guard.py
+=== SERVICES ===
+tools/install_agent_runtime.py: OK
+tools/runtime_maintenance.py: OK
+tools/cross_profile_deploy.py: OK
 BACKUP_INTEGRITY=PASS
-ROLLBACK_INVENTORY=PASS
-PRODUCTION_UNCHANGED=PASS
-INTERRUPTION_TEST_2=PASS
-=== INTERRUPTION 3/7 ===
-TEST_DIRECTORY=/root/v87-migration-kill-3-44fhj_01
-PERSISTENT_BACKUP=PASS
-Running as unit: v87-migration-kill-3-44fhj_01.service; invocation ID: fa16e629963441a7aa6187db97d2c372
-MIGRATION_WRITE_COMPLETED=1
-MIGRATION_WRITE_COMPLETED=2
-MIGRATION_WRITE_COMPLETED=3
-SIGKILL_INJECTION_POSITION=3
-INDEPENDENT_ROLLBACK=PASS
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 197ms
-CPU time consumed: 97ms
-Memory peak: 7.9M
-Memory swap peak: 0B
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=PASS
-BACKUP_INTEGRITY=PASS
-ROLLBACK_INVENTORY=PASS
-PRODUCTION_UNCHANGED=PASS
-INTERRUPTION_TEST_3=PASS
-=== INTERRUPTION 4/7 ===
-TEST_DIRECTORY=/root/v87-migration-kill-4-mcuwp622
-PERSISTENT_BACKUP=PASS
-Running as unit: v87-migration-kill-4-mcuwp622.service; invocation ID: f5fa1bcef89e4ae0a8ffd91718997ff4
-MIGRATION_WRITE_COMPLETED=1
-MIGRATION_WRITE_COMPLETED=2
-MIGRATION_WRITE_COMPLETED=3
-MIGRATION_WRITE_COMPLETED=4
-SIGKILL_INJECTION_POSITION=4
-INDEPENDENT_ROLLBACK=PASS
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 200ms
-CPU time consumed: 99ms
-Memory peak: 8.1M
-Memory swap peak: 0B
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=PASS
-BACKUP_INTEGRITY=PASS
-ROLLBACK_INVENTORY=PASS
-PRODUCTION_UNCHANGED=PASS
-INTERRUPTION_TEST_4=PASS
-=== INTERRUPTION 5/7 ===
-TEST_DIRECTORY=/root/v87-migration-kill-5-7g2wo6iq
-PERSISTENT_BACKUP=PASS
-Running as unit: v87-migration-kill-5-7g2wo6iq.service; invocation ID: e06530f187dc4158b34d996ad6f6d910
-MIGRATION_WRITE_COMPLETED=1
-MIGRATION_WRITE_COMPLETED=2
-MIGRATION_WRITE_COMPLETED=3
-MIGRATION_WRITE_COMPLETED=4
-MIGRATION_WRITE_COMPLETED=5
-SIGKILL_INJECTION_POSITION=5
-INDEPENDENT_ROLLBACK=PASS
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 201ms
-CPU time consumed: 92ms
-Memory peak: 7.7M
-Memory swap peak: 0B
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=PASS
-BACKUP_INTEGRITY=PASS
-ROLLBACK_INVENTORY=PASS
-PRODUCTION_UNCHANGED=PASS
-INTERRUPTION_TEST_5=PASS
-=== INTERRUPTION 6/7 ===
-TEST_DIRECTORY=/root/v87-migration-kill-6-si55n7on
-PERSISTENT_BACKUP=PASS
-Running as unit: v87-migration-kill-6-si55n7on.service; invocation ID: 9f553756534c43fdb31d08bd9569e6d1
-MIGRATION_WRITE_COMPLETED=1
-MIGRATION_WRITE_COMPLETED=2
-MIGRATION_WRITE_COMPLETED=3
-MIGRATION_WRITE_COMPLETED=4
-MIGRATION_WRITE_COMPLETED=5
-MIGRATION_WRITE_COMPLETED=6
-SIGKILL_INJECTION_POSITION=6
-INDEPENDENT_ROLLBACK=PASS
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 220ms
-CPU time consumed: 95ms
-Memory peak: 7.9M
-Memory swap peak: 0B
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=PASS
-BACKUP_INTEGRITY=PASS
-ROLLBACK_INVENTORY=PASS
-PRODUCTION_UNCHANGED=PASS
-INTERRUPTION_TEST_6=PASS
-=== INTERRUPTION 7/7 ===
-TEST_DIRECTORY=/root/v87-migration-kill-7-wyu0j9jd
-PERSISTENT_BACKUP=PASS
-Running as unit: v87-migration-kill-7-wyu0j9jd.service; invocation ID: c47d8a27f53348b9885fb7ae526f20a8
-MIGRATION_WRITE_COMPLETED=1
-MIGRATION_WRITE_COMPLETED=2
-MIGRATION_WRITE_COMPLETED=3
-MIGRATION_WRITE_COMPLETED=4
-MIGRATION_WRITE_COMPLETED=5
-MIGRATION_WRITE_COMPLETED=6
-MIGRATION_WRITE_COMPLETED=7
-SIGKILL_INJECTION_POSITION=7
-INDEPENDENT_ROLLBACK=PASS
-Finished with result: signal
-Main processes terminated with: code=killed/status=KILL
-Service runtime: 240ms
-CPU time consumed: 106ms
-Memory peak: 7.6M
-Memory swap peak: 0B
-UNIT_RESULT=signal
-EXEC_MAIN_CODE=2
-EXEC_MAIN_STATUS=9
-SIGKILL_CONFIRMED=PASS
-BACKUP_INTEGRITY=PASS
-ROLLBACK_INVENTORY=PASS
-PRODUCTION_UNCHANGED=PASS
-INTERRUPTION_TEST_7=PASS
-SIGKILL_ROLLBACK_TESTS=7/7
-INDEPENDENT_RECOVERY_QUALIFIED=1
-ISOLATED_TRANSACTION_QUALIFIED=1
-=== CONTROLES FINAUX ===
+MAINTENANCE_GUARD_TESTS=PASS
+V87_REGRESSION_TESTS=PASS
+HISTORICAL_SECURITY_TESTS=PASS
+MAINTENANCE_GUARD_SOURCE_QUALIFIED=1
+SOURCE_MODIFIED=1
+SOURCE_COMMITTED=0
+SOURCE_PUSHED=0
+RUNTIME_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
 EXTENSA_API=PASS
-WORKTREE_CLEAN=PASS
-PRODUCTION_RECOVERY_QUALIFIED=0
 PRODUCTION_DEPLOYMENT_ENABLED=0
 RUNTIME_DEPLOYED=0
 SERVICE_RESTARTED=0
@@ -193,4 +144,4 @@ TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03E-03
+NEXT_ACTION=V87-C-004B-03E-04
