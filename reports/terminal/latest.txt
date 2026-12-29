@@ -1,29 +1,41 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:10:11Z
-SOURCE_COMMIT=b6ce1ed9b347e4ab0cc9376dc669e0ffa13f4345
+TIMESTAMP_UTC=2026-12-29T20:12:07Z
+SOURCE_COMMIT=bdc34c28d9acb94e349452fdf5710dd512cbabb8
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03B-COLLECTOR-DEVELOPMENT
+STEP_ID=V87-C-004B-03C-01-ATOMIC-EXPORT
 === PREFLIGHT ===
-From https://github.com/Kusanagi8200/KUZAI-AGENTS
- * branch            main       -> FETCH_HEAD
 synthetic-result.json: OK
 PREFLIGHT=PASS
 === SAUVEGARDE ===
 core/agent_engine.py: OK
 core/agent_stream.py: OK
 core/agent_telemetry.py: OK
+core/v87_result.py: OK
+tests/test_v87_result.py: OK
 tools/agent_runtime_daemon.py: OK
 tools/export_scientific_history.py: OK
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T201009Z-V87-C-004B-03B-qkxVqg
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T201205Z-V87-C-004B-03C-01-587Uen
 BACKUP_INTEGRITY=PASS
-=== CREATION DES MODULES ===
-CREATED=core/v87_result.py
-CREATED=tests/test_v87_result.py
+=== CREATION EXPORTATEUR ===
+CREATED=tools/export_v87_result.py
+CREATED=tests/test_v87_export.py
 SOURCE_CREATION=PASS
-=== TESTS UNITAIRES V87 ===
+=== TESTS V87 ===
+test_build (test_v87_export.ExportTests.test_build) ... ok
+test_destination_symlink (test_v87_export.ExportTests.test_destination_symlink) ... ok
+test_idempotence (test_v87_export.ExportTests.test_idempotence) ... ok
+test_projection_tamper (test_v87_export.ExportTests.test_projection_tamper) ... ok
+test_publication (test_v87_export.ExportTests.test_publication) ... ok
+test_replace_failure_preserves_previous (test_v87_export.ExportTests.test_replace_failure_preserves_previous) ... ok
+test_scientific_scope_rejected (test_v87_export.ExportTests.test_scientific_scope_rejected) ... ok
+test_source_corruption (test_v87_export.ExportTests.test_source_corruption) ... ok
+test_source_digest_tamper (test_v87_export.ExportTests.test_source_digest_tamper) ... ok
+test_unknown_field (test_v87_export.ExportTests.test_unknown_field) ... ok
+test_writable_directory (test_v87_export.ExportTests.test_writable_directory) ... ok
+test_wrong_destination (test_v87_export.ExportTests.test_wrong_destination) ... ok
 test_bad_checksum_format (test_v87_result.FileTests.test_bad_checksum_format) ... ok
 test_checksum_symlink (test_v87_result.FileTests.test_checksum_symlink) ... ok
 test_corruption (test_v87_result.FileTests.test_corruption) ... ok
@@ -48,15 +60,24 @@ test_valid (test_v87_result.ValidationTests.test_valid) ... ok
 test_wrong_step (test_v87_result.ValidationTests.test_wrong_step) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 0.064s
+Ran 34 tests in 0.069s
 
 OK
-V87_COLLECTOR_TESTS=PASS
-=== VALIDATION DU RESULTAT REEL ===
-SOURCE_SHA256=33b8a6f04e48f4dcb40e5ba95db7db52f0b2e12ba8bdc929c6d61464685021ce
-REAL_SYNTHETIC_RESULT_SCHEMA=PASS
-REAL_SYNTHETIC_RESULT_INTEGRITY=PASS
-=== TESTS DE NON-REGRESSION ===
+V87_EXPORT_TESTS=PASS
+=== EXPORT DU RESULTAT REEL EN ISOLATION ===
+EXPORT_STATUS=PUBLISHED
+SCHEMA=mini-kuzai-v87-synthetic-001
+SYNTHETIC_SCOPE=PASS
+SNAPSHOT_INTEGRITY=PASS
+EXPORT_STATUS=UNCHANGED
+SCHEMA=mini-kuzai-v87-synthetic-001
+SYNTHETIC_SCOPE=PASS
+SNAPSHOT_INTEGRITY=PASS
+REAL_RESULT_EXPORT=PASS
+SOURCE_DIGEST_PRESERVED=PASS
+PROJECTION_VALIDATION=PASS
+EXPORT_IDEMPOTENCE=PASS
+=== NON-REGRESSION ===
 test_repeated_id_fails (test_agent_engine.EngineTests.test_repeated_id_fails) ... ok
 test_strict_dispatch (test_agent_engine.EngineTests.test_strict_dispatch) ... ok
 test_success_and_private_telemetry (test_agent_engine.EngineTests.test_success_and_private_telemetry) ... ok
@@ -65,7 +86,7 @@ test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
 test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.604s
+Ran 6 tests in 0.553s
 
 OK
 test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
@@ -80,7 +101,7 @@ test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_too
 test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.842s
+Ran 10 tests in 0.984s
 
 OK
 test_profile (test_scientific_runtime.ScientificRuntimeTest.test_profile) ... ok
@@ -98,20 +119,34 @@ Ran 2 tests in 0.016s
 
 OK
 REGRESSION_TESTS=PASS
-=== INTEGRITE DU RUNTIME ===
-=== VALIDATION GIT ===
+=== CONTROLES FINAUX ===
+core/agent_engine.py: OK
+core/agent_stream.py: OK
+core/agent_telemetry.py: OK
+core/v87_result.py: OK
+tests/test_v87_result.py: OK
+tools/agent_runtime_daemon.py: OK
+tools/export_scientific_history.py: OK
+synthetic-result.json: OK
 ## main...origin/main
 ?? core/v87_result.py
+?? tests/test_v87_export.py
 ?? tests/test_v87_result.py
+?? tools/export_v87_result.py
 0b50430778346a7173438cd4f6b89899683581d463e2fb37ad10916f18ec5d99  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/v87_result.py
 ea4e3a91894d716716db64f520fa0c812d90e51f44b128b04a4180d82f8cd5b2  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_result.py
+7233d73c39e92451e7fe186ab2bd36e8d72a2a8da3d79f969065ea3aac7a2c9b  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/export_v87_result.py
+6c52bb452cdc819a098b070c2e4c1d4584377efaf8142664adbf77639713341a  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_export.py
+TEMPORARY_FIXTURES_CLEANED=PASS
 EXPECTED_WORKTREE=PASS
 RUNTIME_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
 EXTENSA_API=PASS
 COLLECTOR_VALIDATION_MODULE=PASS
-COLLECTOR_UNIT_TESTS=22
+ATOMIC_EXPORT_QUALIFIED=1
+V87_UNIT_TESTS_EXPECTED=34
+REGRESSION_TESTS_EXPECTED=20
 V87_NATIVE_COLLECTION_QUALIFIED=0
 RUNTIME_DEPLOYED=0
 SOURCE_COMMITTED=0
@@ -123,4 +158,4 @@ TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03C
+NEXT_ACTION=V87-C-004B-03C-02
