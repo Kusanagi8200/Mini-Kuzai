@@ -1,38 +1,127 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:17:26Z
-SOURCE_COMMIT=f43f74cabae9e891324a5b310bbd2c4a909baf74
+TIMESTAMP_UTC=2026-12-29T19:24:06Z
+SOURCE_COMMIT=ce76673fbffb1cd2b740a001f91283cbefb72be6
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-B-CPU-005
-SYNTHETIC_DATA_ONLY=1
-SOURCE_PINS=PASS
-=== INITIAL_STATE ===
-RAM_AVAILABLE_MIB=11670
-SWAP_USED_MIB=0
-CPU_TEMP_C=45.0
-GPU_STATE=(7644, 63, 40)
+STEP_ID=V87-B-CPU-005-RECOVERY-001
+=== SERVICES ===
+kuz-tensa.service=active
+kuzai-agents.service=active
+kuzai-monitor-export.timer=active
+kuzai-train-export.timer=active
+=== PID ===
+MainPID=186299
+MainPID=941
+=== API EXTENSA ===
+EXTENSA_API=PASS
+=== TEMPERATURES ===
+ucsi_source_psy_USBC000:001-isa-0000
+Adapter: ISA adapter
+in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
+curr1:         0.00 A  (max =  +0.00 A)
 
-=== PHASE_A_EXTENSA_BASELINE ===
-BASELINE_1_TPS=128.73
-BASELINE_2_TPS=129.67
-BASELINE_3_TPS=137.35
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0:  +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 0:        +41.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 4:        +40.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 8:        +40.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 12:       +39.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 16:       +39.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 20:       +43.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 24:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 25:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 26:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 27:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 28:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 29:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 30:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 31:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
 
-=== PHASE_B_CPU_BASELINE ===
-WORKER_READY=1
-ITERATIONS=10/40
-ITERATIONS=20/40
-ITERATIONS=30/40
-ITERATIONS=40/40
-RESULT_JSON={"steps": 40, "seconds": 34.79311900000539, "positions_per_second": 18365.010621781308, "final_loss": 6.932369709014893, "peak_rss_mib": 1622.26171875}
+BAT1-acpi-0
+Adapter: ACPI interface
+in0:          17.26 V
+curr1:         0.00 A
 
-=== PHASE_C_CONCURRENT ===
-WORKER_READY=1
-CONCURRENT_INFERENCE_TPS=116.71
-Traceback (most recent call last):
-  File "<stdin>", line 504, in <module>
-  File "<stdin>", line 378, in run_cpu
-  File "<stdin>", line 125, in guard
-  File "<stdin>", line 33, in require
-RuntimeError: THERMAL_GUARD_FAILED
+ucsi_source_psy_USBC000:002-isa-0000
+Adapter: ISA adapter
+in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
+curr1:         0.00 A  (max =  +0.00 A)
+
+mt7921_phy0-pci-3e00
+Adapter: PCI adapter
+temp1:        +40.0°C
+
+nvme-pci-e100
+Adapter: PCI adapter
+Composite:    +23.9°C  (low  =  -0.1°C, high = +76.8°C)
+                       (crit = +78.8°C)
+
+acpitz_0-acpi-0
+Adapter: ACPI interface
+temp1:        +44.0°C
+
+=== GPU ===
+Tue Dec 29 20:24:06 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   38C    P8              3W /   50W |    7646MiB /   8151MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A          186314      C   ...Z-TENSA/extensa/build/extensa       7604MiB |
++-----------------------------------------------------------------------------------------+
+=== MEMOIRE ===
+               total       utilisé      libre     partagé tamp/cache   disponible
+Mem:           31776       20558        8463         289        3493       11218
+Échange:        8191           0        8191
+=== CHARGE CPU ===
+ 20:24:06 up  3:49,  2 users,  load average: 0,34, 0,92, 0,93
+=== PROCESSUS PYTHON ===
+    PID    PPID %CPU %MEM   RSS     ELAPSED COMMAND
+ 186299       1  0.6  0.0 18300       33:18 python
+   1184       1  0.0  0.2 71028    03:49:37 python
+    928       1  0.0  0.0 22788    03:49:43 python3
+    941       1  0.0  0.1 35876    03:49:43 python3
+=== TOPOLOGIE CPU ===
+CPU CORE SOCKET ONLINE    MAXMHZ   MINMHZ
+  0    0      0    oui 5200,0000 400,0000
+  1    0      0    oui 5200,0000 400,0000
+  2    1      0    oui 5200,0000 400,0000
+  3    1      0    oui 5200,0000 400,0000
+  4    2      0    oui 5400,0000 400,0000
+  5    2      0    oui 5400,0000 400,0000
+  6    3      0    oui 5400,0000 400,0000
+  7    3      0    oui 5400,0000 400,0000
+  8    4      0    oui 5200,0000 400,0000
+  9    4      0    oui 5200,0000 400,0000
+ 10    5      0    oui 5200,0000 400,0000
+ 11    5      0    oui 5200,0000 400,0000
+ 12    6      0    oui 4100,0000 400,0000
+ 13    7      0    oui 4100,0000 400,0000
+ 14    8      0    oui 4100,0000 400,0000
+ 15    9      0    oui 4100,0000 400,0000
+ 16   10      0    oui 4100,0000 400,0000
+ 17   11      0    oui 4100,0000 400,0000
+ 18   12      0    oui 4100,0000 400,0000
+ 19   13      0    oui 4100,0000 400,0000
+=== VERROU ENTRAINEMENT ===
+TRAINING_LOCK_PRESENT=0
+CONFIG_MODIFIED=0
+SERVICE_RESTARTED=0
+RECOVERY_INVENTORY=PASS
+STEP_STATUS=PASS
+NEXT_ACTION=V87-B-CPU-005-R2
