@@ -1,49 +1,119 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:54:45Z
-SOURCE_COMMIT=684e5f2a600fd2abd1228d989d914741d89819e1
+TIMESTAMP_UTC=2026-12-29T20:03:39Z
+SOURCE_COMMIT=a6cff9464499dbe98a208a622bb3410c35e4a1e9
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-02-LIVE-RESULT-COLLECTION
-=== PREFLIGHT ===
+STEP_ID=V87-C-004B-03A-NATIVE-COLLECTOR-PREFLIGHT
+=== DEPOTS GIT ===
+## main...origin/main
+90f68d454c64271d72a3dbb7e56c5e6fe3d494fe
+## main...origin/main
+a6cff9464499dbe98a208a622bb3410c35e4a1e9
+=== SERVICES ===
+MainPID=941
+User=kuzai-agents
+Group=kuzai-agents
+ReadWritePaths=
+ReadOnlyPaths=
+InaccessiblePaths=
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+RuntimeDirectory=kuzai-agents
+StateDirectory=kuzai-agents
+FragmentPath=/etc/systemd/system/kuzai-agents.service
+=== SNAPSHOTS EXISTANTS ===
+github-ci-status.json | root:root | 644 | 1484 bytes
+gogit-monitor.json | root:root | 644 | 358 bytes
+kuzai-train-status.json | root:root | 644 | 828 bytes
+mini-kuzai-v86.json | root:root | 644 | 324 bytes
+public-audit.json | root:root | 644 | 128 bytes
+scientific-history.json | root:root | 644 | 5177 bytes
+=== PERMISSIONS RUNTIME ===
+drwxr-xr-x 755 root:root /opt/kuzai-agents
+drwxr-xr-x 755 root:root /opt/kuzai-agents/core
+drwxr-xr-x 755 root:root /opt/kuzai-agents/tools
+=== INTEGRITE DES SOURCES ===
+1857da7e23d5a1d12955e221c122699e736bdc040d46d3d461f4071501a0dbc2  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/agent_engine.py
+RUNTIME_MATCH=core/agent_engine.py
+bcc530feeaf375879f444d8b2d9ab6d2dc2f080376b2ec08e00507198d827711  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/agent_stream.py
+RUNTIME_MATCH=core/agent_stream.py
+60609c00d853234d9339c4df88b7ca32a8e4bc5ac3ec48e28b6e8b31db9b44e6  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/agent_telemetry.py
+RUNTIME_MATCH=core/agent_telemetry.py
+3ae4c71aa8d60baa1fb7a0c21adcb95b9cdf3d9c984bad5fa6e464efbb977b93  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/agent_runtime_daemon.py
+RUNTIME_MATCH=tools/agent_runtime_daemon.py
+=== INTERFACES COLLECTEURS ===
+FILE=core/agent_engine.py
+FUNCTION=checked_profile(allowed_tools) LINE=98
+FUNCTION=read_snapshot(path, validator) LINE=124
+FUNCTION=read_scientific_history() LINE=160
+FUNCTION=read_train_status() LINE=184
+FUNCTION=tool_schema(name) LINE=294
+FUNCTION=dispatch(name, raw, allowed_tools=TOOL_NAMES) LINE=332
+CLASS=AgentEngine
+METHOD=__init__(self, telemetry, transport=request, batch_id=None, allowed_tools=TOOL_NAMES) LINE=406
+METHOD=run(self, agent_id, instruction, prompt) LINE=412
+FILE=core/agent_stream.py
+FUNCTION=stream_request(messages, tool_names=TOOL_NAMES, tool_choice=None) LINE=88
+FILE=core/agent_telemetry.py
+CLASS=Telemetry
+METHOD=__init__(self, path) LINE=50
+METHOD=__enter__(self) LINE=74
+METHOD=__exit__(self, *exc) LINE=77
+METHOD=start_task(self, agent_id, batch_id=None) LINE=80
+METHOD=finish_task(self, task, success) LINE=91
+METHOD=record_request(self, request_id, task, turn, started_ms, elapsed_ms, cpu_ms, success, usage=None, timing=None, finish=None, stream=None) LINE=96
+METHOD=record_tool(self, request_id, name, started_ms, elapsed_ms, accepted) LINE=114
+METHOD=record_system_sample(self, collection_id, sample) LINE=121
+FILE=tools/agent_runtime_daemon.py
+FUNCTION=scientific_audit() LINE=107
+FUNCTION=train_status_audit() LINE=125
+FUNCTION=authorize(peer_uid, command) LINE=391
+FUNCTION=main() LINE=394
+FILE=tools/export_scientific_history.py
+FUNCTION=publish(data, dest) LINE=61
+FUNCTION=main() LINE=86
+AST_INVENTORY=PASS
+=== TESTS DISPONIBLES ===
+test_agent_engine.py
+test_agent_orchestration.py
+test_agent_stream.py
+test_ci_status_runtime.py
+test_cross_profile_runtime.py
+test_dev_flow_extensa_runtime.py
+test_final_runtime_binding.py
+test_gogit_runtime.py
+test_kuzai_train_status.py
+test_runtime_maintenance.py
+test_runtime_security.py
+test_scientific_audit_execution.py
+test_scientific_export.py
+test_scientific_monitor.py
+test_scientific_projection.py
+test_scientific_runtime.py
+test_start_runtime_binding.py
+test_train_status_route.py
+test_training_live.py
+test_training_live_runtime.py
+=== RESULTATS V87 ===
 synthetic-result.json: OK
-PREFLIGHT=PASS
-=== COLLECTE ET ANALYSE REELLE ===
-SOURCE_SCHEMA=PASS
-SOURCE_SHA256=PASS
-SYNTHETIC_SCOPE=PASS
-LIVE_INFERENCE_HTTP=PASS
-LIVE_INFERENCE_SECONDS=1.456
-MODEL_JSON_FORMAT=PASS
-EXPECTED_GPU_FREE_MIB=7705
-FIELD_GPU_FREE_MIB=PASS
-EXPECTED_OPTIMIZATION_DELTA_MIB=808
-FIELD_OPTIMIZATION_DELTA_MIB=PASS
-EXPECTED_BUDGET_WITH_GUARD_MIB=1064
-FIELD_BUDGET_WITH_GUARD_MIB=PASS
-EXPECTED_REMAINING_MARGIN_MIB=6641
-FIELD_REMAINING_MARGIN_MIB=PASS
-EXPECTED_SYNTHETIC_OPTIMIZER_STEPS=2
-FIELD_SYNTHETIC_OPTIMIZER_STEPS=PASS
-NUMERICAL_VALIDATION=PASS
-MODEL_ID_UNCHANGED=PASS
-SOURCE_INTEGRITY_AFTER_INFERENCE=PASS
-LIVE_V87_RESULT_ANALYSIS=PASS
+drwx------ 700 root:root /root/v87-c-004-V7rVIfte
+-rw-r--r-- 644 root:root /root/v87-c-004-V7rVIfte/synthetic-result.json
+-rw-r--r-- 644 root:root /root/v87-c-004-V7rVIfte/synthetic-result.sha256
 === CONTROLES FINAUX ===
-synthetic-result.json: OK
+RUNTIME_SOURCE_INTEGRITY=PASS
+COLLECTOR_PREFLIGHT=PASS
 AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
-RESULT_INTEGRITY=PASS
-LIVE_AGENT_RECOVERY_QUALIFIED=1
-LIVE_V87_RESULT_ANALYSIS_QUALIFIED=1
+EXTENSA_API=PASS
 V87_NATIVE_COLLECTION_QUALIFIED=0
-LIVE_DEFERRED_EXECUTION_QUALIFIED=0
-SEQUENTIAL_EXECUTION_QUALIFIED=0
 CONFIG_MODIFIED=0
+DATABASE_MODIFIED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03
+NEXT_ACTION=V87-C-004B-03B
