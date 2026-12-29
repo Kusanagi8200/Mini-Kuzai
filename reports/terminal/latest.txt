@@ -1,13 +1,30 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:31:04Z
-SOURCE_COMMIT=eec09f0ae98b4a2b9a6e490933bb852c027a1386
+TIMESTAMP_UTC=2026-12-29T20:32:45Z
+SOURCE_COMMIT=df3fb0989cec24c20d2bae1a00d7a01eaab41648
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03D-02
-=== PREFLIGHT ===
-PREFLIGHT=PASS
+STEP_ID=V87-C-004B-03D-03
+=== PREFLIGHT GIT ===
+EXPECTED_FILES=12
+WORKTREE_SCOPE=PASS
+REMOTE_SYNC=PASS
+=== INTEGRITE DES SOURCES ===
+core/agent_engine.py: OK
+core/agent_telemetry.py: OK
+core/v87_result.py: OK
+tools/agent_runtime_daemon.py: OK
+tools/export_v87_result.py: OK
+tools/v87_runtime_migration.py: OK
+tools/public-audits/cross_profile_runtime.py: OK
+tests/test_v87_daemon.py: OK
+tests/test_v87_engine.py: OK
+tests/test_v87_export.py: OK
+tests/test_v87_result.py: OK
+tests/test_v87_runtime_migration.py: OK
+QUALIFIED_SOURCE_INTEGRITY=PASS
+=== SERVICES ===
 === SAUVEGARDE ===
 core/agent_engine.py: OK
 core/agent_stream.py: OK
@@ -24,12 +41,36 @@ tools/export_v87_result.py: OK
 tools/install_agent_runtime.py: OK
 tools/public-audits/cross_profile_runtime.py: OK
 tools/runtime_maintenance.py: OK
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T203056Z-V87-C-004B-03D-02-LT4RHU
+./core/agent_engine.py: OK
+./core/agent_telemetry.py: OK
+./core/v87_result.py: OK
+./original-head.txt: OK
+./tests/test_v87_daemon.py: OK
+./tests/test_v87_engine.py: OK
+./tests/test_v87_export.py: OK
+./tests/test_v87_result.py: OK
+./tests/test_v87_runtime_migration.py: OK
+./tools/agent_runtime_daemon.py: OK
+./tools/export_v87_result.py: OK
+./tools/public-audits/cross_profile_runtime.py: OK
+./tools/v87_runtime_migration.py: OK
+./tracked-changes.patch: OK
+./worktree-status.txt: OK
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T203238Z-V87-C-004B-03D-03-YUeXbw
 BACKUP_INTEGRITY=PASS
-=== CREATION DES MODULES ===
-CREATED=tools/v87_runtime_migration.py
-CREATED=tests/test_v87_runtime_migration.py
-PYTHON_SYNTAX=PASS
+=== VALIDATION PYTHON ===
+PYTHON_SYNTAX=core/agent_engine.py:PASS
+PYTHON_SYNTAX=core/agent_telemetry.py:PASS
+PYTHON_SYNTAX=core/v87_result.py:PASS
+PYTHON_SYNTAX=tools/agent_runtime_daemon.py:PASS
+PYTHON_SYNTAX=tools/export_v87_result.py:PASS
+PYTHON_SYNTAX=tools/v87_runtime_migration.py:PASS
+PYTHON_SYNTAX=tools/public-audits/cross_profile_runtime.py:PASS
+PYTHON_SYNTAX=tests/test_v87_daemon.py:PASS
+PYTHON_SYNTAX=tests/test_v87_engine.py:PASS
+PYTHON_SYNTAX=tests/test_v87_export.py:PASS
+PYTHON_SYNTAX=tests/test_v87_result.py:PASS
+PYTHON_SYNTAX=tests/test_v87_runtime_migration.py:PASS
 === TESTS V87 ===
 test_missing_snapshot (test_v87_daemon.V87DaemonTests.test_missing_snapshot) ... ok
 test_root_only (test_v87_daemon.V87DaemonTests.test_root_only) ... ok
@@ -95,25 +136,10 @@ test_success_and_restore (test_v87_runtime_migration.MigrationTests.test_success
 test_tampered_backup (test_v87_runtime_migration.MigrationTests.test_tampered_backup) ... ok
 
 ----------------------------------------------------------------------
-Ran 62 tests in 2.184s
+Ran 62 tests in 2.333s
 
 OK
-V87_MIGRATION_UNIT_TESTS=PASS
-=== QUALIFICATION AVEC LES FICHIERS REELS ===
-ISOLATED_RUNTIME_IMPORT=PASS
-ISOLATED_SNAPSHOT_READ=PASS
-REAL_RUNTIME_BACKUP=PASS
-REAL_RUNTIME_MIGRATION=PASS
-REAL_RUNTIME_ROLLBACK=PASS
-ROLLBACK_FAILURE_POSITION=1:PASS
-ROLLBACK_FAILURE_POSITION=2:PASS
-ROLLBACK_FAILURE_POSITION=3:PASS
-ROLLBACK_FAILURE_POSITION=4:PASS
-ROLLBACK_FAILURE_POSITION=5:PASS
-ROLLBACK_FAILURE_POSITION=6:PASS
-ROLLBACK_FAILURE_POSITION=7:PASS
-ROLLBACK_FAILURE_POSITIONS=7
-REAL_RUNTIME_FAILURE_RECOVERY=PASS
+V87_TESTS=PASS
 === NON-REGRESSION ===
 test_repeated_id_fails (test_agent_engine.EngineTests.test_repeated_id_fails) ... ok
 test_strict_dispatch (test_agent_engine.EngineTests.test_strict_dispatch) ... ok
@@ -123,7 +149,7 @@ test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
 test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.506s
+Ran 6 tests in 0.500s
 
 OK
 test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
@@ -138,7 +164,7 @@ test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_too
 test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.947s
+Ran 10 tests in 0.968s
 
 OK
 test_cpu_delta (test_agent_stream.StreamingTests.test_cpu_delta) ... ok
@@ -149,7 +175,7 @@ test_multiple_tool_indexes_rejected (test_agent_stream.StreamingTests.test_multi
 test_old_schema_requires_review (test_agent_stream.StreamingTests.test_old_schema_requires_review) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.128s
+Ran 6 tests in 0.125s
 
 OK
 test_actual_sqlite_to_exact_batch (test_cross_profile_runtime.CrossProfileRuntimeTest.test_actual_sqlite_to_exact_batch) ... ok
@@ -160,7 +186,7 @@ test_rollback_refuses_running_tasks (test_cross_profile_runtime.CrossProfileRunt
 test_wrong_host_does_not_contact_services (test_cross_profile_runtime.CrossProfileRuntimeTest.test_wrong_host_does_not_contact_services) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.335s
+Ran 6 tests in 0.361s
 
 OK
 test_profile (test_scientific_runtime.ScientificRuntimeTest.test_profile) ... ok
@@ -190,7 +216,7 @@ test_count_actual_tool_payload_and_persist_identity (test_ci_status_runtime.Runt
 test_unavailable_never_calls_model (test_ci_status_runtime.RuntimeAuditTest.test_unavailable_never_calls_model) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.118s
+Ran 5 tests in 0.121s
 
 OK
 test_atomic_export (test_gogit_runtime.GogitRuntimeTest.test_atomic_export) ... ok
@@ -208,7 +234,7 @@ test_reader_digest_permissions_and_symlinks (test_kuzai_train_status.TrainStatus
 test_untrusted_or_live_snapshot_denied (test_kuzai_train_status.TrainStatusTests.test_untrusted_or_live_snapshot_denied) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.227s
+Ran 6 tests in 0.216s
 
 OK
 test_historical (test_training_live_runtime.TrainingLiveRuntimeTests.test_historical) ... ok
@@ -219,7 +245,7 @@ test_unknown (test_training_live_runtime.TrainingLiveRuntimeTests.test_unknown) 
 test_wrong_answer (test_training_live_runtime.TrainingLiveRuntimeTests.test_wrong_answer) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.438s
+Ran 6 tests in 0.458s
 
 OK
 test_canary_bind_conflict (test_runtime_security.RuntimeSecurityTests.test_canary_bind_conflict) ... ok
@@ -233,46 +259,75 @@ Ran 5 tests in 0.033s
 
 OK
 REGRESSION_TESTS=PASS
-=== CONTROLES FINAUX ===
-core/agent_engine.py: OK
-core/agent_stream.py: OK
-core/agent_telemetry.py: OK
-core/v87_result.py: OK
-tests/test_runtime_security.py: OK
-tests/test_v87_daemon.py: OK
-tests/test_v87_engine.py: OK
-tests/test_v87_export.py: OK
-tests/test_v87_result.py: OK
-tools/agent_runtime_daemon.py: OK
-tools/cross_profile_deploy.py: OK
-tools/export_v87_result.py: OK
-tools/install_agent_runtime.py: OK
-tools/public-audits/cross_profile_runtime.py: OK
-tools/runtime_maintenance.py: OK
+=== VERIFICATION DU RUNTIME ===
 core/agent_engine.py: OK
 core/agent_telemetry.py: OK
 core/agent_stream.py: OK
 tools/agent_runtime_daemon.py: OK
 synthetic-result.json: OK
-## main...origin/main
- M core/agent_engine.py
- M core/agent_telemetry.py
- M tools/agent_runtime_daemon.py
- M tools/public-audits/cross_profile_runtime.py
-?? core/v87_result.py
-?? tests/test_v87_daemon.py
-?? tests/test_v87_engine.py
-?? tests/test_v87_export.py
-?? tests/test_v87_result.py
-?? tests/test_v87_runtime_migration.py
-?? tools/export_v87_result.py
-?? tools/v87_runtime_migration.py
-34353ec22a5e819ff67ee857b43c9dd8ccd5256cdcfac5392e04c20b1eda07ae  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/v87_runtime_migration.py
-1b65a430ccf8392ebbcf38d44af8103c83f28da047f464207349dda109ea4ef5  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_runtime_migration.py
 RUNTIME_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
-EXTENSA_API=PASS
+=== PREPARATION GIT ===
+./core/agent_engine.py: OK
+./core/agent_telemetry.py: OK
+./core/v87_result.py: OK
+./original-head.txt: OK
+./tests/test_v87_daemon.py: OK
+./tests/test_v87_engine.py: OK
+./tests/test_v87_export.py: OK
+./tests/test_v87_result.py: OK
+./tests/test_v87_runtime_migration.py: OK
+./tools/agent_runtime_daemon.py: OK
+./tools/export_v87_result.py: OK
+./tools/public-audits/cross_profile_runtime.py: OK
+./tools/v87_runtime_migration.py: OK
+./tracked-changes.patch: OK
+./worktree-status.txt: OK
+=== STAGED FILES ===
+M	core/agent_engine.py
+M	core/agent_telemetry.py
+A	core/v87_result.py
+A	tests/test_v87_daemon.py
+A	tests/test_v87_engine.py
+A	tests/test_v87_export.py
+A	tests/test_v87_result.py
+A	tests/test_v87_runtime_migration.py
+M	tools/agent_runtime_daemon.py
+A	tools/export_v87_result.py
+M	tools/public-audits/cross_profile_runtime.py
+A	tools/v87_runtime_migration.py
+ core/agent_engine.py                         |  31 +++
+ core/agent_telemetry.py                      |   2 +-
+ core/v87_result.py                           | 187 ++++++++++++++
+ tests/test_v87_daemon.py                     | 177 +++++++++++++
+ tests/test_v87_engine.py                     | 212 ++++++++++++++++
+ tests/test_v87_export.py                     | 169 +++++++++++++
+ tests/test_v87_result.py                     | 198 +++++++++++++++
+ tests/test_v87_runtime_migration.py          | 201 +++++++++++++++
+ tools/agent_runtime_daemon.py                | 109 +++++++-
+ tools/export_v87_result.py                   | 214 ++++++++++++++++
+ tools/public-audits/cross_profile_runtime.py |   5 +-
+ tools/v87_runtime_migration.py               | 364 +++++++++++++++++++++++++++
+ 12 files changed, 1865 insertions(+), 4 deletions(-)
+=== GIT STATUS ===
+## main...origin/main
+M  core/agent_engine.py
+M  core/agent_telemetry.py
+A  core/v87_result.py
+A  tests/test_v87_daemon.py
+A  tests/test_v87_engine.py
+A  tests/test_v87_export.py
+A  tests/test_v87_result.py
+A  tests/test_v87_runtime_migration.py
+M  tools/agent_runtime_daemon.py
+A  tools/export_v87_result.py
+M  tools/public-audits/cross_profile_runtime.py
+A  tools/v87_runtime_migration.py
+STAGED_FILES=12
+STAGED_SCOPE=PASS
+STAGED_DIFF_CHECK=PASS
+COMMIT_READY=1
 MIGRATION_ISOLATED_QUALIFIED=1
 ROLLBACK_ISOLATED_QUALIFIED=1
 V87_NATIVE_COLLECTION_QUALIFIED=0
@@ -287,4 +342,4 @@ TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03D-03
+NEXT_ACTION=V87-C-004B-03D-04-COMMIT
