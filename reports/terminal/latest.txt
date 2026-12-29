@@ -1,11 +1,11 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:15:49Z
-SOURCE_COMMIT=610ae47f28cc75f8f90ac2f3b5c36dd90b322c8a
+TIMESTAMP_UTC=2026-12-29T20:17:38Z
+SOURCE_COMMIT=4acd4cb0e5f1628d1fcfdc8751e2cc1117037462
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03C-02-R1
+STEP_ID=V87-C-004B-03C-02-R2
 === PREFLIGHT ===
 core/agent_engine.py: OK
 core/agent_stream.py: OK
@@ -15,17 +15,44 @@ tests/test_v87_export.py: OK
 tests/test_v87_result.py: OK
 tools/agent_runtime_daemon.py: OK
 tools/export_v87_result.py: OK
-PREFLIGHT=PASS
-=== SAUVEGARDE ===
 tests/test_v87_engine.py: OK
 core/agent_engine.py: OK
 core/agent_telemetry.py: OK
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T201546Z-V87-C-004B-03C-02-R1-cx19Qv
+PREFLIGHT=PASS
+=== SAUVEGARDE ===
+core/agent_engine.py: OK
+core/agent_telemetry.py: OK
+core/v87_result.py: OK
+tests/test_v87_engine.py: OK
+tests/test_v87_export.py: OK
+tests/test_v87_result.py: OK
+tools/export_v87_result.py: OK
+tools/public-audits/cross_profile_runtime.py: OK
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T201733Z-V87-C-004B-03C-02-R2-J3w5Xz
 BACKUP_INTEGRITY=PASS
-=== CORRECTION CIBLEE ===
-CHECKSUM_NEWLINE_CORRECTED=PASS
+=== CORRECTION DU CONTRAT ===
+PROFILE_CONTRACT_UPDATED=PASS
+EXPECTED_PROFILES=10
+EXPECTED_DENIALS=19
 PYTHON_SYNTAX=PASS
-TARGETED_CORRECTION=PASS
+=== CONTROLE TRANSVERSAL ===
+test_actual_sqlite_to_exact_batch (test_cross_profile_runtime.CrossProfileRuntimeTest.test_actual_sqlite_to_exact_batch) ... ok
+test_backup_manifest_and_atomic_copy (test_cross_profile_runtime.CrossProfileRuntimeTest.test_backup_manifest_and_atomic_copy) ... ok
+test_exact_contract (test_cross_profile_runtime.CrossProfileRuntimeTest.test_exact_contract) ... ok
+test_response_fail_closed (test_cross_profile_runtime.CrossProfileRuntimeTest.test_response_fail_closed) ... ok
+test_rollback_refuses_running_tasks (test_cross_profile_runtime.CrossProfileRuntimeTest.test_rollback_refuses_running_tasks) ... ok
+test_wrong_host_does_not_contact_services (test_cross_profile_runtime.CrossProfileRuntimeTest.test_wrong_host_does_not_contact_services) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.361s
+
+OK
+CROSS_PROFILE_CONTRACT=PASS
+=== VERIFICATION INDEPENDANTE DES REFUS ===
+PROFILE_COUNT=10
+DENIED_COMBINATIONS=19
+V87_KUZ_MINI_EXCLUSIVE=PASS
+INDEPENDENT_PROFILE_DENIAL=PASS
 === TESTS V87 ===
 test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected) ... ok
 test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot) ... ok
@@ -73,7 +100,7 @@ test_valid (test_v87_result.ValidationTests.test_valid) ... ok
 test_wrong_step (test_v87_result.ValidationTests.test_wrong_step) ... ok
 
 ----------------------------------------------------------------------
-Ran 44 tests in 0.388s
+Ran 44 tests in 0.400s
 
 OK
 V87_ENGINE_TESTS=PASS
@@ -86,7 +113,7 @@ test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
 test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.498s
+Ran 6 tests in 0.628s
 
 OK
 test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
@@ -101,7 +128,7 @@ test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_too
 test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.789s
+Ran 10 tests in 0.839s
 
 OK
 test_cpu_delta (test_agent_stream.StreamingTests.test_cpu_delta) ... ok
@@ -112,25 +139,149 @@ test_multiple_tool_indexes_rejected (test_agent_stream.StreamingTests.test_multi
 test_old_schema_requires_review (test_agent_stream.StreamingTests.test_old_schema_requires_review) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.146s
+Ran 6 tests in 0.114s
 
 OK
-test_actual_sqlite_to_exact_batch (test_cross_profile_runtime.CrossProfileRuntimeTest.test_actual_sqlite_to_exact_batch) ... ok
-test_backup_manifest_and_atomic_copy (test_cross_profile_runtime.CrossProfileRuntimeTest.test_backup_manifest_and_atomic_copy) ... ok
-test_exact_contract (test_cross_profile_runtime.CrossProfileRuntimeTest.test_exact_contract) ... FAIL
-test_response_fail_closed (test_cross_profile_runtime.CrossProfileRuntimeTest.test_response_fail_closed) ... ok
-test_rollback_refuses_running_tasks (test_cross_profile_runtime.CrossProfileRuntimeTest.test_rollback_refuses_running_tasks) ... ok
-test_wrong_host_does_not_contact_services (test_cross_profile_runtime.CrossProfileRuntimeTest.test_wrong_host_does_not_contact_services) ... ok
-
-======================================================================
-FAIL: test_exact_contract (test_cross_profile_runtime.CrossProfileRuntimeTest.test_exact_contract)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_cross_profile_runtime.py", line 26, in test_exact_contract
-    self.assertTrue(a.denied_profiles())
-AssertionError: False is not true
+test_profile (test_scientific_runtime.ScientificRuntimeTest.test_profile) ... ok
+test_tamper (test_scientific_runtime.ScientificRuntimeTest.test_tamper) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.376s
+Ran 2 tests in 0.001s
 
-FAILED (failures=1)
+OK
+test_bad_source (test_scientific_export.ScientificExportTests.test_bad_source) ... ok
+test_publication (test_scientific_export.ScientificExportTests.test_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK
+test_main (test_scientific_audit_execution.ScientificAuditExecutionTest.test_main) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+OK
+test_isolated_profile_and_empty_schema (test_ci_status_runtime.CIStatusProfileTest.test_isolated_profile_and_empty_schema) ... ok
+test_parent_symlink_and_writable_directory (test_ci_status_runtime.CIStatusProfileTest.test_parent_symlink_and_writable_directory) ... ok
+test_strict_files_and_freshness (test_ci_status_runtime.CIStatusProfileTest.test_strict_files_and_freshness) ... ok
+test_count_actual_tool_payload_and_persist_identity (test_ci_status_runtime.RuntimeAuditTest.test_count_actual_tool_payload_and_persist_identity) ... ok
+test_unavailable_never_calls_model (test_ci_status_runtime.RuntimeAuditTest.test_unavailable_never_calls_model) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.117s
+
+OK
+test_atomic_export (test_gogit_runtime.GogitRuntimeTest.test_atomic_export) ... ok
+test_profile (test_gogit_runtime.GogitRuntimeTest.test_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+OK
+test_evidence_tamper (test_kuzai_train_status.TrainStatusTests.test_evidence_tamper) ... ok
+test_isolated_profile (test_kuzai_train_status.TrainStatusTests.test_isolated_profile) ... ok
+test_monitor_sqlite_php_renderer_boundary (test_kuzai_train_status.TrainStatusTests.test_monitor_sqlite_php_renderer_boundary) ... ok
+test_pinned_public_evidence (test_kuzai_train_status.TrainStatusTests.test_pinned_public_evidence) ... ok
+test_reader_digest_permissions_and_symlinks (test_kuzai_train_status.TrainStatusTests.test_reader_digest_permissions_and_symlinks) ... ok
+test_untrusted_or_live_snapshot_denied (test_kuzai_train_status.TrainStatusTests.test_untrusted_or_live_snapshot_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.202s
+
+OK
+test_historical (test_training_live_runtime.TrainingLiveRuntimeTests.test_historical) ... ok
+test_root_only (test_training_live_runtime.TrainingLiveRuntimeTests.test_root_only) ... ok
+test_synthetic_live (test_training_live_runtime.TrainingLiveRuntimeTests.test_synthetic_live) ... ok
+test_unavailable (test_training_live_runtime.TrainingLiveRuntimeTests.test_unavailable) ... ok
+test_unknown (test_training_live_runtime.TrainingLiveRuntimeTests.test_unknown) ... ok
+test_wrong_answer (test_training_live_runtime.TrainingLiveRuntimeTests.test_wrong_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.380s
+
+OK
+test_canary_bind_conflict (test_runtime_security.RuntimeSecurityTests.test_canary_bind_conflict) ... ok
+test_canary_rebind (test_runtime_security.RuntimeSecurityTests.test_canary_rebind) ... ok
+test_control_allowlist (test_runtime_security.RuntimeSecurityTests.test_control_allowlist) ... ok
+test_deploy_allowlist (test_runtime_security.RuntimeSecurityTests.test_deploy_allowlist) ... ok
+test_unit_restrictions (test_runtime_security.RuntimeSecurityTests.test_unit_restrictions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.033s
+
+OK
+REGRESSION_TESTS=PASS
+=== VALIDATION DU DISPATCH REEL ===
+EXPORT_STATUS=PUBLISHED
+SCHEMA=mini-kuzai-v87-synthetic-001
+SYNTHETIC_SCOPE=PASS
+SNAPSHOT_INTEGRITY=PASS
+REAL_SNAPSHOT_DISPATCH=PASS
+V87_PROFILE_ISOLATION=PASS
+=== CONTROLES FINAUX ===
+core/agent_engine.py: OK
+core/agent_telemetry.py: OK
+core/v87_result.py: OK
+tests/test_v87_engine.py: OK
+tests/test_v87_export.py: OK
+tests/test_v87_result.py: OK
+tools/export_v87_result.py: OK
+tools/public-audits/cross_profile_runtime.py: OK
+synthetic-result.json: OK
+=== VALIDATION GIT ===
+diff --git a/tools/public-audits/cross_profile_runtime.py b/tools/public-audits/cross_profile_runtime.py
+index efa320f..acbace6 100644
+--- a/tools/public-audits/cross_profile_runtime.py
++++ b/tools/public-audits/cross_profile_runtime.py
+@@ -93,7 +93,8 @@ def denied_profiles():
+         e.AUDIT_TOOLS:{"KUZ-AUDIT"},e.MINI_TOOLS:{"KUZ-MINI"},e.GOGIT_TOOLS:{"KUZ-AUDIT"},
+         e.SCIENCE_TOOLS:{"KUZ-MINI"},e.CI_STATUS_TOOLS:{"KUZ-CI"},
+         e.TRAIN_STATUS_TOOLS:{"KUZ-MINI"},
+-        e.TRAIN_LIVE_TOOLS:{"KUZ-MINI"}}
++        e.TRAIN_LIVE_TOOLS:{"KUZ-MINI"},
++        e.V87_TOOLS:{"KUZ-MINI"}}
+     if e.PROFILE_AGENTS!=allowed:
+         return False
+     denied=0
+@@ -104,7 +105,7 @@ def denied_profiles():
+                 return False
+             except ValueError:
+                 denied+=1
+-    return denied==17
++    return denied==19
+
+ def snapshots():
+     return (e.read_public_audit()==public_expected() and e.read_mini_kuzai()==mini_expected()
+## main...origin/main
+ M core/agent_engine.py
+ M core/agent_telemetry.py
+ M tools/public-audits/cross_profile_runtime.py
+?? core/v87_result.py
+?? tests/test_v87_engine.py
+?? tests/test_v87_export.py
+?? tests/test_v87_result.py
+?? tools/export_v87_result.py
+75407b32b54670df3b10285604c909c64302af57ea4183b47d2a883c8e005567  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/agent_engine.py
+0d982776c22dcb6690f6830df03711e232774c91558e8af5ff42b02265049f3d  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/core/agent_telemetry.py
+b8ef6267445dd1d72f5e545983db6a37c41ad744b6a5eea39724b27c701ebcac  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/public-audits/cross_profile_runtime.py
+542d952c5605246d7cc732053987f34f4a5926f45f58f1c54798a8eadcd85c86  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_engine.py
+EXPECTED_WORKTREE=PASS
+RUNTIME_UNCHANGED=PASS
+AGENTS_PID_UNCHANGED=PASS
+EXTENSA_PID_UNCHANGED=PASS
+EXTENSA_API=PASS
+CROSS_PROFILE_CONTRACT=PASS
+ENGINE_INTEGRATION_ISOLATED=PASS
+V87_NATIVE_COLLECTION_QUALIFIED=0
+RUNTIME_DEPLOYED=0
+SOURCE_COMMITTED=0
+SOURCE_PUSHED=0
+CONFIG_MODIFIED=0
+DATABASE_MODIFIED=0
+SERVICE_RESTARTED=0
+TRAINING_STARTED=0
+DATASET_ACCESSED=0
+BLIND_ACCESS=0
+STEP_STATUS=PASS
+NEXT_ACTION=V87-C-004B-03C-03
