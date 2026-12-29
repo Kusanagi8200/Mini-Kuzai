@@ -1,140 +1,42 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:38:00Z
-SOURCE_COMMIT=906922e9d520953707ec235826fe840cd766a24e
+TIMESTAMP_UTC=2026-12-29T19:39:09Z
+SOURCE_COMMIT=6e5ff0781fb90e21ddad0978398789d1c46a0edf
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-001-PREFLIGHT
-=== GIT ===
-## main...origin/main
-906922e9d520953707ec235826fe840cd766a24e
-906922e GOGIT-LITE: terminal results
-7c606cc GOGIT-LITE: terminal results
-ce76673 GOGIT-LITE: terminal results
-f43f74c GOGIT-LITE: terminal results
-7e34414 GOGIT-LITE: terminal results
-3422f6a GOGIT-LITE: terminal results
-36fa3aa GOGIT-LITE: terminal results
-77430df GOGIT-LITE: terminal results
+STEP_ID=V87-C-001-DOC
 REMOTE_SYNC=PASS
-=== DOCUMENTATION V87 ===
-.github/workflows/ci-v87-comparison-contract.yml
-.github/workflows/ci-v87-gpu-budget-probe.yml
-README.md
-automation/dev-flow/receipts/V87-start.json
-automation/dev-flow/requests/V87-start.json
-docs/discussions/steps/V87-start.md
-phases/MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-FROZEN-001.md
-phases/MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-PROPOSAL-001.md
-tests/test_v87_comparison_contract_001.py
-tests/test_v87_gpu_budget_probe_001.py
-tools/v87_comparison_contract.py
-tools/v87_gpu_budget_probe.py
-=== ORCHESTRATION EXISTANTE ===
-tools/phase03_v59_training_protocol_preflight.py
-tools/phase03_v61_boundary_objective_preflight.py
-tools/phase03_v62_margin_objective_preflight.py
-tools/public-audits/phase03_v59_training_protocol_preflight.py
-tools/public-audits/phase03_v61_boundary_objective_preflight.py
-tools/public-audits/phase03_v62_margin_objective_preflight.py
-tools/public-audits/phase03_v63_diagnostic_preflight.py
-tools/public-audits/phase03_v63_diagnostic_preflight_002.py
-tools/public-audits/phase03_v64_runtime_trace_001.py
-tools/public-audits/phase03_v75_cpu_preflight_001.py
-tools/public-audits/phase03_v75_final_preflight_001.py
-tools/public-audits/phase03_v76_cpu_preflight_001.py
-tools/public-audits/phase03_v77_cpu_preflight_001.py
-tools/public-audits/phase03_v78_cpu_preflight_001.py
-tools/public-audits/phase03_v79_cpu_preflight_001.py
-tools/public-audits/phase03_v80_cpu_preflight_001.py
-tools/public-audits/phase03_v81_v62_continuation_authorization_preflight_001.py
-tools/public-audits/phase03_v82_cpu_preflight_001.py
-tools/public-audits/phase03_v82_final_preflight_001.py
-tools/public-audits/phase03_v83_cpu_preflight_001.py
-tools/public-audits/phase03_v83_final_preflight_001.py
-tools/public-audits/phase03_v84_approved_readonly_preflight_001.py
-tools/run_v59_training_protocol_preflight_job.py
-tools/run_v61_boundary_objective_preflight_job.py
-tools/run_v63_diagnostic_preflight_002_job.py
-tools/run_v63_diagnostic_preflight_job.py
-tools/run_v64_runtime_trace_001_job.py
-tools/run_v78_cpu_preflight_gogit_loop.py
-tools/run_v79_cpu_preflight_gogit_loop.py
-tools/v84_approved_readonly_preflight.py
-tools/v85_controlled_cpu_preflight.py
-tools/v85_design_freeze_preflight.py
-tools/v85_hosted_cpu_preflight.py
-tools/v85_transport_preflight_gogit.py
-tools/v86_controlled_cpu_preflight.py
-tools/v86_controlled_cpu_preflight_aggregate.py
-tools/v87_comparison_contract.py
-tools/v87_gpu_budget_probe.py
-=== MECANISME EXTENSA ===
-ad626f87d3ea986bfb0869633f168020d1996d4ba124b42f192e3d663f2b05cb  tools/v87_gpu_budget_probe.py
-55:def cmd(*args, timeout=30):
-57:                          timeout=timeout, check=True).stdout.strip()
-80:                         "--format=csv,noheader,nounits", timeout=10))
-84:    raw = cmd("nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader,nounits", timeout=10)
-91:    return subprocess.run(["systemctl", "is-active", "--quiet", name],
-93:                          timeout=10).returncode == 0
-97:    return int(cmd("systemctl", "show", "-p", "MainPID", "--value", name))
-103:    with opener.open("http://127.0.0.1:8087/health", timeout=4) as health:
-105:    with opener.open("http://127.0.0.1:8087/v1/models", timeout=4) as response:
-177:    group = cmd("systemctl", "show", "-p", "ControlGroup", "--value", SERVICE)
-313:        raw, _ = proc.communicate(timeout=5)
-320:    finally:
-322:            os.killpg(proc.pid, signal.SIGTERM)
-324:                proc.wait(timeout=10)
-327:                proc.wait(timeout=10)
-337:    signal.signal(signal.SIGINT, signal.SIG_IGN)
-338:    signal.signal(signal.SIGTERM, signal.SIG_IGN)
-340:        cmd("systemctl", "start", SERVICE, timeout=90)
-358:    signal.signal(signal.SIGINT, interrupt)
-359:    signal.signal(signal.SIGTERM, interrupt)
-387:        cmd("systemctl", "stop", SERVICE, timeout=60)
-404:    finally:
-=== CONFIGURATION EXTENSA ORIGINALE ===
-api_execution.py: OK
-kuz-tensa.service: OK
-EXTENSA_ORIGINAL_CONFIG=PASS
-=== SERVICES ET TIMERS ===
-kuz-tensa.service=ACTIVE
-kuzai-agents.service=ACTIVE
-kuzai-monitor-export.timer=ACTIVE
-kuzai-train-export.timer=ACTIVE
-Restart=no
-TimeoutStartUSec=1min 30s
-TimeoutStopUSec=30s
-MainPID=186299
-Restart=on-failure
-MainPID=941
-=== API EXTENSA ===
-EXTENSA_API=PASS
-=== GPU ET MEMOIRE ===
-name, memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
-NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 7646 MiB, 61 MiB, 39
-               total        used        free      shared  buff/cache   available
-Mem:           31776       20980        8031         296        3511       10796
-Swap:           8191           0        8191
-=== VERROU SCIENTIFIQUE ===
-TRAINING_LOCK_PRESENT=0
-=== DECISION ARCHITECTURALE ===
-V87_A_GPU_COEXISTENCE=NOT_QUALIFIED
-V87_B_CPU_COEXISTENCE=ABANDONED
-V87_C_EXECUTION_MODE=SEQUENTIAL
-TARGET_TRAINING_DEVICE=CUDA
-TARGET_TRAINING_PRECISION=BF16
-TARGET_EXTENSA_MODE=STOP_TRAIN_RESTORE
-TARGET_AGENTS_MODE=DEFERRED_ANALYSIS
-=== BILAN ===
-DOCUMENTATION_MODIFIED=0
+README.md: OK
+MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-FROZEN-001.md: OK
+v87_gpu_budget_probe.py: OK
+latest.txt: OK
+BACKUP_PATH=/root/Mini-Kuzai-backups/20261229T193907Z-V87-C-001-Jwhohd
+BACKUP_INTEGRITY=PASS
+DOCUMENT_CREATED=phases/MINI-KUZAI-PHASE-03-V87-EXECUTION-ARCHITECTURE-001.md
+FROZEN_PROTOCOL_UNCHANGED=PASS
+GPU_PROBE_UNCHANGED=PASS
+DOCUMENT_SHA256=d6bfb26ca69b446cc91387086536100b028e99d30e6b5e8dc4f1a7093e1b08eb
+ ...UZAI-PHASE-03-V87-EXECUTION-ARCHITECTURE-001.md | 137 +++++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+[main 6e5ff07] docs: adopt V87 sequential CUDA execution architecture
+ 1 file changed, 137 insertions(+)
+ create mode 100644 phases/MINI-KUZAI-PHASE-03-V87-EXECUTION-ARCHITECTURE-001.md
+COMMIT=6e5ff0781fb90e21ddad0978398789d1c46a0edf
+To https://github.com/Kusanagi8200/Mini-Kuzai.git
+   4b39a8b..6e5ff07  main -> main
+REMOTE_SYNC=PASS
+## main...origin/main
+DOCUMENTATION_STATUS=PASS
+V87_A_CLOSED=1
+V87_B_CLOSED=1
+V87_C_ARCHITECTURE_DOCUMENTED=1
+SEQUENTIAL_EXECUTION_QUALIFIED=0
 CONFIG_MODIFIED=0
 SERVICE_STOPPED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
-PREFLIGHT_STATUS=PASS
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-001-DOC
+NEXT_ACTION=V87-C-002
