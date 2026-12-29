@@ -1,42 +1,75 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:39:09Z
-SOURCE_COMMIT=6e5ff0781fb90e21ddad0978398789d1c46a0edf
+TIMESTAMP_UTC=2026-12-29T19:41:27Z
+SOURCE_COMMIT=4b65f769e71c86d488a81e74c829954ccdcc787c
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-001-DOC
-REMOTE_SYNC=PASS
-README.md: OK
-MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-FROZEN-001.md: OK
-v87_gpu_budget_probe.py: OK
-latest.txt: OK
-BACKUP_PATH=/root/Mini-Kuzai-backups/20261229T193907Z-V87-C-001-Jwhohd
-BACKUP_INTEGRITY=PASS
-DOCUMENT_CREATED=phases/MINI-KUZAI-PHASE-03-V87-EXECUTION-ARCHITECTURE-001.md
-FROZEN_PROTOCOL_UNCHANGED=PASS
-GPU_PROBE_UNCHANGED=PASS
-DOCUMENT_SHA256=d6bfb26ca69b446cc91387086536100b028e99d30e6b5e8dc4f1a7093e1b08eb
- ...UZAI-PHASE-03-V87-EXECUTION-ARCHITECTURE-001.md | 137 +++++++++++++++++++++
- 1 file changed, 137 insertions(+)
-[main 6e5ff07] docs: adopt V87 sequential CUDA execution architecture
- 1 file changed, 137 insertions(+)
- create mode 100644 phases/MINI-KUZAI-PHASE-03-V87-EXECUTION-ARCHITECTURE-001.md
-COMMIT=6e5ff0781fb90e21ddad0978398789d1c46a0edf
-To https://github.com/Kusanagi8200/Mini-Kuzai.git
-   4b39a8b..6e5ff07  main -> main
-REMOTE_SYNC=PASS
-## main...origin/main
-DOCUMENTATION_STATUS=PASS
-V87_A_CLOSED=1
-V87_B_CLOSED=1
-V87_C_ARCHITECTURE_DOCUMENTED=1
-SEQUENTIAL_EXECUTION_QUALIFIED=0
+STEP_ID=V87-C-002A-LIFECYCLE
+=== PREFLIGHT ===
+api_execution.py: OK
+kuz-tensa.service: OK
+ORIGINAL_CONFIG=PASS
+INITIAL_API=PASS
+INITIAL_EXTENSA_PID=186299
+INITIAL_AGENTS_PID=941
+=== INITIAL GPU ===
+memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+8151 MiB, 7646 MiB, 61 MiB, 40
+=== TRANSIENT LIFECYCLE TEST ===
+TRANSIENT_UNIT=mini-kuzai-v87-lifecycle-1798573264
+Running as unit: mini-kuzai-v87-lifecycle-1798573264.service; invocation ID: b070744dfdef4ce5830482b96c50ef9c
+STOPPING_EXTENSA=1
+EXTENSA_STOPPED=PASS
+GPU_FREE_MIB=7705
+GPU_RELEASE=PASS
+GPU_COMPUTE_PROCESSES=0
+AGENTS_ACTIVE_DURING_STOP=PASS
+MONITOR_TIMERS_ACTIVE_DURING_STOP=PASS
+SYNTHETIC_IDLE_WINDOW_SECONDS=10
+EXTENSA_REMAINED_STOPPED=PASS
+TRANSIENT_WORKLOAD=PASS
+RESTORATION_DELEGATED_TO_SYSTEMD=1
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 11.916s
+CPU time consumed: 97ms
+Memory peak: 16.7M
+Memory swap peak: 0B
+TRANSIENT_TEST_EXIT_CODE=0
+=== RESTORATION CONTROL ===
+Result=success
+ExecMainStatus=0
+ActiveState=inactive
+=== API READINESS ===
+curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
+EXTENSA_API=PASS
+FINAL_EXTENSA_PID=243076
+FINAL_AGENTS_PID=941
+EXTENSA_RESTART_CONFIRMED=PASS
+AGENTS_PID_UNCHANGED=PASS
+MONITOR_TIMERS_ACTIVE=PASS
+ORIGINAL_CONFIG_UNCHANGED=PASS
+=== FINAL GPU ===
+memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
+8151 MiB, 7644 MiB, 63 MiB, 41
+=== FINAL MEMORY ===
+               total        used        free      shared  buff/cache   available
+Mem:           31776       20481        8528         289        3505       11294
+Swap:           8191           0        8191
 CONFIG_MODIFIED=0
-SERVICE_STOPPED=0
-SERVICE_RESTARTED=0
+SERVICE_RESTARTED=1
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
+CHECKPOINT_WRITES=0
 BLIND_ACCESS=0
+NORMAL_LIFECYCLE=PASS
+AUTOMATIC_RESTORATION=PASS
+ABRUPT_FAILURE_RECOVERY_QUALIFIED=0
+SEQUENTIAL_EXECUTION_QUALIFIED=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-002
+NEXT_ACTION=V87-C-002B-FAILURE-RECOVERY
