@@ -1,127 +1,127 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:24:06Z
-SOURCE_COMMIT=ce76673fbffb1cd2b740a001f91283cbefb72be6
+TIMESTAMP_UTC=2026-12-29T19:31:52Z
+SOURCE_COMMIT=7c606ccad594e6d67ee82e34832ccf3fe424582f
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-B-CPU-005-RECOVERY-001
-=== SERVICES ===
-kuz-tensa.service=active
-kuzai-agents.service=active
-kuzai-monitor-export.timer=active
-kuzai-train-export.timer=active
-=== PID ===
-MainPID=186299
-MainPID=941
-=== API EXTENSA ===
+STEP_ID=V87-B-CPU-005-R2
+SYNTHETIC_DATA_ONLY=1
+CPU_AFFINITY=12-15
+CPU_THREADS=4
+PRECISION=FP32
+SOURCE_PINS=PASS
+CPU=12 SIBLINGS=12 MAX_KHZ=4100000
+CPU=13 SIBLINGS=13 MAX_KHZ=4100000
+CPU=14 SIBLINGS=14 MAX_KHZ=4100000
+CPU=15 SIBLINGS=15 MAX_KHZ=4100000
+CPU_TOPOLOGY=PASS
+RAPL_AVAILABLE=1
+=== INITIAL_STATE ===
+RAM_AVAILABLE_MIB=11227
+SWAP_USED_MIB=0
+CPU_TEMP_C=48.0
+GPU_STATE=7646, 61, 40, 3.41
+
+=== PHASE_A_EXTENSA_BASELINE ===
+BASELINE_1_TPS=140.06
+BASELINE_2_TPS=163.43
+BASELINE_3_TPS=166.30
+COOLDOWN_TEMP_C=55.0
+
+=== PHASE_B_ECORES_BASELINE ===
+WORKER_AFFINITY=PASS
+WORKER_READY=1
+LIVE_CPU_TEMP_C=65.0 RAM_AVAILABLE_MIB=9803 GPU_STATE=7646, 61, 48, 3.63
+CPU_PACKAGE_POWER_W=13.55
+LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9816 GPU_STATE=7646, 61, 47, 3.65
+CPU_PACKAGE_POWER_W=14.66
+LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9796 GPU_STATE=7646, 61, 46, 3.57
+CPU_PACKAGE_POWER_W=14.65
+LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9743 GPU_STATE=7646, 61, 46, 3.55
+CPU_PACKAGE_POWER_W=14.62
+LIVE_CPU_TEMP_C=65.0 RAM_AVAILABLE_MIB=9690 GPU_STATE=7646, 61, 45, 3.56
+CPU_PACKAGE_POWER_W=14.79
+LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9708 GPU_STATE=7646, 61, 45, 3.57
+CPU_PACKAGE_POWER_W=14.49
+LIVE_CPU_TEMP_C=60.0 RAM_AVAILABLE_MIB=9498 GPU_STATE=7646, 61, 44, 3.60
+CPU_PACKAGE_POWER_W=14.85
+LIVE_CPU_TEMP_C=56.0 RAM_AVAILABLE_MIB=9932 GPU_STATE=7646, 61, 44, 3.55
+CPU_PACKAGE_POWER_W=14.61
+LIVE_CPU_TEMP_C=63.0 RAM_AVAILABLE_MIB=10080 GPU_STATE=7646, 61, 44, 3.54
+CPU_PACKAGE_POWER_W=14.66
+LIVE_CPU_TEMP_C=58.0 RAM_AVAILABLE_MIB=10079 GPU_STATE=7646, 61, 44, 3.50
+CPU_PACKAGE_POWER_W=14.55
+LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9837 GPU_STATE=7646, 61, 43, 3.54
+CPU_PACKAGE_POWER_W=14.62
+LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9805 GPU_STATE=7646, 61, 43, 3.51
+CPU_PACKAGE_POWER_W=14.60
+LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9801 GPU_STATE=7646, 61, 43, 3.51
+CPU_PACKAGE_POWER_W=14.79
+LIVE_CPU_TEMP_C=63.0 RAM_AVAILABLE_MIB=9768 GPU_STATE=7646, 61, 43, 3.51
+CPU_PACKAGE_POWER_W=14.51
+LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9737 GPU_STATE=7646, 61, 43, 3.48
+CPU_PACKAGE_POWER_W=14.54
+LIVE_CPU_TEMP_C=60.0 RAM_AVAILABLE_MIB=9709 GPU_STATE=7646, 61, 43, 3.50
+CPU_PACKAGE_POWER_W=14.61
+LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9580 GPU_STATE=7646, 61, 43, 3.51
+CPU_PACKAGE_POWER_W=14.73
+LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9821 GPU_STATE=7646, 61, 43, 3.51
+CPU_PACKAGE_POWER_W=14.69
+LIVE_CPU_TEMP_C=62.0 RAM_AVAILABLE_MIB=9999 GPU_STATE=7646, 61, 43, 3.51
+CPU_PACKAGE_POWER_W=14.76
+LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=10073 GPU_STATE=7646, 61, 43, 3.51
+CPU_PACKAGE_POWER_W=14.55
+ITERATIONS=10/40
+ITERATIONS=20/40
+ITERATIONS=30/40
+ITERATIONS=40/40
+RESULT_JSON={"steps": 40, "seconds": 104.49101221800265, "positions_per_second": 6115.12881765262, "final_loss": 6.932369709014893, "peak_rss_mib": 1623.08984375}
+WORKER_EXIT_CODE=0
+COOLDOWN_TEMP_C=51.0
+
+=== PHASE_C_ECORES_CONCURRENT ===
+WORKER_AFFINITY=PASS
+WORKER_READY=1
+LIVE_CPU_TEMP_C=63.0 RAM_AVAILABLE_MIB=9962 GPU_STATE=7646, 61, 44, 15.04
+CPU_PACKAGE_POWER_W=18.22
+LIVE_CPU_TEMP_C=58.0 RAM_AVAILABLE_MIB=9589 GPU_STATE=7646, 61, 48, 18.74
+CPU_PACKAGE_POWER_W=26.95
+LIVE_CPU_TEMP_C=61.0 RAM_AVAILABLE_MIB=9615 GPU_STATE=7646, 61, 47, 19.33
+CPU_PACKAGE_POWER_W=25.88
+LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9609 GPU_STATE=7646, 61, 47, 16.25
+CPU_PACKAGE_POWER_W=28.09
+LIVE_CPU_TEMP_C=67.0 RAM_AVAILABLE_MIB=9672 GPU_STATE=7646, 61, 47, 11.73
+CPU_PACKAGE_POWER_W=25.96
+LIVE_CPU_TEMP_C=67.0 RAM_AVAILABLE_MIB=10024 GPU_STATE=7646, 61, 47, 11.95
+CPU_PACKAGE_POWER_W=26.89
+LIVE_CPU_TEMP_C=60.0 RAM_AVAILABLE_MIB=9518 GPU_STATE=7646, 61, 47, 17.53
+CPU_PACKAGE_POWER_W=25.63
+LIVE_CPU_TEMP_C=66.0 RAM_AVAILABLE_MIB=9750 GPU_STATE=7646, 61, 48, 13.63
+CPU_PACKAGE_POWER_W=26.65
+LIVE_CPU_TEMP_C=67.0 RAM_AVAILABLE_MIB=9718 GPU_STATE=7646, 61, 51, 24.36
+CPU_PACKAGE_POWER_W=27.31
+LIVE_CPU_TEMP_C=71.0 RAM_AVAILABLE_MIB=9775 GPU_STATE=7646, 61, 49, 19.92
+CPU_PACKAGE_POWER_W=27.08
+LIVE_CPU_TEMP_C=71.0 RAM_AVAILABLE_MIB=9992 GPU_STATE=7646, 61, 51, 25.36
+CPU_PACKAGE_POWER_W=27.80
+WORKER_EXIT_CODE=-15
+BENCHMARK_ERROR=TimeoutError:timed out
+
+=== POST_BENCHMARK_STATE ===
+SERVICE=kuz-tensa.service PID=186299 UNCHANGED=1
+SERVICE=kuzai-agents.service PID=941 UNCHANGED=1
 EXTENSA_API=PASS
-=== TEMPERATURES ===
-ucsi_source_psy_USBC000:001-isa-0000
-Adapter: ISA adapter
-in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
-curr1:         0.00 A  (max =  +0.00 A)
-
-coretemp-isa-0000
-Adapter: ISA adapter
-Package id 0:  +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 0:        +41.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 4:        +40.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 8:        +40.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 12:       +39.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 16:       +39.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 20:       +43.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 24:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 25:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 26:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 27:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 28:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 29:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 30:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-Core 31:       +45.0°C  (high = +100.0°C, crit = +100.0°C)
-
-BAT1-acpi-0
-Adapter: ACPI interface
-in0:          17.26 V
-curr1:         0.00 A
-
-ucsi_source_psy_USBC000:002-isa-0000
-Adapter: ISA adapter
-in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
-curr1:         0.00 A  (max =  +0.00 A)
-
-mt7921_phy0-pci-3e00
-Adapter: PCI adapter
-temp1:        +40.0°C
-
-nvme-pci-e100
-Adapter: PCI adapter
-Composite:    +23.9°C  (low  =  -0.1°C, high = +76.8°C)
-                       (crit = +78.8°C)
-
-acpitz_0-acpi-0
-Adapter: ACPI interface
-temp1:        +44.0°C
-
-=== GPU ===
-Tue Dec 29 20:24:06 2026
-+-----------------------------------------------------------------------------------------+
-| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
-+-----------------------------------------+------------------------+----------------------+
-| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
-|                                         |                        |               MIG M. |
-|=========================================+========================+======================|
-|   0  NVIDIA GeForce RTX 5060 ...    Off |   00000000:01:00.0 Off |                  N/A |
-| N/A   38C    P8              3W /   50W |    7646MiB /   8151MiB |      0%      Default |
-|                                         |                        |                  N/A |
-+-----------------------------------------+------------------------+----------------------+
-
-+-----------------------------------------------------------------------------------------+
-| Processes:                                                                              |
-|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
-|        ID   ID                                                               Usage      |
-|=========================================================================================|
-|    0   N/A  N/A          186314      C   ...Z-TENSA/extensa/build/extensa       7604MiB |
-+-----------------------------------------------------------------------------------------+
-=== MEMOIRE ===
-               total       utilisé      libre     partagé tamp/cache   disponible
-Mem:           31776       20558        8463         289        3493       11218
-Échange:        8191           0        8191
-=== CHARGE CPU ===
- 20:24:06 up  3:49,  2 users,  load average: 0,34, 0,92, 0,93
-=== PROCESSUS PYTHON ===
-    PID    PPID %CPU %MEM   RSS     ELAPSED COMMAND
- 186299       1  0.6  0.0 18300       33:18 python
-   1184       1  0.0  0.2 71028    03:49:37 python
-    928       1  0.0  0.0 22788    03:49:43 python3
-    941       1  0.0  0.1 35876    03:49:43 python3
-=== TOPOLOGIE CPU ===
-CPU CORE SOCKET ONLINE    MAXMHZ   MINMHZ
-  0    0      0    oui 5200,0000 400,0000
-  1    0      0    oui 5200,0000 400,0000
-  2    1      0    oui 5200,0000 400,0000
-  3    1      0    oui 5200,0000 400,0000
-  4    2      0    oui 5400,0000 400,0000
-  5    2      0    oui 5400,0000 400,0000
-  6    3      0    oui 5400,0000 400,0000
-  7    3      0    oui 5400,0000 400,0000
-  8    4      0    oui 5200,0000 400,0000
-  9    4      0    oui 5200,0000 400,0000
- 10    5      0    oui 5200,0000 400,0000
- 11    5      0    oui 5200,0000 400,0000
- 12    6      0    oui 4100,0000 400,0000
- 13    7      0    oui 4100,0000 400,0000
- 14    8      0    oui 4100,0000 400,0000
- 15    9      0    oui 4100,0000 400,0000
- 16   10      0    oui 4100,0000 400,0000
- 17   11      0    oui 4100,0000 400,0000
- 18   12      0    oui 4100,0000 400,0000
- 19   13      0    oui 4100,0000 400,0000
-=== VERROU ENTRAINEMENT ===
-TRAINING_LOCK_PRESENT=0
+CPU_TEMP_C=67.0
+GPU_STATE=7646, 61, 49, 14.79
+RAM_SWAP_MIB=(10443, 0)
 CONFIG_MODIFIED=0
 SERVICE_RESTARTED=0
-RECOVERY_INVENTORY=PASS
-STEP_STATUS=PASS
-NEXT_ACTION=V87-B-CPU-005-R2
+CHECKPOINT_LOADS=0
+CHECKPOINT_WRITES=0
+TRAINING_STARTED=0
+DATASET_ACCESSED=0
+BLIND_ACCESS=0
+CPU_COEXISTENCE_QUALIFIED=0
+STEP_STATUS=FAIL
+NEXT_ACTION=V87-B-CPU-005-R3
