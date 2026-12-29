@@ -1,12 +1,259 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T20:26:28Z
-SOURCE_COMMIT=472c8ef3b70dacf7686926e81b3879710df87253
+TIMESTAMP_UTC=2026-12-29T20:31:04Z
+SOURCE_COMMIT=eec09f0ae98b4a2b9a6e490933bb852c027a1386
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03D-01
-=== GIT ===
+STEP_ID=V87-C-004B-03D-02
+=== PREFLIGHT ===
+PREFLIGHT=PASS
+=== SAUVEGARDE ===
+core/agent_engine.py: OK
+core/agent_stream.py: OK
+core/agent_telemetry.py: OK
+core/v87_result.py: OK
+tests/test_runtime_security.py: OK
+tests/test_v87_daemon.py: OK
+tests/test_v87_engine.py: OK
+tests/test_v87_export.py: OK
+tests/test_v87_result.py: OK
+tools/agent_runtime_daemon.py: OK
+tools/cross_profile_deploy.py: OK
+tools/export_v87_result.py: OK
+tools/install_agent_runtime.py: OK
+tools/public-audits/cross_profile_runtime.py: OK
+tools/runtime_maintenance.py: OK
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261229T203056Z-V87-C-004B-03D-02-LT4RHU
+BACKUP_INTEGRITY=PASS
+=== CREATION DES MODULES ===
+CREATED=tools/v87_runtime_migration.py
+CREATED=tests/test_v87_runtime_migration.py
+PYTHON_SYNTAX=PASS
+=== TESTS V87 ===
+test_missing_snapshot (test_v87_daemon.V87DaemonTests.test_missing_snapshot) ... ok
+test_root_only (test_v87_daemon.V87DaemonTests.test_root_only) ... ok
+test_success (test_v87_daemon.V87DaemonTests.test_success) ... ok
+test_transport_failure (test_v87_daemon.V87DaemonTests.test_transport_failure) ... ok
+test_wrong_answer (test_v87_daemon.V87DaemonTests.test_wrong_answer) ... ok
+test_wrong_tool (test_v87_daemon.V87DaemonTests.test_wrong_tool) ... ok
+test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected) ... ok
+test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot) ... ok
+test_dispatch (test_v87_engine.V87EngineTests.test_dispatch) ... ok
+test_engine_and_telemetry (test_v87_engine.V87EngineTests.test_engine_and_telemetry) ... ok
+test_missing_snapshot (test_v87_engine.V87EngineTests.test_missing_snapshot) ... ok
+test_mixed_profile_rejected (test_v87_engine.V87EngineTests.test_mixed_profile_rejected) ... ok
+test_other_agent_identities_rejected (test_v87_engine.V87EngineTests.test_other_agent_identities_rejected) ... ok
+test_other_profiles_rejected (test_v87_engine.V87EngineTests.test_other_profiles_rejected) ... ok
+test_profile (test_v87_engine.V87EngineTests.test_profile) ... ok
+test_schema (test_v87_engine.V87EngineTests.test_schema) ... ok
+test_build (test_v87_export.ExportTests.test_build) ... ok
+test_destination_symlink (test_v87_export.ExportTests.test_destination_symlink) ... ok
+test_idempotence (test_v87_export.ExportTests.test_idempotence) ... ok
+test_projection_tamper (test_v87_export.ExportTests.test_projection_tamper) ... ok
+test_publication (test_v87_export.ExportTests.test_publication) ... ok
+test_replace_failure_preserves_previous (test_v87_export.ExportTests.test_replace_failure_preserves_previous) ... ok
+test_scientific_scope_rejected (test_v87_export.ExportTests.test_scientific_scope_rejected) ... ok
+test_source_corruption (test_v87_export.ExportTests.test_source_corruption) ... ok
+test_source_digest_tamper (test_v87_export.ExportTests.test_source_digest_tamper) ... ok
+test_unknown_field (test_v87_export.ExportTests.test_unknown_field) ... ok
+test_writable_directory (test_v87_export.ExportTests.test_writable_directory) ... ok
+test_wrong_destination (test_v87_export.ExportTests.test_wrong_destination) ... ok
+test_bad_checksum_format (test_v87_result.FileTests.test_bad_checksum_format) ... ok
+test_checksum_symlink (test_v87_result.FileTests.test_checksum_symlink) ... ok
+test_corruption (test_v87_result.FileTests.test_corruption) ... ok
+test_directory_symlink (test_v87_result.FileTests.test_directory_symlink) ... ok
+test_source_symlink (test_v87_result.FileTests.test_source_symlink) ... ok
+test_valid_file (test_v87_result.FileTests.test_valid_file) ... ok
+test_writable_source (test_v87_result.FileTests.test_writable_source) ... ok
+test_boolean_integer_rejected (test_v87_result.ValidationTests.test_boolean_integer_rejected) ... ok
+test_checkpoint_write_rejected (test_v87_result.ValidationTests.test_checkpoint_write_rejected) ... ok
+test_duplicate_json_field (test_v87_result.ValidationTests.test_duplicate_json_field) ... ok
+test_invalid_allocator_order (test_v87_result.ValidationTests.test_invalid_allocator_order) ... ok
+test_invalid_constant (test_v87_result.ValidationTests.test_invalid_constant) ... ok
+test_invalid_numeric_types (test_v87_result.ValidationTests.test_invalid_numeric_types) ... ok
+test_invalid_steps (test_v87_result.ValidationTests.test_invalid_steps) ... ok
+test_invalid_vram_budget (test_v87_result.ValidationTests.test_invalid_vram_budget) ... ok
+test_missing_field (test_v87_result.ValidationTests.test_missing_field) ... ok
+test_non_synthetic_rejected (test_v87_result.ValidationTests.test_non_synthetic_rejected) ... ok
+test_oversized_input (test_v87_result.ValidationTests.test_oversized_input) ... ok
+test_scope_rejected (test_v87_result.ValidationTests.test_scope_rejected) ... ok
+test_unknown_root_field (test_v87_result.ValidationTests.test_unknown_root_field) ... ok
+test_valid (test_v87_result.ValidationTests.test_valid) ... ok
+test_wrong_step (test_v87_result.ValidationTests.test_wrong_step) ... ok
+test_absence_recorded (test_v87_runtime_migration.MigrationTests.test_absence_recorded) ... ok
+test_backup_manifest (test_v87_runtime_migration.MigrationTests.test_backup_manifest) ... ok
+test_changed_initial_state (test_v87_runtime_migration.MigrationTests.test_changed_initial_state) ... ok
+test_corrupted_source (test_v87_runtime_migration.MigrationTests.test_corrupted_source) ... ok
+test_existing_backup_rejected (test_v87_runtime_migration.MigrationTests.test_existing_backup_rejected) ... ok
+test_manifest_corruption (test_v87_runtime_migration.MigrationTests.test_manifest_corruption) ... ok
+test_missing_legacy (test_v87_runtime_migration.MigrationTests.test_missing_legacy) ... ok
+test_partial_failure_every_position (test_v87_runtime_migration.MigrationTests.test_partial_failure_every_position) ... ok
+test_production_path_denied (test_v87_runtime_migration.MigrationTests.test_production_path_denied) ... ok
+test_runtime_symlink (test_v87_runtime_migration.MigrationTests.test_runtime_symlink) ... ok
+test_success_and_restore (test_v87_runtime_migration.MigrationTests.test_success_and_restore) ... ok
+test_tampered_backup (test_v87_runtime_migration.MigrationTests.test_tampered_backup) ... ok
+
+----------------------------------------------------------------------
+Ran 62 tests in 2.184s
+
+OK
+V87_MIGRATION_UNIT_TESTS=PASS
+=== QUALIFICATION AVEC LES FICHIERS REELS ===
+ISOLATED_RUNTIME_IMPORT=PASS
+ISOLATED_SNAPSHOT_READ=PASS
+REAL_RUNTIME_BACKUP=PASS
+REAL_RUNTIME_MIGRATION=PASS
+REAL_RUNTIME_ROLLBACK=PASS
+ROLLBACK_FAILURE_POSITION=1:PASS
+ROLLBACK_FAILURE_POSITION=2:PASS
+ROLLBACK_FAILURE_POSITION=3:PASS
+ROLLBACK_FAILURE_POSITION=4:PASS
+ROLLBACK_FAILURE_POSITION=5:PASS
+ROLLBACK_FAILURE_POSITION=6:PASS
+ROLLBACK_FAILURE_POSITION=7:PASS
+ROLLBACK_FAILURE_POSITIONS=7
+REAL_RUNTIME_FAILURE_RECOVERY=PASS
+=== NON-REGRESSION ===
+test_repeated_id_fails (test_agent_engine.EngineTests.test_repeated_id_fails) ... ok
+test_strict_dispatch (test_agent_engine.EngineTests.test_strict_dispatch) ... ok
+test_success_and_private_telemetry (test_agent_engine.EngineTests.test_success_and_private_telemetry) ... ok
+test_transport_failure_and_usage_missing (test_agent_engine.EngineTests.test_transport_failure_and_usage_missing) ... ok
+test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
+test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.506s
+
+OK
+test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
+test_ci_contract_rejections (test_agent_orchestration.OrchestrationTests.test_ci_contract_rejections) ... ok
+test_final_result_failure (test_agent_orchestration.OrchestrationTests.test_final_result_failure) ... ok
+test_first_gate_stops (test_agent_orchestration.OrchestrationTests.test_first_gate_stops) ... ok
+test_numeric_handoff (test_agent_orchestration.OrchestrationTests.test_numeric_handoff) ... ok
+test_real_engine_handoff_with_fake_local_transport (test_agent_orchestration.OrchestrationTests.test_real_engine_handoff_with_fake_local_transport) ... ok
+test_second_format_gate_stops (test_agent_orchestration.OrchestrationTests.test_second_format_gate_stops) ... ok
+test_second_payload_mismatch_stops (test_agent_orchestration.OrchestrationTests.test_second_payload_mismatch_stops) ... ok
+test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_tool_contract_failure) ... ok
+test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.947s
+
+OK
+test_cpu_delta (test_agent_stream.StreamingTests.test_cpu_delta) ... ok
+test_fragmented_tool (test_agent_stream.StreamingTests.test_fragmented_tool) ... ok
+test_identity_persistence_and_global_sample (test_agent_stream.StreamingTests.test_identity_persistence_and_global_sample) ... ok
+test_missing_done (test_agent_stream.StreamingTests.test_missing_done) ... ok
+test_multiple_tool_indexes_rejected (test_agent_stream.StreamingTests.test_multiple_tool_indexes_rejected) ... ok
+test_old_schema_requires_review (test_agent_stream.StreamingTests.test_old_schema_requires_review) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.128s
+
+OK
+test_actual_sqlite_to_exact_batch (test_cross_profile_runtime.CrossProfileRuntimeTest.test_actual_sqlite_to_exact_batch) ... ok
+test_backup_manifest_and_atomic_copy (test_cross_profile_runtime.CrossProfileRuntimeTest.test_backup_manifest_and_atomic_copy) ... ok
+test_exact_contract (test_cross_profile_runtime.CrossProfileRuntimeTest.test_exact_contract) ... ok
+test_response_fail_closed (test_cross_profile_runtime.CrossProfileRuntimeTest.test_response_fail_closed) ... ok
+test_rollback_refuses_running_tasks (test_cross_profile_runtime.CrossProfileRuntimeTest.test_rollback_refuses_running_tasks) ... ok
+test_wrong_host_does_not_contact_services (test_cross_profile_runtime.CrossProfileRuntimeTest.test_wrong_host_does_not_contact_services) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.335s
+
+OK
+test_profile (test_scientific_runtime.ScientificRuntimeTest.test_profile) ... ok
+test_tamper (test_scientific_runtime.ScientificRuntimeTest.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+test_bad_source (test_scientific_export.ScientificExportTests.test_bad_source) ... ok
+test_publication (test_scientific_export.ScientificExportTests.test_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+OK
+test_main (test_scientific_audit_execution.ScientificAuditExecutionTest.test_main) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+OK
+test_isolated_profile_and_empty_schema (test_ci_status_runtime.CIStatusProfileTest.test_isolated_profile_and_empty_schema) ... ok
+test_parent_symlink_and_writable_directory (test_ci_status_runtime.CIStatusProfileTest.test_parent_symlink_and_writable_directory) ... ok
+test_strict_files_and_freshness (test_ci_status_runtime.CIStatusProfileTest.test_strict_files_and_freshness) ... ok
+test_count_actual_tool_payload_and_persist_identity (test_ci_status_runtime.RuntimeAuditTest.test_count_actual_tool_payload_and_persist_identity) ... ok
+test_unavailable_never_calls_model (test_ci_status_runtime.RuntimeAuditTest.test_unavailable_never_calls_model) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.118s
+
+OK
+test_atomic_export (test_gogit_runtime.GogitRuntimeTest.test_atomic_export) ... ok
+test_profile (test_gogit_runtime.GogitRuntimeTest.test_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.016s
+
+OK
+test_evidence_tamper (test_kuzai_train_status.TrainStatusTests.test_evidence_tamper) ... ok
+test_isolated_profile (test_kuzai_train_status.TrainStatusTests.test_isolated_profile) ... ok
+test_monitor_sqlite_php_renderer_boundary (test_kuzai_train_status.TrainStatusTests.test_monitor_sqlite_php_renderer_boundary) ... ok
+test_pinned_public_evidence (test_kuzai_train_status.TrainStatusTests.test_pinned_public_evidence) ... ok
+test_reader_digest_permissions_and_symlinks (test_kuzai_train_status.TrainStatusTests.test_reader_digest_permissions_and_symlinks) ... ok
+test_untrusted_or_live_snapshot_denied (test_kuzai_train_status.TrainStatusTests.test_untrusted_or_live_snapshot_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.227s
+
+OK
+test_historical (test_training_live_runtime.TrainingLiveRuntimeTests.test_historical) ... ok
+test_root_only (test_training_live_runtime.TrainingLiveRuntimeTests.test_root_only) ... ok
+test_synthetic_live (test_training_live_runtime.TrainingLiveRuntimeTests.test_synthetic_live) ... ok
+test_unavailable (test_training_live_runtime.TrainingLiveRuntimeTests.test_unavailable) ... ok
+test_unknown (test_training_live_runtime.TrainingLiveRuntimeTests.test_unknown) ... ok
+test_wrong_answer (test_training_live_runtime.TrainingLiveRuntimeTests.test_wrong_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.438s
+
+OK
+test_canary_bind_conflict (test_runtime_security.RuntimeSecurityTests.test_canary_bind_conflict) ... ok
+test_canary_rebind (test_runtime_security.RuntimeSecurityTests.test_canary_rebind) ... ok
+test_control_allowlist (test_runtime_security.RuntimeSecurityTests.test_control_allowlist) ... ok
+test_deploy_allowlist (test_runtime_security.RuntimeSecurityTests.test_deploy_allowlist) ... ok
+test_unit_restrictions (test_runtime_security.RuntimeSecurityTests.test_unit_restrictions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.033s
+
+OK
+REGRESSION_TESTS=PASS
+=== CONTROLES FINAUX ===
+core/agent_engine.py: OK
+core/agent_stream.py: OK
+core/agent_telemetry.py: OK
+core/v87_result.py: OK
+tests/test_runtime_security.py: OK
+tests/test_v87_daemon.py: OK
+tests/test_v87_engine.py: OK
+tests/test_v87_export.py: OK
+tests/test_v87_result.py: OK
+tools/agent_runtime_daemon.py: OK
+tools/cross_profile_deploy.py: OK
+tools/export_v87_result.py: OK
+tools/install_agent_runtime.py: OK
+tools/public-audits/cross_profile_runtime.py: OK
+tools/runtime_maintenance.py: OK
+core/agent_engine.py: OK
+core/agent_telemetry.py: OK
+core/agent_stream.py: OK
+tools/agent_runtime_daemon.py: OK
+synthetic-result.json: OK
 ## main...origin/main
  M core/agent_engine.py
  M core/agent_telemetry.py
@@ -17,144 +264,20 @@ STEP_ID=V87-C-004B-03D-01
 ?? tests/test_v87_engine.py
 ?? tests/test_v87_export.py
 ?? tests/test_v87_result.py
+?? tests/test_v87_runtime_migration.py
 ?? tools/export_v87_result.py
-90f68d454c64271d72a3dbb7e56c5e6fe3d494fe
-=== DEPLOYMENT CONTRACT ===
-FILE=tools/install_agent_runtime.py
-CONSTANT=SERVICE|VALUE='kuzai-agents.service'
-CONSTANT=CODE|VALUE=Path('/opt/kuzai-agents')
-CONSTANT=STATE|VALUE=Path('/var/lib/kuzai-agents')
-CONSTANT=CODE_FILES|VALUE=('core/agent_engine.py', 'core/agent_telemetry.py', 'core/agent_stream.py', 'tools/agent_runtime_daemon.py')
-FUNCTION=require|LINES=29-31
-FUNCTION=run|LINES=33-34
-FUNCTION=sha|LINES=36-38
-FUNCTION=account_absent|LINES=40-50
-FUNCTION=wait_ready|LINES=52-64
-FUNCTION=main|LINES=66-163
-FILE=tools/runtime_maintenance.py
-CONSTANT=DB|VALUE=Path('/var/lib/kuzai-agents/agents.sqlite3')
-FUNCTION=readonly|LINES=24-25
-FUNCTION=integrity|LINES=27-29
-FUNCTION=backup_database|LINES=31-38
-FUNCTION=verify_restore|LINES=40-48
-FUNCTION=new_backup|LINES=50-60
-FUNCTION=verified_files|LINES=62-71
-FUNCTION=atomic_copy|LINES=73-86
-FUNCTION=update|LINES=88-116
-FUNCTION=wait_start|LINES=118-120
-FUNCTION=recover|LINES=122-147
-FUNCTION=main|LINES=149-171
-FILE=tools/cross_profile_deploy.py
-CONSTANT=FILES|VALUE=tuple((CODE / name for name in CODE_FILES)) + (MONITOR, INDEX, PHP, CI)
-CONSTANT=UNITS|VALUE=('kuzai-agents.service', EXPORT, TIMER)
-FUNCTION=pid|LINES=40-41
-FUNCTION=no_tasks|LINES=43-45
-FUNCTION=safe_file|LINES=47-51
-FUNCTION=old_blob|LINES=53-54
-FUNCTION=rel|LINES=56-57
-FUNCTION=stage_bytes|LINES=59-74
-FUNCTION=manifest|LINES=76-78
-FUNCTION=verify_backup|LINES=80-91
-FUNCTION=backup|LINES=93-109
-FUNCTION=preflight|LINES=111-150
-FUNCTION=rollback|LINES=152-167
-FUNCTION=deploy|LINES=169-220
-FUNCTION=main|LINES=222-240
-FILE=tools/public-audits/cross_profile_runtime.py
-FUNCTION=exact|LINES=43-44
-FUNCTION=counts|LINES=46-47
-FUNCTION=match_batch|LINES=49-78
-FUNCTION=response_ok|LINES=80-88
-FUNCTION=denied_profiles|LINES=90-108
-FUNCTION=snapshots|LINES=110-115
-FUNCTION=monitor_http|LINES=117-121
-FUNCTION=monitor_isolated|LINES=123-124
-FUNCTION=qualify|LINES=126-204
-FILE=tests/test_runtime_security.py
-FUNCTION=load|LINES=7-11
-=== CODE_FILES REFERENCES ===
-tests/test_runtime_security.py:56:self.assertEqual(set(installer.CODE_FILES),{"core/agent_engine.py","core/agent_telemetry.py",
-tools/cross_profile_deploy.py:21:from tools.install_agent_runtime import CODE, CODE_FILES, SERVICE, require, run, sha, wait_ready
-tools/cross_profile_deploy.py:36:FILES=tuple(CODE/name for name in CODE_FILES)+(MONITOR,INDEX,PHP,CI)
-tools/cross_profile_deploy.py:129:for name in CODE_FILES:
-tools/install_agent_runtime.py:25:CODE_FILES=("core/agent_engine.py","core/agent_telemetry.py","core/agent_stream.py",
-tools/install_agent_runtime.py:79:for p in (*CODE_FILES,"config/kuzai-agents.service"):
-tools/install_agent_runtime.py:113:for p in CODE_FILES:
-tools/public-audits/cross_profile_runtime.py:147:and all((folder/d.rel(d.CODE/name)).read_bytes()==d.old_blob(name) for name in d.CODE_FILES)
-tools/runtime_maintenance.py:17:from tools.install_agent_runtime import CODE, CODE_FILES, SERVICE, UNIT, wait_ready, require, run, sha
-tools/runtime_maintenance.py:63:for name in CODE_FILES:
-tools/runtime_maintenance.py:71:return [name for name in CODE_FILES if sha(REPO/name)!=sha(CODE/name)]
-DEPLOYMENT_CONTRACT_INVENTORY=PASS
-=== RUNTIME FILE INVENTORY ===
-/opt/kuzai-agents/core/agent_engine.py|root:root|644|25674
-1857da7e23d5a1d12955e221c122699e736bdc040d46d3d461f4071501a0dbc2  /opt/kuzai-agents/core/agent_engine.py
-/opt/kuzai-agents/core/agent_telemetry.py|root:root|644|6682
-60609c00d853234d9339c4df88b7ca32a8e4bc5ac3ec48e28b6e8b31db9b44e6  /opt/kuzai-agents/core/agent_telemetry.py
-/opt/kuzai-agents/core/agent_stream.py|root:root|644|4920
-bcc530feeaf375879f444d8b2d9ab6d2dc2f080376b2ec08e00507198d827711  /opt/kuzai-agents/core/agent_stream.py
-RUNTIME_FILE=core/runtime_control.py:ABSENT
-RUNTIME_FILE=core/v87_result.py:ABSENT
-/opt/kuzai-agents/tools/agent_runtime_daemon.py|root:root|644|24551
-3ae4c71aa8d60baa1fb7a0c21adcb95b9cdf3d9c984bad5fa6e464efbb977b93  /opt/kuzai-agents/tools/agent_runtime_daemon.py
-RUNTIME_FILE=tools/export_v87_result.py:ABSENT
-RUNTIME_FILE=v87-result.json:ABSENT
-=== RUNTIME DIRECTORIES ===
-/opt/kuzai-agents|root:root|755
-/opt/kuzai-agents/core|root:root|755
-/opt/kuzai-agents/tools|root:root|755
-/var/lib/kuzai-agents|kuzai-agents:kuzai-agents|700
-/run/kuzai-agents|kuzai-agents:kuzai-agents|700
-=== SOURCE INTEGRITY ===
-75407b32b54670df3b10285604c909c64302af57ea4183b47d2a883c8e005567  core/agent_engine.py
-0d982776c22dcb6690f6830df03711e232774c91558e8af5ff42b02265049f3d  core/agent_telemetry.py
-0b50430778346a7173438cd4f6b89899683581d463e2fb37ad10916f18ec5d99  core/v87_result.py
-45fa7dbf0d5224230f327ee38698dc6b920c6c10799982fca8168aa1e36793df  tools/agent_runtime_daemon.py
-7233d73c39e92451e7fe186ab2bd36e8d72a2a8da3d79f969065ea3aac7a2c9b  tools/export_v87_result.py
-4522ede30bcafb5d5da383ae7aaa9145784bba61fb1891233d9aaa413d5bca6d  tools/install_agent_runtime.py
-f678d92bebc92501c7af1faf885c052db50ef75f6c38b33fd09cafc764c5c914  tools/runtime_maintenance.py
-71578bcc03b50bc41e49e3acf29bb716739c187ff241a60e50591535338a85c7  tools/cross_profile_deploy.py
-b8ef6267445dd1d72f5e545983db6a37c41ad744b6a5eea39724b27c701ebcac  tools/public-audits/cross_profile_runtime.py
-493ce2162dff3de049dff2f099f7f72d2d4296aec33f174939935a50631b478f  tests/test_v87_daemon.py
-32bd8e458b927083ba3290fd5713a77bc45937f6afe6cbc621b2dfc02a1af2c4  tests/test_runtime_security.py
-=== BACKUP INTEGRITY ===
-core/agent_engine.py: OK
-core/agent_stream.py: OK
-core/agent_telemetry.py: OK
-core/runtime_control.py: OK
-core/v87_result.py: OK
-tests/test_v87_engine.py: OK
-tests/test_v87_export.py: OK
-tests/test_v87_result.py: OK
-tools/agent_runtime_daemon.py: OK
-tools/export_v87_result.py: OK
-tools/public-audits/cross_profile_runtime.py: OK
-=== DATABASE STATUS ===
-DATABASE_QUICK_CHECK=PASS
-RUNNING_AGENT_TASKS=0
-=== SERVICES ===
-MainPID=941
-Id=kuzai-agents.service
-ActiveState=active
-SubState=running
-MainPID=254868
-Id=kuz-tensa.service
-ActiveState=active
-SubState=running
-Id=kuzai-monitor-export.timer
-ActiveState=active
-SubState=waiting
-Id=kuzai-train-export.timer
-ActiveState=active
-SubState=running
-=== EXTENSA API ===
+?? tools/v87_runtime_migration.py
+34353ec22a5e819ff67ee857b43c9dd8ccd5256cdcfac5392e04c20b1eda07ae  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/v87_runtime_migration.py
+1b65a430ccf8392ebbcf38d44af8103c83f28da047f464207349dda109ea4ef5  /root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tests/test_v87_runtime_migration.py
+RUNTIME_UNCHANGED=PASS
+AGENTS_PID_UNCHANGED=PASS
+EXTENSA_PID_UNCHANGED=PASS
 EXTENSA_API=PASS
-=== SOURCE SYNTHETIQUE ===
-synthetic-result.json: OK
-DEPLOYMENT_PREFLIGHT_INVENTORY=PASS
-DAEMON_INTEGRATION_ISOLATED=PASS
+MIGRATION_ISOLATED_QUALIFIED=1
+ROLLBACK_ISOLATED_QUALIFIED=1
 V87_NATIVE_COLLECTION_QUALIFIED=0
+PRODUCTION_DEPLOYMENT_ENABLED=0
 RUNTIME_DEPLOYED=0
-SOURCE_MODIFIED=0
 SOURCE_COMMITTED=0
 SOURCE_PUSHED=0
 CONFIG_MODIFIED=0
@@ -164,4 +287,4 @@ TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-004B-03D-02
+NEXT_ACTION=V87-C-004B-03D-03
