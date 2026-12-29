@@ -1,24 +1,24 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:41:27Z
-SOURCE_COMMIT=4b65f769e71c86d488a81e74c829954ccdcc787c
+TIMESTAMP_UTC=2026-12-29T19:43:28Z
+SOURCE_COMMIT=4121a811b8d322b862c8a348448a720c634d7331
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-002A-LIFECYCLE
+STEP_ID=V87-C-002B-FAILURE-RECOVERY
 === PREFLIGHT ===
 api_execution.py: OK
 kuz-tensa.service: OK
 ORIGINAL_CONFIG=PASS
 INITIAL_API=PASS
-INITIAL_EXTENSA_PID=186299
+INITIAL_EXTENSA_PID=243076
 INITIAL_AGENTS_PID=941
 === INITIAL GPU ===
 memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
-8151 MiB, 7646 MiB, 61 MiB, 40
-=== TRANSIENT LIFECYCLE TEST ===
-TRANSIENT_UNIT=mini-kuzai-v87-lifecycle-1798573264
-Running as unit: mini-kuzai-v87-lifecycle-1798573264.service; invocation ID: b070744dfdef4ce5830482b96c50ef9c
+8151 MiB, 7644 MiB, 63 MiB, 40
+=== ABRUPT FAILURE SIMULATION ===
+TRANSIENT_UNIT=mini-kuzai-v87-recovery-1798573391
+Running as unit: mini-kuzai-v87-recovery-1798573391.service; invocation ID: ee4d8d699f07438fb25cfa1437d4b320
 STOPPING_EXTENSA=1
 EXTENSA_STOPPED=PASS
 GPU_FREE_MIB=7705
@@ -26,29 +26,25 @@ GPU_RELEASE=PASS
 GPU_COMPUTE_PROCESSES=0
 AGENTS_ACTIVE_DURING_STOP=PASS
 MONITOR_TIMERS_ACTIVE_DURING_STOP=PASS
-SYNTHETIC_IDLE_WINDOW_SECONDS=10
-EXTENSA_REMAINED_STOPPED=PASS
-TRANSIENT_WORKLOAD=PASS
-RESTORATION_DELEGATED_TO_SYSTEMD=1
-Finished with result: success
-Main processes terminated with: code=exited/status=0
-Service runtime: 11.916s
-CPU time consumed: 97ms
-Memory peak: 16.7M
+FAILURE_INJECTION_ARMED=1
+SYNTHETIC_PROCESS_PID=$
+FAILURE_SIGNAL=SIGKILL
+/usr/bin/bash: line 57: kill: $: arguments must be process or job IDs
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=1
+Service runtime: 6.414s
+CPU time consumed: 82ms
+Memory peak: 16.9M
 Memory swap peak: 0B
-TRANSIENT_TEST_EXIT_CODE=0
-=== RESTORATION CONTROL ===
-Result=success
-ExecMainStatus=0
-ActiveState=inactive
-=== API READINESS ===
-curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
-curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
-curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
-curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
-curl: (7) Failed to connect to 127.0.0.1 port 8087 after 0 ms: Couldn't connect to server
+TRANSIENT_TEST_EXIT_CODE=1
+=== FAILURE EVIDENCE ===
+UNIT_RESULT=exit-code
+EXEC_MAIN_CODE=1
+EXEC_MAIN_STATUS=1
+SIGKILL_CONFIRMED=0
+=== AUTOMATIC RESTORATION CONTROL ===
 EXTENSA_API=PASS
-FINAL_EXTENSA_PID=243076
+FINAL_EXTENSA_PID=245339
 FINAL_AGENTS_PID=941
 EXTENSA_RESTART_CONFIRMED=PASS
 AGENTS_PID_UNCHANGED=PASS
@@ -56,10 +52,10 @@ MONITOR_TIMERS_ACTIVE=PASS
 ORIGINAL_CONFIG_UNCHANGED=PASS
 === FINAL GPU ===
 memory.total [MiB], memory.used [MiB], memory.free [MiB], temperature.gpu
-8151 MiB, 7644 MiB, 63 MiB, 41
+8151 MiB, 7644 MiB, 63 MiB, 42
 === FINAL MEMORY ===
                total        used        free      shared  buff/cache   available
-Mem:           31776       20481        8528         289        3505       11294
+Mem:           31776       20386        8621         289        3507       11390
 Swap:           8191           0        8191
 CONFIG_MODIFIED=0
 SERVICE_RESTARTED=1
@@ -67,9 +63,6 @@ TRAINING_STARTED=0
 DATASET_ACCESSED=0
 CHECKPOINT_WRITES=0
 BLIND_ACCESS=0
-NORMAL_LIFECYCLE=PASS
-AUTOMATIC_RESTORATION=PASS
-ABRUPT_FAILURE_RECOVERY_QUALIFIED=0
-SEQUENTIAL_EXECUTION_QUALIFIED=0
-STEP_STATUS=PASS
-NEXT_ACTION=V87-C-002B-FAILURE-RECOVERY
+ABRUPT_FAILURE_RECOVERY=NOT_QUALIFIED
+STEP_STATUS=FAIL
+NEXT_ACTION=V87-C-002B-REVIEW
