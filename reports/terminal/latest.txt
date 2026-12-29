@@ -1,103 +1,56 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-29T19:48:20Z
-SOURCE_COMMIT=bfe3bee4c201f3c4b3256a4f7345f40eaf081359
+TIMESTAMP_UTC=2026-12-29T19:49:36Z
+SOURCE_COMMIT=ad752b5e8d063ab0bc14756d0709a08bf288ba4b
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-003C-ISOLATED-QUALIFICATION
+STEP_ID=V87-C-003D-DOCUMENTATION
 === PREFLIGHT ===
-Python 3.12.3
-=== TESTS ISOLES ===
-test_repeated_id_fails (test_agent_engine.EngineTests.test_repeated_id_fails) ... ok
-test_strict_dispatch (test_agent_engine.EngineTests.test_strict_dispatch) ... ok
-test_success_and_private_telemetry (test_agent_engine.EngineTests.test_success_and_private_telemetry) ... ok
-test_transport_failure_and_usage_missing (test_agent_engine.EngineTests.test_transport_failure_and_usage_missing) ... ok
-test_turn_limit (test_agent_engine.EngineTests.test_turn_limit) ... ok
-test_unknown_tool_fails_closed (test_agent_engine.EngineTests.test_unknown_tool_fails_closed) ... ok
-
-----------------------------------------------------------------------
-Ran 6 tests in 0.616s
-
-OK
-AGENT_ENGINE_TESTS=PASS
-test_actual_tool_payload_parser (test_agent_orchestration.OrchestrationTests.test_actual_tool_payload_parser) ... ok
-test_ci_contract_rejections (test_agent_orchestration.OrchestrationTests.test_ci_contract_rejections) ... ok
-test_final_result_failure (test_agent_orchestration.OrchestrationTests.test_final_result_failure) ... ok
-test_first_gate_stops (test_agent_orchestration.OrchestrationTests.test_first_gate_stops) ... ok
-test_numeric_handoff (test_agent_orchestration.OrchestrationTests.test_numeric_handoff) ... ok
-test_real_engine_handoff_with_fake_local_transport (test_agent_orchestration.OrchestrationTests.test_real_engine_handoff_with_fake_local_transport) ... ok
-test_second_format_gate_stops (test_agent_orchestration.OrchestrationTests.test_second_format_gate_stops) ... ok
-test_second_payload_mismatch_stops (test_agent_orchestration.OrchestrationTests.test_second_payload_mismatch_stops) ... ok
-test_tool_contract_failure (test_agent_orchestration.OrchestrationTests.test_tool_contract_failure) ... ok
-test_transport_failure_stops (test_agent_orchestration.OrchestrationTests.test_transport_failure_stops) ... ok
-
-----------------------------------------------------------------------
-Ran 10 tests in 0.999s
-
-OK
-AGENT_ORCHESTRATION_TESTS=PASS
-TEST_MODULE=test_scientific_runtime.py
-test_profile (test_scientific_runtime.ScientificRuntimeTest.test_profile) ... ok
-test_tamper (test_scientific_runtime.ScientificRuntimeTest.test_tamper) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.001s
-
-OK
-MODULE_STATUS=PASS
-TEST_MODULE=test_scientific_export.py
-test_bad_source (test_scientific_export.ScientificExportTests.test_bad_source) ... ok
-test_publication (test_scientific_export.ScientificExportTests.test_publication) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.015s
-
-OK
-MODULE_STATUS=PASS
-TEST_MODULE=test_scientific_projection.py
-test_projection (test_scientific_projection.ScientificProjectionTests.test_projection) ... ok
-test_registry (test_scientific_projection.ScientificProjectionTests.test_registry) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.000s
-
-OK
-MODULE_STATUS=PASS
-TEST_MODULE=test_scientific_monitor.py
-test_audit_contract (test_scientific_monitor.ScientificMonitorTest.test_audit_contract) ... ok
-test_scientific_tool (test_scientific_monitor.ScientificMonitorTest.test_scientific_tool) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 0.104s
-
-OK
-MODULE_STATUS=PASS
-=== SIMULATION REPRISE DIFFEREE ===
-SIMULATED_TRANSPORT_FAILURE=PASS
-FAILED_PIPELINE_BLOCKED=PASS
-SNAPSHOT_PRESERVED=PASS
-KUZ_AUDIT=PASS
-KUZ_MINI=PASS
-KUZ_CI=PASS
-FRESH_PIPELINE_AFTER_RECOVERY=PASS
-EXPECTED_TRANSPORT_CALLS=PASS
-SNAPSHOT_IDEMPOTENCE=PASS
-SNAPSHOT_INTEGRITY=PASS
-TEMPORARY_FIXTURES_CLEANED=PASS
-ISOLATED_DEFERRED_SIMULATION=PASS
-=== CONTROLES FINAUX ===
-EXTENSA_API=PASS
-AGENTS_PID_UNCHANGED=PASS
-EXTENSA_PID_UNCHANGED=PASS
-WORKTREES_UNCHANGED=PASS
+From https://github.com/Kusanagi8200/Mini-Kuzai
+ * branch            main       -> FETCH_HEAD
+PREFLIGHT=PASS
+=== SAUVEGARDE ===
+phases/MINI-KUZAI-PHASE-03-V87-EXECUTION-ARCHITECTURE-001.md: OK
+phases/MINI-KUZAI-PHASE-03-V87-SCIENTIFIC-PROTOCOL-FROZEN-001.md: OK
+reports/terminal/latest.txt: OK
+README.md: OK
+BACKUP_PATH=/root/Mini-Kuzai-backups/20261229T194934Z-V87-C-003D-rAo2sC
+BACKUP_INTEGRITY=PASS
+=== DOCUMENTATION ===
+DOCUMENT_CREATED=PASS
+=== INTEGRITE ===
+ORIGINAL_DOCUMENTATION_UNCHANGED=PASS
+FROZEN_PROTOCOL_UNCHANGED=PASS
+082ebd403a01874d227d39da551cce3e1f7cf2c3df28c72dce718b74ebb6bb57  phases/MINI-KUZAI-PHASE-03-V87-DEFERRED-AGENTS-001.md
+152 phases/MINI-KUZAI-PHASE-03-V87-DEFERRED-AGENTS-001.md
+=== CONTROLES SERVICES ===
+SERVICES_UNCHANGED=PASS
+=== GIT VALIDATION ===
+ .../MINI-KUZAI-PHASE-03-V87-DEFERRED-AGENTS-001.md | 152 +++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
+[main ad752b5] docs: record V87 isolated deferred agent qualification
+ 1 file changed, 152 insertions(+)
+ create mode 100644 phases/MINI-KUZAI-PHASE-03-V87-DEFERRED-AGENTS-001.md
+To https://github.com/Kusanagi8200/Mini-Kuzai.git
+   381a005..ad752b5  main -> main
+From https://github.com/Kusanagi8200/Mini-Kuzai
+ * branch            main       -> FETCH_HEAD
+=== VALIDATION FINALE ===
+## main...origin/main
+ad752b5 docs: record V87 isolated deferred agent qualification
+REMOTE_SYNC=PASS
+DOCUMENTATION_STATUS=PASS
+V87_C_003_ISOLATED_COMPLETE=1
+UNIT_TESTS_TOTAL=24
+UNIT_TESTS_PASSED=24
+SERVICE_LIFECYCLE_QUALIFIED=1
+LIVE_DEFERRED_EXECUTION_QUALIFIED=0
+SEQUENTIAL_EXECUTION_QUALIFIED=0
 CONFIG_MODIFIED=0
-PRODUCTION_DATABASE_WRITES_BY_TEST=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
 DATASET_ACCESSED=0
 BLIND_ACCESS=0
-ISOLATED_QUALIFICATION=PASS
-LIVE_DEFERRED_EXECUTION_QUALIFIED=0
 STEP_STATUS=PASS
-NEXT_ACTION=V87-C-003D
+NEXT_ACTION=V87-C-004
