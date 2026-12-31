@@ -205,7 +205,7 @@ def write(report,manifests,metadata):
       "REPAIR admitted unchanged --> **NO**",
       "V59 final mix --> **NOT FINALIZED**",
       "Model training --> **NOT AUTHORIZED / NOT STARTED**","",
-      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**",""]
+      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**",""]
     (OUT/"RESULTS-001.md").write_text("\n".join(lines),encoding="utf-8")
 
 def metrics(r):

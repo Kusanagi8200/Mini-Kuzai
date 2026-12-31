@@ -4,4 +4,4 @@ Clean validation, prefix-leakage checks, train/validation/test separation, compo
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

@@ -138,7 +138,7 @@ def load_posts() -> list[tuple[str, str, str]]:
     posts = []
     fence = chr(96) * 3
     footer = "##### **" + chr(96) + \
-             "THE KUZ NETWORK - KUSANAGI8200 - @2026" + chr(96) + "**"
+             "THE KUZ NETWORK - KUSANAGI8200 - @2027" + chr(96) + "**"
     for title, path, step in POSTS:
         source = ROOT / path
         if not source.is_file() or source.is_symlink():

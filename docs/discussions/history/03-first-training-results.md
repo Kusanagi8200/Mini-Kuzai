@@ -77,4 +77,4 @@ This is what makes the project interesting to me: discovering not only how a lan
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

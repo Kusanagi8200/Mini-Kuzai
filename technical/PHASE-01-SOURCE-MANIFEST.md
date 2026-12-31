@@ -99,4 +99,4 @@ Checkpoint binaries are documented separately in `technical/checkpoints/README.m
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

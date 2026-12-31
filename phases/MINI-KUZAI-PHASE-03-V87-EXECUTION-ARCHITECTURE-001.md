@@ -134,4 +134,4 @@ Sequential execution remains pending operational qualification.
 
 ---
 
-KUZNETWORK KUSANAGI 2026
+KUZNETWORK KUSANAGI 2027

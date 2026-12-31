@@ -149,4 +149,4 @@ Scientific training requires a separate authorization.
 
 ---
 
-**KUZNETWORK KUSANAGI 2026**
+**KUZNETWORK KUSANAGI 2027**

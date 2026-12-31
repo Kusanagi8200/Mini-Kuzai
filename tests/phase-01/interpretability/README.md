@@ -4,4 +4,4 @@ Attention-weight inspection, attention-head ablation, Transformer-component abla
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

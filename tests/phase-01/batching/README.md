@@ -4,4 +4,4 @@ Batch-dimension support, dynamic padding, `<pad>` masking, ignored padding targe
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

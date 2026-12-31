@@ -30,4 +30,4 @@ Later checkpoint-based experiments additionally require the matching local `.pt`
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

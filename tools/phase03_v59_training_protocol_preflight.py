@@ -285,7 +285,7 @@ def write(protocol_value,preflight):
       "Training authorized --> **NO**",
       "Training started --> **NO**","",
       "A separate explicit authorization step is required before any persistent model training.","",
-      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**",""]
+      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**",""]
     (OUT/"RESULTS-001.md").write_text("\n".join(lines),encoding="utf-8")
     return report
 

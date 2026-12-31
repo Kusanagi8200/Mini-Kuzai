@@ -54,4 +54,4 @@ The learning rate was selected using the validation set only. Independent diagno
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

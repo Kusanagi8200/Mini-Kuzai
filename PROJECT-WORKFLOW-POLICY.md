@@ -216,7 +216,7 @@ When speed conflicts with one of these constraints, the stronger safety, semanti
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**
 
 
 ## Autonomous START / FINAL DEV-FLOW
@@ -311,4 +311,4 @@ Boundary rules -->
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

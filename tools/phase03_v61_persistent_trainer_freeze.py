@@ -301,7 +301,7 @@ def write_and_verify(freeze: dict, report: dict) -> dict:
             "",
             "---",
             "",
-            "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**",
+            "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**",
             "",
         ]
         (OUT / "RESULTS-001.md").write_text(

@@ -187,7 +187,7 @@ def write(r):
       "- training authorized --> NO",
       "- training started --> NO","",
       "This policy defines relative exposure only. Optimizer, learning-rate, batch, step count and training authorization remain separate decisions.","",
-      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**",""]
+      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**",""]
     (OUT/"RESULTS-001.md").write_text("\n".join(lines),encoding="utf-8")
 
 def metrics(r):

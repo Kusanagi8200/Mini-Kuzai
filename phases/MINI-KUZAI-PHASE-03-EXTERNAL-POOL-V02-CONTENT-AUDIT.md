@@ -202,4 +202,4 @@ Build `external-candidate-pool-v0.3.jsonl` directly from the immutable Parquet s
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

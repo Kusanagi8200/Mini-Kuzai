@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STEP_RE = re.compile(r"V([1-9][0-9]{1,2})\Z")
 LINE = "=" * 72
 FENCE = chr(96) * 3
-FOOTER = "##### **" + chr(96) + "THE KUZ NETWORK - KUSANAGI8200 - @2026" + chr(96) + "**"
+FOOTER = "##### **" + chr(96) + "THE KUZ NETWORK - KUSANAGI8200 - @2027" + chr(96) + "**"
 START_STATUS = "EXPERIMENT STARTED"
 CLOSE_STATUS = "EXPERIMENT COMPLETED - GOGIT VERIFIED"
 REPORT_DIR = "reports/assistant-results/history/"

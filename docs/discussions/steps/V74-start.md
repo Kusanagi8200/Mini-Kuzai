@@ -29,4 +29,4 @@ The V62 cycle-2 checkpoint, tokenizer, corpus and weights remain frozen. No new 
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

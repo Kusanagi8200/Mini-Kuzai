@@ -291,7 +291,7 @@ def write(protocol: dict, report: dict) -> None:
         "",
         "---",
         "",
-        "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**",
+        "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**",
         "",
     ]
     (OUT / "RESULTS-001.md").write_text(

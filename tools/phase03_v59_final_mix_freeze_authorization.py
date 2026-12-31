@@ -375,7 +375,7 @@ def write(report):
       "TRAINING_AUTHORIZED --> **1**",
       "TRAINING_STARTED --> **0**","",
       "This authorization does not start training. A separate trainer execution is required.","",
-      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**",""
+      "---","","##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**",""
     ]
     (OUT/"RESULTS-001.md").write_text("\n".join(lines),encoding="utf-8")
 

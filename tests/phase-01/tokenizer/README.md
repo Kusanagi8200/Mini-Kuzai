@@ -4,4 +4,4 @@ Word-level vocabulary construction, token-to-ID mapping, encode/decode checks, E
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

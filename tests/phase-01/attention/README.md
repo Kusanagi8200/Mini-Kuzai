@@ -4,4 +4,4 @@ Q/K/V projections, scaled dot-product attention, causal masking, context vectors
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**
