@@ -1,134 +1,85 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:36:03Z
-SOURCE_COMMIT=78bf341d791ebfb8d3854641f4ef581056347815
+TIMESTAMP_UTC=2027-01-01T04:38:32Z
+SOURCE_COMMIT=e9433bd0da2167c52498413dba1622063e035278
 
-STEP_ID=V87-C-004B-09C
-UTC=20270101T043602Z
+STEP_ID=V87-C-004B-09D
+UTC=20270101T043813Z
+
+=== SOURCE INTEGRITY ===
+core/deferred_flow_collector.py: Réussi
+tests/test_deferred_flow_collector.py: Réussi
 core/deferred_flow_binding.py: Réussi
 core/flow_lease.py: Réussi
 core/deferred_queue.py: Réussi
 
-=== BACKUP ===
-tracked.patch: Réussi
-staged.patch: Réussi
-git-status.txt: Réussi
-source-commit.txt: Réussi
-untracked.list: Réussi
-untracked.tar: Réussi
-absent-files.txt: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T043602Z-V87-C-004B-09C-J32EXo
-BACKUP_INTEGRITY=PASS
+=== REAL COMPONENT INTEGRATION ===
+INTEGRATION_RUN=1
+SCENARIO=START-DEV-FLOW MODE=success RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=timeout RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=revoked RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=success RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=timeout RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=revoked RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
+INTEGRATION_RUN_1=PASS
+INTEGRATION_RUN=2
+SCENARIO=START-DEV-FLOW MODE=success RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=timeout RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=revoked RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=success RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=timeout RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=revoked RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
+INTEGRATION_RUN_2=PASS
+INTEGRATION_RUN=3
+SCENARIO=START-DEV-FLOW MODE=success RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=timeout RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=revoked RESULT=PASS
+SCENARIO=START-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=success RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=timeout RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=revoked RESULT=PASS
+SCENARIO=FINAL-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
+INTEGRATION_RUN_3=PASS
+INTEGRATION_SCENARIOS=24
+REAL_QUEUE_LEASE_RECEIPTS=PASS
 
-=== IMPLEMENTATION ===
+=== DEFERRED REGRESSION LOOP ===
 
-=== UNIT TEST CREATION ===
-
-=== SYNTAX VALIDATION ===
-SYNTAX_PASS=core/deferred_flow_collector.py
-SYNTAX_PASS=tests/test_deferred_flow_collector.py
-
-=== COLLECTOR TEST LOOP ===
-
-TEST_RUN=1
-test_authorization_denied (test_deferred_flow_collector.DeferredFlowCollectorTests.test_authorization_denied) ... ok
-test_ci_changed (test_deferred_flow_collector.DeferredFlowCollectorTests.test_ci_changed) ... ok
-test_database_mismatch (test_deferred_flow_collector.DeferredFlowCollectorTests.test_database_mismatch) ... ok
-test_existing_batch_denied (test_deferred_flow_collector.DeferredFlowCollectorTests.test_existing_batch_denied) ... ok
-test_failed_job (test_deferred_flow_collector.DeferredFlowCollectorTests.test_failed_job) ... ok
-test_final_success (test_deferred_flow_collector.DeferredFlowCollectorTests.test_final_success) ... ok
-test_invalid_identity (test_deferred_flow_collector.DeferredFlowCollectorTests.test_invalid_identity) ... ok
-test_invalid_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_invalid_timeout) ... ok
-test_lease_failure (test_deferred_flow_collector.DeferredFlowCollectorTests.test_lease_failure) ... ok
-test_monitor_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_monitor_timeout) ... ok
-test_receipt_rejected (test_deferred_flow_collector.DeferredFlowCollectorTests.test_receipt_rejected) ... ok
-test_revocation_after_lease (test_deferred_flow_collector.DeferredFlowCollectorTests.test_revocation_after_lease) ... ok
-test_start_success (test_deferred_flow_collector.DeferredFlowCollectorTests.test_start_success) ... ok
-test_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_timeout) ... ok
-
+REGRESSION_RUN=1
+......................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 14 tests in 0.009s
+Ran 182 tests in 5.273s
 
 OK
-TEST_RUN_1=PASS
+REGRESSION_RUN_1=PASS
 
-TEST_RUN=2
-test_authorization_denied (test_deferred_flow_collector.DeferredFlowCollectorTests.test_authorization_denied) ... ok
-test_ci_changed (test_deferred_flow_collector.DeferredFlowCollectorTests.test_ci_changed) ... ok
-test_database_mismatch (test_deferred_flow_collector.DeferredFlowCollectorTests.test_database_mismatch) ... ok
-test_existing_batch_denied (test_deferred_flow_collector.DeferredFlowCollectorTests.test_existing_batch_denied) ... ok
-test_failed_job (test_deferred_flow_collector.DeferredFlowCollectorTests.test_failed_job) ... ok
-test_final_success (test_deferred_flow_collector.DeferredFlowCollectorTests.test_final_success) ... ok
-test_invalid_identity (test_deferred_flow_collector.DeferredFlowCollectorTests.test_invalid_identity) ... ok
-test_invalid_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_invalid_timeout) ... ok
-test_lease_failure (test_deferred_flow_collector.DeferredFlowCollectorTests.test_lease_failure) ... ok
-test_monitor_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_monitor_timeout) ... ok
-test_receipt_rejected (test_deferred_flow_collector.DeferredFlowCollectorTests.test_receipt_rejected) ... ok
-test_revocation_after_lease (test_deferred_flow_collector.DeferredFlowCollectorTests.test_revocation_after_lease) ... ok
-test_start_success (test_deferred_flow_collector.DeferredFlowCollectorTests.test_start_success) ... ok
-test_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_timeout) ... ok
-
+REGRESSION_RUN=2
+......................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 14 tests in 0.009s
+Ran 182 tests in 5.419s
 
 OK
-TEST_RUN_2=PASS
+REGRESSION_RUN_2=PASS
 
-TEST_RUN=3
-test_authorization_denied (test_deferred_flow_collector.DeferredFlowCollectorTests.test_authorization_denied) ... ok
-test_ci_changed (test_deferred_flow_collector.DeferredFlowCollectorTests.test_ci_changed) ... ok
-test_database_mismatch (test_deferred_flow_collector.DeferredFlowCollectorTests.test_database_mismatch) ... ok
-test_existing_batch_denied (test_deferred_flow_collector.DeferredFlowCollectorTests.test_existing_batch_denied) ... ok
-test_failed_job (test_deferred_flow_collector.DeferredFlowCollectorTests.test_failed_job) ... ok
-test_final_success (test_deferred_flow_collector.DeferredFlowCollectorTests.test_final_success) ... ok
-test_invalid_identity (test_deferred_flow_collector.DeferredFlowCollectorTests.test_invalid_identity) ... ok
-test_invalid_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_invalid_timeout) ... ok
-test_lease_failure (test_deferred_flow_collector.DeferredFlowCollectorTests.test_lease_failure) ... ok
-test_monitor_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_monitor_timeout) ... ok
-test_receipt_rejected (test_deferred_flow_collector.DeferredFlowCollectorTests.test_receipt_rejected) ... ok
-test_revocation_after_lease (test_deferred_flow_collector.DeferredFlowCollectorTests.test_revocation_after_lease) ... ok
-test_start_success (test_deferred_flow_collector.DeferredFlowCollectorTests.test_start_success) ... ok
-test_timeout (test_deferred_flow_collector.DeferredFlowCollectorTests.test_timeout) ... ok
-
+REGRESSION_RUN=3
+......................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 14 tests in 0.009s
+Ran 182 tests in 5.472s
 
 OK
-TEST_RUN_3=PASS
-
-=== SOURCE VALIDATION ===
-f33460d8e5aab7eb944f39e3e2f2beb4200c7a11a01c1f73a41545b61d6317fb  core/deferred_flow_collector.py
-219701631d51b44d72376397a21c8da06d96894f46b1ea1b666d44da2faed3e3  tests/test_deferred_flow_collector.py
- M core/deferred_bridge.py
- M core/deferred_queue.py
- M tools/agent_runtime_daemon.py
- M tools/deferred_worker.py
-?? core/deferred_flow_binding.py
-?? core/deferred_flow_collector.py
-?? core/flow_lease.py
-?? tests/test_deferred_admin.py
-?? tests/test_deferred_admin_database.py
-?? tests/test_deferred_dispatch_guard.py
-?? tests/test_deferred_expiration.py
-?? tests/test_deferred_expiration_callback.py
-?? tests/test_deferred_flow_binding.py
-?? tests/test_deferred_flow_collector.py
-?? tests/test_deferred_flow_lease.py
-?? tests/test_deferred_isolation.py
-?? tests/test_deferred_lease_atomicity.py
-?? tests/test_deferred_live_binding.py
-?? tests/test_deferred_worker_expiration.py
-?? tools/deferred_admin.py
-?? tools/deferred_live_binding.py
+REGRESSION_RUN_3=PASS
 
 === FINAL CONTROLS ===
-COLLECTOR_IMPLEMENTED=1
-COLLECTOR_UNIT_TESTS=PASS
-TEST_LOOPS=3
-FULL_REGRESSION_PENDING=1
-START_FINAL_BINDING_PENDING=1
-TIMING_QUALIFICATION_PENDING=1
+COLLECTOR_INTEGRATION=PASS
+DEFERRED_REGRESSION=PASS
+INTEGRATION_LOOPS=3
+REGRESSION_LOOPS=3
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
+APPLICATION_FILES_MODIFIED=0
 PRODUCTION_DATABASE_OPENED=0
 PRODUCTION_GATES_EXECUTED=0
 RUNTIME_DEPLOYED=0
@@ -140,4 +91,4 @@ V87_STARTED=0
 BLIND_ACCESS=0
 SCIENTIFIC_PUBLICATION=0
 STEP_STATUS=PASS
-NEXT_ACTION=COLLECTOR_INTEGRATION_AND_REGRESSION
+NEXT_ACTION=START_FINAL_RUNTIME_WIRING
