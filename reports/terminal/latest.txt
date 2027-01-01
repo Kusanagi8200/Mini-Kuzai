@@ -1,171 +1,714 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:42:48Z
-SOURCE_COMMIT=6f80883c6155402f819f523c97f3b51665a02ff2
+TIMESTAMP_UTC=2027-01-01T03:43:27Z
+SOURCE_COMMIT=fda6d44e1255db78cc8aa98ed820e88efc065cab
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R4
-=== DEFERRED FLOW INTERFACES ===
-FILE=core/deferred_flow_binding.py
-FUNCTION=derive_flow_batch_id(record, phase, step, digest, mini_sha, agents_sha, now)
-FUNCTION=verified_flow_observations(phase, batch_id, jobs, receipt_lookup, started_ms, now_ms)
-FILE=core/deferred_queue.py
-FUNCTION=batch_profile(jobs)
-FUNCTION=require(ok, label)
-FUNCTION=identifier(value)
-FUNCTION=now()
-FUNCTION=__init__(self, path)
-FUNCTION=__enter__(self)
-FUNCTION=__exit__(self, *exc)
-FUNCTION=transaction(self)
-FUNCTION=worker_lock(self)
-FUNCTION=jobs(self, batch_id)
-FUNCTION=enqueue(self, batch_id, profile='v87')
-FUNCTION=next_queued(self)
-FUNCTION=claim(self, expected_job_id=None)
-FUNCTION=receipt_status(job_id, receipt)
-FUNCTION=finish(self, job_id, status, reason, receipt=None)
-FUNCTION=run_one(self, engine_ready, execute, expected_job_id=None)
-FUNCTION=recover_interrupted(self)
-FUNCTION=reconcile(self, job_id, verified_receipt)
-FILE=core/deferred_bridge.py
-FUNCTION=parse(command)
-FUNCTION=normalize(receipt, job_id)
-FUNCTION=dispatch(command, path, handlers)
-FUNCTION=__init__(self, path)
-FUNCTION=connect(self)
-FUNCTION=lookup(self, job_id, route=None)
-FUNCTION=execute_once(self, route, job_id, handler)
-FUNCTION=__init__(self, exchange=None)
-FUNCTION=execute(self, route, job_id)
-FUNCTION=receipt(self, job_id)
-FILE=tools/deferred_worker.py
-FUNCTION=private_file(path)
-FUNCTION=worker_lock(directory)
-FUNCTION=atomic_marker(path, value)
-FUNCTION=paused(directory)
-FUNCTION=tick(queue, transport, engine_ready, ci_ready, is_paused)
-FUNCTION=live_engine_ready()
-FUNCTION=live_ci_ready(directory)
-FUNCTION=main()
-FUNCTION=fresh()
-FILE=tools/start_runtime_binding.py
-FUNCTION=refresh_ci()
-FUNCTION=collect_qualified(commit, phase)
-FUNCTION=runtime_qualify(commit)
-FUNCTION=evaluate_request(step, digest, commit)
-FILE=tools/final_runtime_binding.py
-FUNCTION=no_final_receipt(step)
-FUNCTION=publisher_preflight(step, provenance)
-FUNCTION=check(step, digest, commit, clock=time.time)
-=== FLOW BINDING SOURCE ===
-"""Deferred DEV-FLOW identity and receipt evidence; never authorize publication."""
-import hashlib
-import json
-import re
-
-from core.deferred_queue import DeferredQueue, batch_profile, identifier
+STEP_ID=V87-C-004B-08B-R5
+=== FILE=core/flow_collection.py ===
+"""Collect bounded route evidence; never authorize a DEV-FLOW transition."""
 from core.flow_contract import evaluate
-from core.start_authorization import authorized
+from core.flow_monitor import match
 
+ORDER = ("ci-status-audit", "gogit-audit", "science-audit")
 
-def derive_flow_batch_id(
-    record, phase, step, digest, mini_sha, agents_sha, now
-):
-    if not isinstance(agents_sha, str):
+def collect(phase, control, database, monitor, clock, sleep, ci_source):
+    started = clock()
+    before = ci_source()
+    if type(before) is not dict or before.get("collection_status") != "OK":
         return None
-
-    if re.fullmatch(r"[a-f0-9]{40}", agents_sha) is None:
+    observations = {}
+    for route in ORDER:
+        result = control(route, timeout=150)
+        if type(result) is not dict:
+            return None
+        row = {k: result.get(k) for k in ("accepted","answer_pass","requests","tools","batch_id")}
+        if any(type(row[k]) is not int or row[k] != v for k,v in (("accepted",1),("answer_pass",1),("requests",2),("tools",1))):
+            return None
+        observations[route] = row
+        if route == ORDER[0] and ci_source() != before:
+            return None
+    if not evaluate(phase, observations):
         return None
-
-    if not authorized(
-        record, step, digest, mini_sha, now, command=phase
-    ):
+    if not match(phase, observations, database(), clock(), started):
         return None
+    for attempt in range(20):
+        if match(phase, observations, monitor(), clock(), started):
+            if ci_source() != before:
+                return None
+            return observations
+        if attempt < 19:
+            sleep(1)
+    return None
 
-    raw = json.dumps(
-        {
-            "authorization": record,
-            "agents_commit": agents_sha,
-        },
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode()
+SOURCE_EXPORT=PASS
+=== FILE=tools/start_evidence_adapter.py ===
+"""Acquire technical START evidence without authorizing or publishing."""
+from tools.export_ci_status import fetch
+from tools.dev_flow_ci_proof import exact_mini_proof
+from core.flow_ci_evidence import exact_ci
+from core.flow_contract import evaluate
 
-    return hashlib.sha256(
-        b"KUZAI-AGENTS:deferred-dev-flow:v1:" + raw
-    ).hexdigest()[:32]
-
-
-def verified_flow_observations(
-    phase, batch_id, jobs, receipt_lookup, started_ms, now_ms
-):
+def collect_start_evidence(mini_sha, agents_sha, ci_source, observe, clock, acquire=fetch, *, phase="START-DEV-FLOW"):
+    """Trusted caller supplies pinned commits and bounded observation collector.
+    Reacquire CI after observation; never infer operator authorization.
+    """
     try:
-        if not identifier(batch_id):
+        before = ci_source()
+        if not exact_ci(before, int(clock()), {"AGENTS_CPU_MAIN": agents_sha}):
             return None
-
-        if (
-            type(started_ms) is not int
-            or type(now_ms) is not int
-            or not 0 <= started_ms <= now_ms
-        ):
+        first = exact_mini_proof(acquire("Mini-Kuzai", mini_sha=mini_sha), mini_sha, int(clock()))
+        if first is None:
             return None
-
-        if batch_profile(jobs) != "flow":
+        observations = observe()
+        if not evaluate(phase, observations):
             return None
-
-        observations = {}
-
-        for job in jobs:
-            if (
-                job["batch_id"] != batch_id
-                or job["status"] != "SUCCEEDED"
-                or type(job["attempts"]) is not int
-                or job["attempts"] != 1
-            ):
-                return None
-
-            times = (
-                job["created_ms"],
-                job["started_ms"],
-                job["finished_ms"],
-            )
-
-            if any(type(value) is not int for value in times):
-                return None
-
-            created, started, finished = times
-
-            if not started_ms <= created <= started <= finished <= now_ms:
-                return None
-
-            key = job["job_id"]
-            stored = json.loads(job["receipt"])
-            trusted = receipt_lookup(key)
-
-            if stored != trusted:
-                return None
-
-            if DeferredQueue.receipt_status(key, trusted) != "SUCCEEDED":
-                return None
-
-            observations[job["route"]] = trusted
-
-        return observations if evaluate(phase, observations) else None
-
-    except (OSError, ValueError, TypeError, KeyError):
+        after = ci_source()
+        if after != before or not exact_ci(after, int(clock()), {"AGENTS_CPU_MAIN": agents_sha}):
+            return None
+        last = exact_mini_proof(acquire("Mini-Kuzai", mini_sha=mini_sha), mini_sha, int(clock()))
+        if last != first:
+            return None
+        return {"mini_sha": mini_sha, "agents_sha": agents_sha,
+                "mini_ci": last, "observations": observations}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, OverflowError):
         return None
 
 SOURCE_EXPORT=PASS
-=== GIT STATUS ===
-## main...origin/main
- M core/deferred_bridge.py
- M core/deferred_queue.py
- M tools/agent_runtime_daemon.py
- M tools/deferred_worker.py
-?? core/deferred_flow_binding.py
-?? tests/test_deferred_flow_binding.py
+=== FILE=core/deferred_queue.py ===
+"""Durable, bounded deferred-agent queue. No production transport."""
+
+import fcntl
+import json
+import os
+import re
+import sqlite3
+import stat
+import time
+import uuid
+
+from contextlib import contextmanager
+from pathlib import Path
+
+ROUTES = {
+    "KUZ-AUDIT": "gogit-audit",
+    "KUZ-MINI": "v87-result-audit",
+    "KUZ-CI": "ci-status-audit",
+}
+
+
+FLOW_ROUTES = {
+    "KUZ-CI": "ci-status-audit",
+    "KUZ-AUDIT": "gogit-audit",
+    "KUZ-MINI": "science-audit",
+}
+
+PROFILES = {"v87": ROUTES, "flow": FLOW_ROUTES}
+
+
+def batch_profile(jobs):
+    layout = [
+        (job["agent"], job["route"], job["position"])
+        for job in jobs
+    ]
+    for name, routes in PROFILES.items():
+        expected = [
+            (agent, route, position)
+            for position, (agent, route) in enumerate(routes.items())
+        ]
+        if layout == expected:
+            return name
+    raise ValueError("INVALID_BATCH_PROFILE")
+
+
+def require(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def identifier(value):
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"[a-f0-9]{32}", value) is not None
+    )
+
+
+def now():
+    return time.time_ns() // 1_000_000
+
+
+class DeferredQueue:
+
+    def __init__(self, path):
+        self.path = Path(path)
+        parent = self.path.parent
+
+        require(self.path.is_absolute(), "ABSOLUTE_PATH_REQUIRED")
+        require(parent.resolve() == parent, "UNSAFE_DIRECTORY")
+
+        s = parent.stat()
+
+        require(
+            stat.S_ISDIR(s.st_mode)
+            and s.st_uid == os.geteuid()
+            and not s.st_mode & 0o077,
+            "PRIVATE_DIRECTORY_REQUIRED"
+        )
+
+        require(not self.path.is_symlink(), "DATABASE_SYMLINK")
+
+        if not self.path.exists():
+            try:
+                fd = os.open(
+                    self.path,
+                    os.O_CREAT | os.O_EXCL |
+                    os.O_WRONLY | os.O_NOFOLLOW,
+                    0o600
+                )
+                os.close(fd)
+            except FileExistsError:
+                pass
+
+        s = self.path.lstat()
+
+        require(
+            stat.S_ISREG(s.st_mode)
+            and s.st_uid == os.geteuid()
+            and stat.S_IMODE(s.st_mode) == 0o600,
+            "PRIVATE_DATABASE_REQUIRED"
+        )
+
+        self.db = sqlite3.connect(
+            self.path, timeout=5, isolation_level=None
+        )
+
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA busy_timeout=5000")
+        self.db.execute("PRAGMA journal_mode=WAL")
+
+        with self.transaction():
+            version = self.db.execute(
+                "PRAGMA user_version"
+            ).fetchone()[0]
+
+            require(version in (0, 1), "UNSUPPORTED_QUEUE_SCHEMA")
+
+            if version == 0:
+                tables = self.db.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                ).fetchall()
+
+                require(not tables, "UNEXPECTED_DATABASE_CONTENT")
+
+                self.db.execute("""
+                    CREATE TABLE deferred_jobs (
+                        job_id TEXT PRIMARY KEY,
+                        batch_id TEXT NOT NULL,
+                        agent TEXT NOT NULL,
+                        route TEXT NOT NULL,
+                        position INTEGER NOT NULL,
+                        status TEXT NOT NULL CHECK(status IN (
+                            'QUEUED', 'RUNNING', 'SUCCEEDED',
+                            'FAILED', 'REVIEW_REQUIRED'
+                        )),
+                        attempts INTEGER NOT NULL DEFAULT 0
+                            CHECK(attempts IN (0,1)),
+                        created_ms INTEGER NOT NULL,
+                        started_ms INTEGER,
+                        finished_ms INTEGER,
+                        reason TEXT,
+                        receipt TEXT,
+                        UNIQUE(batch_id, agent)
+                    )
+                """)
+
+                self.db.execute("PRAGMA user_version=1")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.db.close()
+
+    @contextmanager
+    def transaction(self):
+        self.db.execute("BEGIN IMMEDIATE")
+
+        try:
+            yield
+            self.db.execute("COMMIT")
+        except BaseException:
+            self.db.execute("ROLLBACK")
+            raise
+
+    @contextmanager
+    def worker_lock(self):
+        lock = self.path.parent / "deferred-worker.lock"
+
+        fd = os.open(
+            lock,
+            os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK,
+            0o600
+        )
+
+        try:
+            s = os.fstat(fd)
+
+            require(
+                stat.S_ISREG(s.st_mode)
+                and s.st_uid == os.geteuid()
+                and stat.S_IMODE(s.st_mode) == 0o600,
+                "INVALID_WORKER_LOCK"
+            )
+
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            yield
+
+        finally:
+            os.close(fd)
+
+    def jobs(self, batch_id):
+        require(identifier(batch_id), "INVALID_BATCH_ID")
+
+        return [
+            dict(row)
+            for row in self.db.execute(
+                """
+                SELECT * FROM deferred_jobs
+                WHERE batch_id=?
+                ORDER BY position
+                """,
+                (batch_id,)
+            )
+        ]
+
+    def enqueue(self, batch_id, profile="v87"):
+        require(identifier(batch_id), "INVALID_BATCH_ID")
+        require(
+            type(profile) is str and profile in PROFILES,
+            "INVALID_PROFILE"
+        )
+
+        with self.transaction():
+            existing = self.jobs(batch_id)
+            if existing:
+                require(
+                    batch_profile(existing) == profile,
+                    "BATCH_PROFILE_CONFLICT"
+                )
+                return existing
+
+            for position, (agent, route) in enumerate(PROFILES[profile].items()):
+                self.db.execute(
+                    """
+                    INSERT INTO deferred_jobs (
+                        job_id, batch_id, agent, route, position,
+                        status, created_ms
+                    )
+                    VALUES (?, ?, ?, ?, ?, 'QUEUED', ?)
+                    ON CONFLICT(batch_id, agent) DO NOTHING
+                    """,
+                    (
+                        uuid.uuid4().hex,
+                        batch_id, agent, route, position, now()
+                    )
+                )
+
+        return self.jobs(batch_id)
+
+    def next_queued(self):
+        row = self.db.execute(
+            "SELECT * FROM deferred_jobs "
+            "WHERE status='QUEUED' AND attempts=0 "
+            "ORDER BY created_ms, batch_id, position LIMIT 1"
+        ).fetchone()
+        return dict(row) if row is not None else None
+
+    def claim(self, expected_job_id=None):
+        require(
+            expected_job_id is None or identifier(expected_job_id),
+            "INVALID_EXPECTED_JOB"
+        )
+        with self.transaction():
+            running = self.db.execute(
+                """
+                SELECT count(*) FROM deferred_jobs
+                WHERE status='RUNNING'
+                """
+            ).fetchone()[0]
+
+            if running:
+                return None
+
+            row = self.db.execute(
+                """
+                SELECT * FROM deferred_jobs
+                WHERE status='QUEUED' AND attempts=0
+                ORDER BY created_ms, batch_id, position
+                LIMIT 1
+                """
+            ).fetchone()
+
+            if row is None:
+                return None
+
+            if expected_job_id is not None and row["job_id"] != expected_job_id:
+                return None
+
+            batch_profile(self.jobs(row["batch_id"]))
+
+            result = self.db.execute(
+                """
+                UPDATE deferred_jobs
+                SET status='RUNNING', attempts=1, started_ms=?
+                WHERE job_id=? AND status='QUEUED' AND attempts=0
+                """,
+                (now(), row["job_id"])
+            )
+
+            require(result.rowcount == 1, "CLAIM_CONFLICT")
+
+            return dict(row)
+
+    @staticmethod
+    def receipt_status(job_id, receipt):
+        require(type(receipt) is dict, "INVALID_RECEIPT")
+
+        require(
+            set(receipt) == {
+                "accepted", "answer_pass", "requests",
+                "tools", "batch_id"
+            },
+            "INVALID_RECEIPT_FIELDS"
+        )
+
+        require(receipt["batch_id"] == job_id, "RECEIPT_ID_MISMATCH")
+
+        for key in ("accepted", "answer_pass"):
+            require(
+                type(receipt[key]) is int and receipt[key] in (0, 1),
+                "INVALID_RECEIPT_FLAG"
+            )
+
+        for key in ("requests", "tools"):
+            require(
+                type(receipt[key]) is int and 0 <= receipt[key] <= 4,
+                "INVALID_RECEIPT_COUNT"
+            )
+
+        if receipt["answer_pass"] == 1:
+            require(
+                receipt["accepted"] == 1
+                and receipt["requests"] == 2
+                and receipt["tools"] == 1,
+                "INVALID_SUCCESS_RECEIPT"
+            )
+
+            return "SUCCEEDED"
+
+        return "FAILED"
+
+    def finish(self, job_id, status, reason, receipt=None):
+        require(
+            status in ("SUCCEEDED", "FAILED", "REVIEW_REQUIRED"),
+            "INVALID_FINAL_STATUS"
+        )
+
+        with self.transaction():
+            result = self.db.execute(
+                """
+                UPDATE deferred_jobs
+                SET status=?, finished_ms=?, reason=?, receipt=?
+                WHERE job_id=? AND status='RUNNING'
+                """,
+                (
+                    status, now(), reason,
+                    json.dumps(receipt, sort_keys=True)
+                        if receipt is not None else None,
+                    job_id
+                )
+            )
+
+            require(result.rowcount == 1, "FINISH_CONFLICT")
+
+    def run_one(self, engine_ready, execute, expected_job_id=None):
+        try:
+            with self.worker_lock():
+
+                try:
+                    ready = engine_ready()
+                except (OSError, ValueError, TimeoutError):
+                    ready = False
+
+                if ready is not True:
+                    return {"status": "DEFERRED"}
+
+                job = self.claim(expected_job_id)
+
+                if job is None:
+                    return {"status": "IDLE_OR_RECOVERY_REQUIRED"}
+
+                job_id = job["job_id"]
+
+                try:
+                    receipt = execute(job["route"], job_id)
+                    status = self.receipt_status(job_id, receipt)
+
+                except Exception:
+                    self.finish(
+                        job_id,
+                        "REVIEW_REQUIRED",
+                        "DISPATCH_UNCERTAIN"
+                    )
+
+                    return {
+                        "status": "REVIEW_REQUIRED",
+                        "job_id": job_id,
+                    }
+
+                self.finish(job_id, status, "RECEIPT_VERIFIED", receipt)
+
+                return {
+                    "status": status,
+                    "job_id": job_id,
+                }
+
+        except BlockingIOError:
+            return {"status": "BUSY"}
+
+    def recover_interrupted(self):
+        with self.worker_lock():
+            with self.transaction():
+                result = self.db.execute(
+                    """
+                    UPDATE deferred_jobs
+                    SET status='REVIEW_REQUIRED',
+                        reason='WORKER_INTERRUPTED',
+                        finished_ms=?
+                    WHERE status='RUNNING'
+                    """,
+                    (now(),)
+                )
+
+                return result.rowcount
+
+    def reconcile(self, job_id, verified_receipt):
+        require(identifier(job_id), "INVALID_JOB_ID")
+
+        status = self.receipt_status(job_id, verified_receipt)
+
+        with self.worker_lock():
+            with self.transaction():
+                result = self.db.execute(
+                    """
+                    UPDATE deferred_jobs
+                    SET status=?, reason='RECOVERED_RECEIPT',
+                        finished_ms=?, receipt=?
+                    WHERE job_id=? AND status='REVIEW_REQUIRED'
+                    """,
+                    (
+                        status, now(),
+                        json.dumps(verified_receipt, sort_keys=True),
+                        job_id
+                    )
+                )
+
+                require(result.rowcount == 1, "RECONCILIATION_DENIED")
+
+        return status
+
+SOURCE_EXPORT=PASS
+=== FILE=core/deferred_bridge.py ===
+"""Durable, identity-bound deferred agent transport."""
+import json
+import os
+import re
+import sqlite3
+import stat
+from contextlib import closing
+from pathlib import Path
+
+ROUTES = {
+    "gogit": "gogit-audit",
+    "v87": "v87-result-audit",
+    "science": "science-audit",
+    "ci": "ci-status-audit",
+}
+
+
+def parse(command):
+    if not isinstance(command, str):
+        return None
+    match = re.fullmatch(
+        r"defer-(gogit|v87|science|ci|receipt):([0-9a-f]{32})",
+        command,
+    )
+    return match.groups() if match else None
+
+
+def normalize(receipt, job_id):
+    keys = {"accepted", "answer_pass", "requests", "tools"}
+    if not isinstance(receipt, dict):
+        raise ValueError("Invalid receipt")
+    if set(receipt) not in (keys, keys | {"batch_id"}):
+        raise ValueError("Invalid receipt keys")
+    if any(type(receipt[k]) is not int for k in keys):
+        raise ValueError("Invalid receipt types")
+
+    a, p, r, t = (
+        receipt[k] for k in
+        ("accepted", "answer_pass", "requests", "tools")
+    )
+    if a not in (0, 1) or p not in (0, 1):
+        raise ValueError("Invalid receipt flags")
+    if not (0 <= r <= 4 and 0 <= t <= 4):
+        raise ValueError("Invalid receipt counters")
+    if not a and (p or r or t):
+        raise ValueError("Invalid rejection")
+    if p and (a, r, t) != (1, 2, 1):
+        raise ValueError("Invalid success")
+    if receipt.get("batch_id") != job_id:
+        if "batch_id" in receipt or (a, p, r, t) != (0, 0, 0, 0):
+            raise ValueError("Receipt identity mismatch")
+
+    return {**receipt, "batch_id": job_id}
+
+
+class ReceiptJournal:
+    def __init__(self, path):
+        self.path = Path(path)
+        parent = self.path.parent
+        if not self.path.is_absolute() or parent.resolve() != parent:
+            raise ValueError("Invalid journal path")
+
+        info = parent.stat()
+        if info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
+            raise ValueError("Unsafe journal directory")
+
+        try:
+            fd = os.open(
+                self.path,
+                os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW,
+                0o600,
+            )
+            os.close(fd)
+        except FileExistsError:
+            pass
+
+        with closing(self.connect()) as db, db:
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS receipts (
+                    job_id TEXT PRIMARY KEY,
+                    route TEXT NOT NULL,
+                    receipt TEXT
+                )
+            """)
+
+    def connect(self):
+        info = self.path.lstat()
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != os.geteuid()
+            or stat.S_IMODE(info.st_mode) != 0o600
+            or info.st_nlink != 1
+        ):
+            raise ValueError("Unsafe journal file")
+
+        db = sqlite3.connect(self.path, timeout=5)
+        db.execute("PRAGMA synchronous=FULL")
+        return db
+
+    def lookup(self, job_id, route=None):
+        with closing(self.connect()) as db:
+            row = db.execute(
+                "SELECT route, receipt FROM receipts WHERE job_id=?",
+                (job_id,),
+            ).fetchone()
+
+        if row is None:
+            return {"deferred_state": "MISSING"}
+        if route is not None and row[0] != route:
+            return {"deferred_state": "ROUTE_MISMATCH"}
+        if row[1] is None:
+            return {"deferred_state": "REVIEW_REQUIRED"}
+
+        return normalize(json.loads(row[1]), job_id)
+
+    def execute_once(self, route, job_id, handler):
+        with closing(self.connect()) as db, db:
+            inserted = db.execute(
+                "INSERT INTO receipts(job_id,route) VALUES(?,?) "
+                "ON CONFLICT(job_id) DO NOTHING",
+                (job_id, route),
+            ).rowcount
+
+        if inserted != 1:
+            return self.lookup(job_id, route)
+
+        # The claim is committed before the handler receives control.
+        # An interrupted execution must never be replayed automatically.
+        try:
+            receipt = normalize(handler(job_id), job_id)
+        except Exception:
+            return {"deferred_state": "REVIEW_REQUIRED"}
+
+        with closing(self.connect()) as db, db:
+            changed = db.execute(
+                "UPDATE receipts SET receipt=? "
+                "WHERE job_id=? AND route=? AND receipt IS NULL",
+                (json.dumps(receipt), job_id, route),
+            ).rowcount
+            if changed != 1:
+                raise ValueError("Receipt persistence failed")
+
+        return receipt
+
+
+def dispatch(command, path, handlers):
+    parsed = parse(command)
+    if parsed is None:
+        return {"accepted": 0}
+
+    name, job_id = parsed
+
+    try:
+        journal = ReceiptJournal(path)
+        if name == "receipt":
+            return journal.lookup(job_id)
+        route = ROUTES[name]
+        return journal.execute_once(route, job_id, handlers[route])
+    except (OSError, sqlite3.Error, ValueError, KeyError):
+        return {"deferred_state": "REVIEW_REQUIRED"}
+
+
+class DeferredTransport:
+    def __init__(self, exchange=None):
+        if exchange is None:
+            from core.runtime_control import control
+            exchange = control
+        self.exchange = exchange
+
+    def execute(self, route, job_id):
+        names = {route: name for name, route in ROUTES.items()}
+        command = f"defer-{names[route]}:{job_id}"
+        if parse(command) is None:
+            raise ValueError("Invalid deferred command")
+        return self.exchange(command, timeout=180)
+
+    def receipt(self, job_id):
+        command = f"defer-receipt:{job_id}"
+        if parse(command) is None:
+            raise ValueError("Invalid receipt command")
+        return self.exchange(command, timeout=15)
+
+SOURCE_EXPORT=PASS
+SOURCE_INVENTORY=PASS
+=== DEFERRED TIMER ===
+TimersMonotonic={ OnUnitInactiveUSec=15s ; next_elapse=2h 58min 1.304288s }
+TimersMonotonic={ OnBootUSec=30s ; next_elapse=30s }
+ActiveState=active
+SubState=waiting
 === SERVICES ===
 MainPID=1003
 Id=kuz-tensa.service
@@ -177,6 +720,7 @@ ActiveState=active
 SOURCE_MODIFIED=0
 APPLICATION_COMMIT=0
 APPLICATION_PUSH=0
+SERVICE_RESTARTED=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
 STEP_STATUS=PASS
