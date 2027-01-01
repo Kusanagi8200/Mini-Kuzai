@@ -1,13 +1,28 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:57:16Z
-SOURCE_COMMIT=cb3d019e85809edb561fed10f21e9f79280f0894
+TIMESTAMP_UTC=2027-01-01T03:57:42Z
+SOURCE_COMMIT=0e18e8a4dbef06453eed67536ecf5f3de780f58e
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8E
-LAB_PATH=/var/tmp/V87-C-004B-08B-R8E-bG0Hgd
-Running as unit: v87-guard-tests-1798775833.service
+STEP_ID=V87-C-004B-08B-R8F
+LAB_PATH=/var/tmp/V87-C-004B-08B-R8F-FzthlP
+=== TEST FIXTURE DIFF ===
+--- tests/test_deferred_flow_binding.py	2027-01-01 04:14:38.352201358 +0100
++++ /var/tmp/V87-C-004B-08B-R8F-FzthlP/source/tests/test_deferred_flow_binding.py	2027-01-01 04:57:38.817680244 +0100
+@@ -54,10 +54,7 @@
+         self.queue.enqueue(self.batch, profile=profile)
+
+         for _ in range(3):
+-            result = tick(
+-                self.queue, self.transport,
+-                lambda: True, lambda: True, lambda: False
+-            )
++            result = tick(self.queue, self.transport, lambda: True, lambda: True, lambda: False, flow_allowed=lambda job: profile == 'flow')
+             self.assertEqual(result["status"], "SUCCEEDED")
+
+         return self.queue.jobs(self.batch), started
+Running as unit: v87-guard-retest-1798775858.service
 SANDBOX_PREFLIGHT=PASS
 test_idempotent_transport (test_deferred_bridge.DeferredBridgeTest.test_idempotent_transport) ... ok
 test_interrupted_handler (test_deferred_bridge.DeferredBridgeTest.test_interrupted_handler) ... ok
@@ -29,11 +44,11 @@ test_revocation_after_claim (test_deferred_dispatch_guard.DispatchGuardTest.test
 test_v87_unchanged (test_deferred_dispatch_guard.DispatchGuardTest.test_v87_unchanged) ... ok
 test_authorization_identity (test_deferred_flow_binding.FlowDeferredTest.test_authorization_identity) ... ok
 test_expired_or_unsafe_authorization (test_deferred_flow_binding.FlowDeferredTest.test_expired_or_unsafe_authorization) ... ok
-test_flow_acceptance_both_phases (test_deferred_flow_binding.FlowDeferredTest.test_flow_acceptance_both_phases) ... FAIL
-test_missing_receipt (test_deferred_flow_binding.FlowDeferredTest.test_missing_receipt) ... FAIL
+test_flow_acceptance_both_phases (test_deferred_flow_binding.FlowDeferredTest.test_flow_acceptance_both_phases) ... ok
+test_missing_receipt (test_deferred_flow_binding.FlowDeferredTest.test_missing_receipt) ... ok
 test_profile_collision (test_deferred_flow_binding.FlowDeferredTest.test_profile_collision) ... ok
 test_profile_order (test_deferred_flow_binding.FlowDeferredTest.test_profile_order) ... ok
-test_stale_evidence (test_deferred_flow_binding.FlowDeferredTest.test_stale_evidence) ... FAIL
+test_stale_evidence (test_deferred_flow_binding.FlowDeferredTest.test_stale_evidence) ... ok
 test_v87_not_flow_evidence (test_deferred_flow_binding.FlowDeferredTest.test_v87_not_flow_evidence) ... ok
 test_changed_record (test_deferred_flow_lease.FlowLeaseTest.test_changed_record) ... ok
 test_conflicting_file (test_deferred_flow_lease.FlowLeaseTest.test_conflicting_file) ... ok
@@ -74,73 +89,31 @@ test_recover_receipt (test_deferred_worker.WorkerTest.test_recover_receipt) ... 
 test_unavailable (test_deferred_worker.WorkerTest.test_unavailable) ... ok
 test_unknown_receipt_blocks (test_deferred_worker.WorkerTest.test_unknown_receipt_blocks) ... ok
 
-======================================================================
-FAIL: test_flow_acceptance_both_phases (test_deferred_flow_binding.FlowDeferredTest.test_flow_acceptance_both_phases)
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/mnt/tests/test_deferred_flow_binding.py", line 85, in test_flow_acceptance_both_phases
-    jobs, started = self.complete("flow")
-                    ^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/tests/test_deferred_flow_binding.py", line 61, in complete
-    self.assertEqual(result["status"], "SUCCEEDED")
-AssertionError: 'AUTH_DENIED' != 'SUCCEEDED'
-- AUTH_DENIED
-+ SUCCEEDED
+Ran 64 tests in 2.520s
 
-
-======================================================================
-FAIL: test_missing_receipt (test_deferred_flow_binding.FlowDeferredTest.test_missing_receipt)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/mnt/tests/test_deferred_flow_binding.py", line 101, in test_missing_receipt
-    jobs, started = self.complete("flow")
-                    ^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/tests/test_deferred_flow_binding.py", line 61, in complete
-    self.assertEqual(result["status"], "SUCCEEDED")
-AssertionError: 'AUTH_DENIED' != 'SUCCEEDED'
-- AUTH_DENIED
-+ SUCCEEDED
-
-
-======================================================================
-FAIL: test_stale_evidence (test_deferred_flow_binding.FlowDeferredTest.test_stale_evidence)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/mnt/tests/test_deferred_flow_binding.py", line 110, in test_stale_evidence
-    jobs, started = self.complete("flow")
-                    ^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/tests/test_deferred_flow_binding.py", line 61, in complete
-    self.assertEqual(result["status"], "SUCCEEDED")
-AssertionError: 'AUTH_DENIED' != 'SUCCEEDED'
-- AUTH_DENIED
-+ SUCCEEDED
-
-
-----------------------------------------------------------------------
-Ran 64 tests in 2.154s
-
-FAILED (failures=3)
+OK
 TESTS_EXPECTED=64
 TESTS_RUN=64
-TEST_FAILURES=3
+TEST_FAILURES=0
 TEST_ERRORS=0
 TEST_SKIPPED=0
-Finished with result: exit-code
-Main processes terminated with: code=exited/status=1
-Service runtime: 2.267s
-CPU time consumed: 432ms
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 2.636s
+CPU time consumed: 462ms
 Memory peak: 512.0K
 Memory swap peak: 0B
-TEST_EXIT_CODE=1
+TEST_EXIT_CODE=0
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
+APPLICATION_GUARD_MODIFIED=0
 SOURCE_MODIFIED=0
-TESTS_CREATED_IN_LAB=10
 DATABASE_MIGRATION=0
 RUNTIME_DEPLOYED=0
 APPLICATION_COMMIT=0
 APPLICATION_PUSH=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
-STEP_STATUS=FAIL
-NEXT_ACTION=GUARD_TEST_CORRECTION
+STEP_STATUS=PASS
+NEXT_ACTION=PERSIST_TESTS_AND_LIVE_LEASE_CALLBACK
