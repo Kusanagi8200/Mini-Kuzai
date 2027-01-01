@@ -1,87 +1,30 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:14:13Z
-SOURCE_COMMIT=6fd4fa800c94c4aa9d4f90f4a6f15065d36b6b0c
+TIMESTAMP_UTC=2027-01-01T02:19:04Z
+SOURCE_COMMIT=c363c5c9067e1a689f21eeb9ca732250096f000d
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-06A
-kuzai-agents.service=ACTIVE
-kuz-tensa.service=ACTIVE
-kuzai-monitor-export.timer=ACTIVE
-apache2.service=ACTIVE
-PRODUCTION_BASELINE=PASS
-PACKAGE_INTEGRITY=PASS
-SERVICE_UNIT_MATCH=PASS
-RUNNING_TASKS=0
-DATABASE_INTEGRITY=PASS
-AGENTS_HEALTH=PASS
-LIVE_SHA256=b31001608e87b571546a7d81a78fe98366a3ee19a139bc66f96595eee10fceda
-/opt/kuzai-monitor-export/monitor_export.py=MATCH
-LIVE_SHA256=d8d04b9c13ca1b23637f4da90d6b840b8319a876abd8460034b4865d3f95fe61
-/var/www/html/KUZAI-MONITOR/app/agent_metrics.php=MATCH
-LIVE_RENDERER_EXACT_MATCHES=1
-MONITOR_BASELINE=PASS
-=== ETAT DU DEPOT MONITOR ===
-## main...origin/main
-72faacc8dcb943b3e2700558f6b354ad90c8dc55
-./INITIAL_STATE: Réussi
-./monitor/agent_metrics.php: Réussi
-./monitor/agent_render.js: Réussi
-./tools/monitor_export.py: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T021410Z-V87-06A-YcnjFT
-BACKUP_INTEGRITY=PASS
-V87_MONITOR_TOOL_REGISTERED=1
-V87_MONITOR_TEST_CREATED=1
-No syntax errors detected in monitor/agent_metrics.php
-test_all_ten_metrics_and_numeric_output (test_ci_status_monitor_gogit.CIStatusGogitTest.test_all_ten_metrics_and_numeric_output) ... ok
-test_apache_denial_not_generic_command_failure (test_ci_status_monitor_gogit.CIStatusGogitTest.test_apache_denial_not_generic_command_failure) ... ok
-test_bounded_gogit_timeout_preserves_other_audits (test_ci_status_monitor_gogit.CIStatusGogitTest.test_bounded_gogit_timeout_preserves_other_audits) ... ok
-test_failures_block_qualification (test_ci_status_monitor_gogit.CIStatusGogitTest.test_failures_block_qualification) ... ok
-test_grouped_script_syntax_and_guard (test_ci_status_monitor_gogit.CIStatusGogitTest.test_grouped_script_syntax_and_guard) ... ok
-test_preflight_failure_never_calls_runtime_audit (test_ci_status_monitor_gogit.CIStatusGogitTest.test_preflight_failure_never_calls_runtime_audit) ... ok
-test_real_private_telemetry_projects_only_named_metadata (test_ci_status_monitor_gogit.CIStatusMonitorTest.test_real_private_telemetry_projects_only_named_metadata) ... ok
-test_wrong_old_or_duplicate_batch_rejected (test_ci_status_monitor_gogit.CIStatusMonitorTest.test_wrong_old_or_duplicate_batch_rejected) ... ok
-test_duplicate (test_flow_monitor.FlowMonitorTests.test_duplicate) ... ok
-test_old_batch (test_flow_monitor.FlowMonitorTests.test_old_batch) ... ok
-test_stale_future (test_flow_monitor.FlowMonitorTests.test_stale_future) ... ok
-test_valid (test_flow_monitor.FlowMonitorTests.test_valid) ... ok
-test_wrong_tool (test_flow_monitor.FlowMonitorTests.test_wrong_tool) ... ok
-test_missing_database_not_created (test_monitor_export.MonitorExportTests.test_missing_database_not_created) ... ok
-test_snapshot (test_monitor_export.MonitorExportTests.test_snapshot) ... ok
-test_contract (test_monitor_inventory_contract.MonitorInventoryContractTest.test_contract) ... ok
-test_collector (test_monitor_layout.LayoutTests.test_collector) ... ok
-test_layout (test_monitor_layout.LayoutTests.test_layout) ... ok
-test_patch (test_monitor_patch.MonitorPatchTests.test_patch) ... ok
-test_bad_types_ids_tools_limits_and_shapes (test_monitor_semantics.MonitorBoundaryTest.test_bad_types_ids_tools_limits_and_shapes) ... ok
-test_exact_fresh_export_and_age_limits (test_monitor_semantics.MonitorBoundaryTest.test_exact_fresh_export_and_age_limits) ... ok
-test_nested_extra_fields_rejected_without_leakage (test_monitor_semantics.MonitorBoundaryTest.test_nested_extra_fields_rejected_without_leakage) ... ok
-test_unknown_and_rejected_are_preserved_as_metadata (test_monitor_semantics.MonitorBoundaryTest.test_unknown_and_rejected_are_preserved_as_metadata) ... ok
-test_historical_and_observed_semantics (test_monitor_semantics.MonitorRenderTest.test_historical_and_observed_semantics) ... ok
-test_php_to_renderer (test_monitor_semantics.MonitorRenderTest.test_php_to_renderer) ... ok
-test_unknown_rejection_and_unavailable (test_monitor_semantics.MonitorRenderTest.test_unknown_rejection_and_unavailable) ... ok
-test_exact_renderer_upgrade_preserves_layout (test_monitor_semantics.MonitorUpgradeTest.test_exact_renderer_upgrade_preserves_layout) ... ok
-test_unit_contract (test_monitor_wal.MonitorWalTests.test_unit_contract) ... ok
-test_writer_lifecycle (test_monitor_wal.MonitorWalTests.test_writer_lifecycle) ... ok
-test_audit_contract (test_scientific_monitor.ScientificMonitorTest.test_audit_contract) ... ok
-test_scientific_tool (test_scientific_monitor.ScientificMonitorTest.test_scientific_tool) ... ok
-test_v87_metadata_end_to_end (test_v87_monitor.V87MonitorTest.test_v87_metadata_end_to_end) ... ok
-
-----------------------------------------------------------------------
-Ran 32 tests in 3.040s
-
-OK
- M monitor/agent_metrics.php
- M monitor/agent_render.js
- M tools/monitor_export.py
-?? tests/test_v87_monitor.py
-PRODUCTION_PREFLIGHT=PASS
-V87_MONITOR_SOURCE_TESTS=PASS
-AGENTS_PID_UNCHANGED=PASS
-EXTENSA_PID_UNCHANGED=PASS
-SOURCE_COMMITTED=0
-RUNTIME_DEPLOYED=0
-TRAINING_STARTED=0
-BLIND_ACCESS=0
-STEP_STATUS=PASS
-NEXT_ACTION=GROUPED_PRODUCTION_DEPLOYMENT
+STEP_ID=V87-C-004B-06B
+DEPLOYMENT_BACKUP=/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh
+PRODUCTION_CONTROLLER_SYNTAX=PASS
+Traceback (most recent call last):
+  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 451, in <module>
+    main()
+  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 437, in main
+    prepare(folder, P(sys.argv[3]), sys.argv[4])
+  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 177, in prepare
+    before = current(dest)
+             ^^^^^^^^^^^^^
+  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 90, in current
+    raw, mode, gid = m.read_file(path)
+                     ^^^^^^^^^^^^^^^^^
+  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/v87_runtime_migration.py", line 88, in read_file
+    require(info.st_size <= 4 * 1024 * 1024, "FILE_TOO_LARGE")
+  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/v87_runtime_migration.py", line 34, in require
+    raise ValueError(message)
+ValueError: FILE_TOO_LARGE
+FAILED_STAGE=PRODUCTION_BACKUP
+ERROR_LINE=2986
+STEP_STATUS=FAIL
+NEXT_ACTION=CORRECTION
