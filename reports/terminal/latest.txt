@@ -1,115 +1,237 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:43:38Z
-SOURCE_COMMIT=b91e06d89d2c8a7cc05d6e2055c869c725263a85
+TIMESTAMP_UTC=2027-01-01T04:45:13Z
+SOURCE_COMMIT=d02af4e0912b98c3fb70cdd5b9dcb48123a46bff
 
-STEP_ID=V87-C-004B-09F
-UTC=20270101T044321Z
+STEP_ID=V87-C-004B-09G
+UTC=20270101T044456Z
 
 === SOURCE INTEGRITY ===
 tools/start_runtime_binding.py: Réussi
-tools/start_privileged_gate.py: Réussi
-tools/final_runtime_binding.py: Réussi
-tools/public-audits/step12_start_runtime.py: Réussi
+tools/deferred_flow_observer.py: Réussi
+tests/test_deferred_flow_observer.py: Réussi
 core/deferred_flow_collector.py: Réussi
 
-=== BACKUP ===
-tracked.patch: Réussi
-staged.patch: Réussi
-git-status.txt: Réussi
-source-commit.txt: Réussi
-untracked.list: Réussi
-untracked.tar: Réussi
-start_runtime_binding.py: Réussi
-absent-files.txt: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T044321Z-V87-C-004B-09F-Cd65IL
-BACKUP_INTEGRITY=PASS
+=== HISTORICAL TEST INVENTORY ===
 
-=== LIVE OBSERVER IMPLEMENTATION ===
-LIVE_OBSERVER_IMPLEMENTED=1
-AUTHORIZED_GATE_DEFERRED_BINDING=1
+TEST_FILE=tests/test_dev_flow_ci_proof.py
+TEST_COUNT=1
+IMPORTS=tools.dev_flow_ci_proof
+TEST=test_exact
 
-=== OBSERVER TEST CREATION ===
+TEST_FILE=tests/test_dev_flow_extensa_runtime.py
+TEST_COUNT=5
+IMPORTS=pathlib,unittest.mock
+TEST=test_selected_active_engine_only
+TEST=test_inactive_extensa_has_no_legacy_fallback
+TEST=test_both_phases_use_the_stable_extensa_pid
+TEST=test_missing_engine_denies_both_phases
+TEST=test_engine_restart_denies_both_phases
 
-=== OBSERVER QUALIFICATION ===
-............
-----------------------------------------------------------------------
-Ran 12 tests in 0.010s
+TEST_FILE=tests/test_final_gate.py
+TEST_COUNT=7
+IMPORTS=core.final_gate,core.flow_contract
+TEST=test_complete
+TEST=test_each_gate_required
+TEST=test_failed_observation
+TEST=test_preflight_does_not_require_future_receipts
+TEST=test_every_prerequisite_is_required
+TEST=test_closure_evidence_cannot_substitute_for_preflight
+TEST=test_failed_or_reused_batch_denied
 
-OK
-OBSERVER_RUN_1=PASS
-............
-----------------------------------------------------------------------
-Ran 12 tests in 0.010s
+TEST_FILE=tests/test_final_provenance.py
+TEST_COUNT=7
+IMPORTS=pathlib,tools,unittest.mock
+TEST=test_exact_provenance
+TEST=test_missing_and_modified_objects
+TEST=test_wrong_ancestry_and_head_change
+TEST=test_invalid_receipt_and_editorial
+TEST=test_private_or_training_report_even_if_rehashed
+TEST=test_duplicate_json_key
+TEST=test_committed_blob_not_working_copy_or_symlink
 
-OK
-OBSERVER_RUN_2=PASS
-............
-----------------------------------------------------------------------
-Ran 12 tests in 0.010s
+TEST_FILE=tests/test_final_runtime_binding.py
+TEST_COUNT=6
+IMPORTS=core.flow_contract,tools,unittest.mock
+TEST=test_exact_authorized_synthetic_path
+TEST=test_missing_or_wrong_phase_denies_before_any_runtime
+TEST=test_runtime_or_preflight_failure_and_changed_evidence
+TEST=test_expired_or_replayed_denied
+TEST=test_publisher_read_only_exact_result
+TEST=test_refresh_requires_exact_success
 
-OK
-OBSERVER_RUN_3=PASS
+TEST_FILE=tests/test_flow_ci_evidence.py
+TEST_COUNT=1
+IMPORTS=core.flow_ci_evidence,unittest.mock
+TEST=test_exact_and_rejections
+
+TEST_FILE=tests/test_flow_collection.py
+TEST_COUNT=4
+IMPORTS=core.flow_collection,core.flow_monitor
+TEST=test_complete
+TEST=test_stop
+TEST=test_monitor_missing
+TEST=test_database_mismatch
+
+TEST_FILE=tests/test_flow_contract.py
+TEST_COUNT=5
+IMPORTS=core.flow_contract
+TEST=test_valid
+TEST=test_missing
+TEST=test_failed_or_boolean
+TEST=test_duplicate_batch
+TEST=test_unknown_phase
+
+TEST_FILE=tests/test_flow_monitor.py
+TEST_COUNT=5
+IMPORTS=core.flow_monitor
+TEST=test_valid
+TEST=test_stale_future
+TEST=test_wrong_tool
+TEST=test_duplicate
+TEST=test_old_batch
+
+TEST_FILE=tests/test_flow_receipt_source.py
+TEST_COUNT=3
+IMPORTS=core.flow_receipt_source,unittest.mock
+TEST=test_blob
+TEST=test_duplicate
+TEST=test_missing
+
+TEST_FILE=tests/test_flow_receipts.py
+TEST_COUNT=5
+IMPORTS=core.flow_receipts
+TEST=test_valid
+TEST=test_wrong_commit
+TEST=test_wrong_media
+TEST=test_training
+TEST=test_missing
+
+TEST_FILE=tests/test_start_authorization.py
+TEST_COUNT=1
+IMPORTS=core.start_authorization
+TEST=test_exact_and_denials
+
+TEST_FILE=tests/test_start_evidence_adapter.py
+TEST_COUNT=1
+IMPORTS=tools.start_evidence_adapter,unittest.mock
+TEST=test_collection_and_denials
+
+TEST_FILE=tests/test_start_gate.py
+TEST_COUNT=3
+IMPORTS=core.flow_contract,core.start_gate
+TEST=test_complete
+TEST=test_each_gate_required
+TEST=test_extra_and_failed_observation
+
+TEST_FILE=tests/test_start_gate_hardening.py
+TEST_COUNT=2
+IMPORTS=pathlib,tools,unittest.mock
+TEST=test_foreign_remote
+TEST=test_existing_receipt
+
+TEST_FILE=tests/test_start_privileged_gate.py
+TEST_COUNT=2
+IMPORTS=tools,unittest.mock
+TEST=test_denial_and_recheck
+TEST=test_missing_authorization
+
+TEST_FILE=tests/test_start_runtime_binding.py
+TEST_COUNT=3
+IMPORTS=tools,unittest.mock
+TEST=test_wrong_host
+TEST=test_fixed_callback
+TEST=test_wrong_head
+
+HISTORICAL_TEST_COUNT=61
+HISTORICAL_TEST_INVENTORY=PASS
+
+=== TIMING SOURCE INVENTORY ===
+
+FILE=tools/start_runtime_binding.py
+LINE=15 TIMEOUT=100
+
+FILE=tools/final_runtime_binding.py
+LINE=24 TIMEOUT=120
+
+FILE=tools/start_privileged_gate.py
+LINE=40 TIMEOUT=15
+
+FILE=tools/deferred_flow_observer.py
+LINE=65 TIMEOUT=timeout
+LINE=65 INTERVAL=1
+
+FILE=core/deferred_flow_collector.py
+
+FILE=core/deferred_bridge.py
+LINE=96 TIMEOUT=5
+LINE=175 TIMEOUT=180
+LINE=181 TIMEOUT=15
+
+FILE=tools/deferred_worker.py
+LINE=222 TIMEOUT=60
+LINE=185 TIMEOUT=2
+LINE=179 TIMEOUT=5
+LINE=188 TIMEOUT=3
+
+FILE=tools/start_evidence_adapter.py
+
+FILE=tools/public-audits/step12_start_runtime.py
+LINE=66 TIMEOUT=10
+LINE=24 TIMEOUT=10
+LINE=44 TIMEOUT=10
+
+FILE=core/runtime_control.py
+
+FILE=tools/export_ci_status.py
+LINE=47 TIMEOUT=timeout
+
+TIMING_INVENTORY=PASS
+
+=== SYSTEMD TIMING ===
+TimersMonotonic={ OnUnitInactiveUSec=15s ; next_elapse=3h 59min 20.875942s }
+TimersMonotonic={ OnBootUSec=30s ; next_elapse=30s }
+AccuracyUSec=1s
+RandomizedDelayUSec=0
+ActiveState=active
+UnitFileState=enabled
+Type=oneshot
+TimeoutStartUSec=5min
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+
+=== GATE WRAPPER TIMING ===
+WRAPPER=/opt/kuzai-agents/start-worker-gate.py
+WRAPPER=/opt/kuzai-agents/final-worker-gate.py
 
 === DEFERRED REGRESSION ===
 ..................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 194 tests in 5.399s
+Ran 194 tests in 5.277s
 
 OK
 REGRESSION_RUN_1=PASS
 ..................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 194 tests in 5.564s
+Ran 194 tests in 5.258s
 
 OK
 REGRESSION_RUN_2=PASS
 ..................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 194 tests in 5.517s
+Ran 194 tests in 5.566s
 
 OK
 REGRESSION_RUN_3=PASS
 
-=== SOURCE VALIDATION ===
-19a0eeac73ff70f304f446af7c2a50670e9060d1620405be08bd17c89610a6dd  tools/start_runtime_binding.py
-7ab1621f275f3cded0f5784b1d5701b57b3e692a269fe2a7b7122691e1d721b1  tools/deferred_flow_observer.py
-941a76cf0106845c17fd51866df4e9f41685b1bf733a29fc8b08c9315cf74ba6  tests/test_deferred_flow_observer.py
- M core/deferred_bridge.py
- M core/deferred_queue.py
- M tools/agent_runtime_daemon.py
- M tools/deferred_worker.py
- M tools/final_runtime_binding.py
- M tools/public-audits/step12_start_runtime.py
- M tools/start_privileged_gate.py
- M tools/start_runtime_binding.py
-?? core/deferred_flow_binding.py
-?? core/deferred_flow_collector.py
-?? core/flow_lease.py
-?? tests/test_deferred_admin.py
-?? tests/test_deferred_admin_database.py
-?? tests/test_deferred_dispatch_guard.py
-?? tests/test_deferred_expiration.py
-?? tests/test_deferred_expiration_callback.py
-?? tests/test_deferred_flow_binding.py
-?? tests/test_deferred_flow_collector.py
-?? tests/test_deferred_flow_lease.py
-?? tests/test_deferred_flow_observer.py
-?? tests/test_deferred_isolation.py
-?? tests/test_deferred_lease_atomicity.py
-?? tests/test_deferred_live_binding.py
-?? tests/test_deferred_worker_expiration.py
-?? tools/deferred_admin.py
-?? tools/deferred_flow_observer.py
-?? tools/deferred_live_binding.py
-
 === FINAL CONTROLS ===
-START_FINAL_DEFERRED_SOURCE_BINDING=1
-OBSERVER_UNIT_TESTS=PASS
-DEFERRED_REGRESSION=PASS
-FULL_GATE_QUALIFICATION_PENDING=1
+HISTORICAL_TEST_INVENTORY=PASS
+HISTORICAL_TEST_EXECUTION_PENDING=1
+TIMING_INVENTORY=PASS
 TIMING_QUALIFICATION_PENDING=1
+DEFERRED_REGRESSION=PASS
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
+APPLICATION_FILES_MODIFIED=0
 PRODUCTION_DATABASE_OPENED=0
 PRODUCTION_GATES_EXECUTED=0
 RUNTIME_DEPLOYED=0
@@ -121,4 +243,4 @@ V87_STARTED=0
 BLIND_ACCESS=0
 SCIENTIFIC_PUBLICATION=0
 STEP_STATUS=PASS
-NEXT_ACTION=FULL_GATE_AND_TIMING_QUALIFICATION
+NEXT_ACTION=GATE_REGRESSION_AND_TIMING_CORRECTION
