@@ -1,65 +1,10 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:04:05Z
-SOURCE_COMMIT=c703e79b0842c639bf73cf7591687db777ed53b3
+TIMESTAMP_UTC=2027-01-01T02:06:34Z
+SOURCE_COMMIT=e5e40999a14b858e9794533a8b6540b5ed3fede0
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03E-05F
-=== VERIFICATION DES SOURCES ===
-tools/cross_profile_deploy.py: Réussi
-tools/install_agent_runtime.py: Réussi
-tools/runtime_maintenance.py: Réussi
-tests/test_v87_maintenance_guard.py: Réussi
-tests/test_v87_runtime_transaction.py: Réussi
-tools/v87_maintenance_guard.py: Réussi
-tools/v87_runtime_transaction.py: Réussi
-./docs/STEP-05B-KUZAI-TRAIN-BINDING.md: Réussi
-./docs/STEP-10A-TOOLS.md: Réussi
-./docs/STEP-10C-PLAN.md: Réussi
-./docs/STEP-10D-PLAN.md: Réussi
-./docs/STEP-10E-PLAN.md: Réussi
-./docs/STEP-11-02-CONTRACT.md: Réussi
-./docs/STEP-12-03-QUALIFICATION.md: Réussi
-./INFERENCE-ARCHITECTURE.md: Réussi
-./MAJ-THEKUZNETWORK.md: Réussi
-./README.md: Réussi
-./tests/test_v87_maintenance_guard.py: Réussi
-./tests/test_v87_runtime_transaction.py: Réussi
-./tools/cross_profile_deploy.py: Réussi
-./tools/install_agent_runtime.py: Réussi
-./tools/public-audits/documentation.py: Réussi
-./tools/runtime_maintenance.py: Réussi
-./tools/v87_maintenance_guard.py: Réussi
-./tools/v87_runtime_transaction.py: Réussi
-STAGED_SCOPE=7/7
-STAGED_HASHES=PASS
-=== COMMIT LOCAL ===
-[main 3509540] feat: qualify isolated V87 runtime transaction and maintenance guards
- 7 files changed, 678 insertions(+)
- create mode 100644 tests/test_v87_maintenance_guard.py
- create mode 100644 tests/test_v87_runtime_transaction.py
- create mode 100644 tools/v87_maintenance_guard.py
- create mode 100644 tools/v87_runtime_transaction.py
-tools/cross_profile_deploy.py: Réussi
-tools/install_agent_runtime.py: Réussi
-tools/runtime_maintenance.py: Réussi
-tests/test_v87_maintenance_guard.py: Réussi
-tests/test_v87_runtime_transaction.py: Réussi
-tools/v87_maintenance_guard.py: Réussi
-tools/v87_runtime_transaction.py: Réussi
-## main...origin/main [devant 1]
-3509540 feat: qualify isolated V87 runtime transaction and maintenance guards
-COMMIT=3509540e31570a58042b50ac29645dd931f5176e
-BACKUP_INTEGRITY=PASS
-WORKTREE_CLEAN=PASS
-SOURCE_COMMITTED=1
-SOURCE_PUSHED=0
-AGENTS_PID_UNCHANGED=PASS
-EXTENSA_PID_UNCHANGED=PASS
-RUNTIME_DEPLOYED=0
-SERVICE_RESTARTED=0
-TRAINING_STARTED=0
-BLIND_ACCESS=0
-STEP_STATUS=PASS
-NEXT_ACTION=DOCUMENTATION_AND_PUBLICATION_REVIEW
+STEP_ID=V87-C-004B-03E-05G
+STEP_STATUS=FAIL
+NEXT_ACTION=CORRECTION
