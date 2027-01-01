@@ -1,60 +1,149 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:23:23Z
-SOURCE_COMMIT=a0b7482a4aa1981da7616b1967e5f9f88b1d7ec1
+TIMESTAMP_UTC=2027-01-01T02:25:49Z
+SOURCE_COMMIT=112436dba842509a9750cbbfffbd5826e3477eb7
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-06B-R3
-EXPECTED_VALUE=808
-=== VARIANT=ORIGINAL ===
-SYNTHETIC_FINAL_ANSWER="**808**"
-ACCEPTED=1
-ANSWER_PASS=0
-REQUESTS=2
-TOOLS=1
-VARIANT_RESULT=ORIGINAL:0/1
-=== VARIANT=EXPLICIT_JSON_PATH ===
-SYNTHETIC_FINAL_ANSWER="808"
-ACCEPTED=1
-ANSWER_PASS=1
-REQUESTS=2
-TOOLS=1
-SYNTHETIC_FINAL_ANSWER="808"
-ACCEPTED=1
-ANSWER_PASS=1
-REQUESTS=2
-TOOLS=1
-SYNTHETIC_FINAL_ANSWER="808"
-ACCEPTED=1
-ANSWER_PASS=1
-REQUESTS=2
-TOOLS=1
-VARIANT_RESULT=EXPLICIT_JSON_PATH:3/3
-=== VARIANT=DIRECT_EXTRACTION ===
-SYNTHETIC_FINAL_ANSWER="808"
-ACCEPTED=1
-ANSWER_PASS=1
-REQUESTS=2
-TOOLS=1
-SYNTHETIC_FINAL_ANSWER="808"
-ACCEPTED=1
-ANSWER_PASS=1
-REQUESTS=2
-TOOLS=1
-SYNTHETIC_FINAL_ANSWER="808"
-ACCEPTED=1
-ANSWER_PASS=1
-REQUESTS=2
-TOOLS=1
-VARIANT_RESULT=DIRECT_EXTRACTION:3/3
-QUALIFIED_CORRECTIONS=EXPLICIT_JSON_PATH,DIRECT_EXTRACTION
-RESPONSE_CORRECTION_QUALIFIED=1
-RECOMMENDED_VARIANT=EXPLICIT_JSON_PATH
-AGENTS_PID_UNCHANGED=PASS
+STEP_ID=V87-C-004B-06B-R4
+tools/agent_runtime_daemon.py: Réussi
+tests/test_v87_daemon.py: Réussi
+SOURCE_BACKUP=/root/KUZAI-AGENTS-backups/20270101T022533Z-V87-RESPONSE-R4-tu0dy8
+BACKUP_INTEGRITY=PASS
+RESPONSE_VARIANT=EXPLICIT_JSON_PATH
+STRICT_RESPONSE_VALIDATION_PRESERVED=1
+RESPONSE_SOURCE_UPDATED=1
+test_markdown_wrapped_answer_rejected (test_v87_daemon.V87DaemonTests.test_markdown_wrapped_answer_rejected) ... ok
+test_missing_snapshot (test_v87_daemon.V87DaemonTests.test_missing_snapshot) ... ok
+test_root_only (test_v87_daemon.V87DaemonTests.test_root_only) ... ok
+test_success (test_v87_daemon.V87DaemonTests.test_success) ... ok
+test_transport_failure (test_v87_daemon.V87DaemonTests.test_transport_failure) ... ok
+test_wrong_answer (test_v87_daemon.V87DaemonTests.test_wrong_answer) ... ok
+test_wrong_tool (test_v87_daemon.V87DaemonTests.test_wrong_tool) ... ok
+test_arguments_rejected (test_v87_engine.V87EngineTests.test_arguments_rejected) ... ok
+test_corrupted_snapshot (test_v87_engine.V87EngineTests.test_corrupted_snapshot) ... ok
+test_dispatch (test_v87_engine.V87EngineTests.test_dispatch) ... ok
+test_engine_and_telemetry (test_v87_engine.V87EngineTests.test_engine_and_telemetry) ... ok
+test_missing_snapshot (test_v87_engine.V87EngineTests.test_missing_snapshot) ... ok
+test_mixed_profile_rejected (test_v87_engine.V87EngineTests.test_mixed_profile_rejected) ... ok
+test_other_agent_identities_rejected (test_v87_engine.V87EngineTests.test_other_agent_identities_rejected) ... ok
+test_other_profiles_rejected (test_v87_engine.V87EngineTests.test_other_profiles_rejected) ... ok
+test_profile (test_v87_engine.V87EngineTests.test_profile) ... ok
+test_schema (test_v87_engine.V87EngineTests.test_schema) ... ok
+test_build (test_v87_export.ExportTests.test_build) ... ok
+test_destination_symlink (test_v87_export.ExportTests.test_destination_symlink) ... ok
+test_idempotence (test_v87_export.ExportTests.test_idempotence) ... ok
+test_projection_tamper (test_v87_export.ExportTests.test_projection_tamper) ... ok
+test_publication (test_v87_export.ExportTests.test_publication) ... ok
+test_replace_failure_preserves_previous (test_v87_export.ExportTests.test_replace_failure_preserves_previous) ... ok
+test_scientific_scope_rejected (test_v87_export.ExportTests.test_scientific_scope_rejected) ... ok
+test_source_corruption (test_v87_export.ExportTests.test_source_corruption) ... ok
+test_source_digest_tamper (test_v87_export.ExportTests.test_source_digest_tamper) ... ok
+test_unknown_field (test_v87_export.ExportTests.test_unknown_field) ... ok
+test_writable_directory (test_v87_export.ExportTests.test_writable_directory) ... ok
+test_wrong_destination (test_v87_export.ExportTests.test_wrong_destination) ... ok
+test_absent_runtime_allowed (test_v87_maintenance_guard.MaintenanceGuardTests.test_absent_runtime_allowed) ... ok
+test_broken_symlink_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_broken_symlink_denied) ... ok
+test_complete_install_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_complete_install_denied) ... ok
+test_directory_marker_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_directory_marker_denied) ... ok
+test_each_partial_install_denied (test_v87_maintenance_guard.MaintenanceGuardTests.test_each_partial_install_denied) ... ok
+test_historical_allowlist_unchanged (test_v87_maintenance_guard.MaintenanceGuardTests.test_historical_allowlist_unchanged) ... ok
+test_historical_entrypoints_guarded (test_v87_maintenance_guard.MaintenanceGuardTests.test_historical_entrypoints_guarded) ... ok
+test_legacy_runtime_allowed (test_v87_maintenance_guard.MaintenanceGuardTests.test_legacy_runtime_allowed) ... ok
+test_v87_metadata_end_to_end (test_v87_monitor.V87MonitorTest.test_v87_metadata_end_to_end) ... ok
+test_bad_checksum_format (test_v87_result.FileTests.test_bad_checksum_format) ... ok
+test_checksum_symlink (test_v87_result.FileTests.test_checksum_symlink) ... ok
+test_corruption (test_v87_result.FileTests.test_corruption) ... ok
+test_directory_symlink (test_v87_result.FileTests.test_directory_symlink) ... ok
+test_source_symlink (test_v87_result.FileTests.test_source_symlink) ... ok
+test_valid_file (test_v87_result.FileTests.test_valid_file) ... ok
+test_writable_source (test_v87_result.FileTests.test_writable_source) ... ok
+test_boolean_integer_rejected (test_v87_result.ValidationTests.test_boolean_integer_rejected) ... ok
+test_checkpoint_write_rejected (test_v87_result.ValidationTests.test_checkpoint_write_rejected) ... ok
+test_duplicate_json_field (test_v87_result.ValidationTests.test_duplicate_json_field) ... ok
+test_invalid_allocator_order (test_v87_result.ValidationTests.test_invalid_allocator_order) ... ok
+test_invalid_constant (test_v87_result.ValidationTests.test_invalid_constant) ... ok
+test_invalid_numeric_types (test_v87_result.ValidationTests.test_invalid_numeric_types) ... ok
+test_invalid_steps (test_v87_result.ValidationTests.test_invalid_steps) ... ok
+test_invalid_vram_budget (test_v87_result.ValidationTests.test_invalid_vram_budget) ... ok
+test_missing_field (test_v87_result.ValidationTests.test_missing_field) ... ok
+test_non_synthetic_rejected (test_v87_result.ValidationTests.test_non_synthetic_rejected) ... ok
+test_oversized_input (test_v87_result.ValidationTests.test_oversized_input) ... ok
+test_scope_rejected (test_v87_result.ValidationTests.test_scope_rejected) ... ok
+test_unknown_root_field (test_v87_result.ValidationTests.test_unknown_root_field) ... ok
+test_valid (test_v87_result.ValidationTests.test_valid) ... ok
+test_wrong_step (test_v87_result.ValidationTests.test_wrong_step) ... ok
+test_absence_recorded (test_v87_runtime_migration.MigrationTests.test_absence_recorded) ... ok
+test_backup_manifest (test_v87_runtime_migration.MigrationTests.test_backup_manifest) ... ok
+test_changed_initial_state (test_v87_runtime_migration.MigrationTests.test_changed_initial_state) ... ok
+test_corrupted_source (test_v87_runtime_migration.MigrationTests.test_corrupted_source) ... ok
+test_existing_backup_rejected (test_v87_runtime_migration.MigrationTests.test_existing_backup_rejected) ... ok
+test_manifest_corruption (test_v87_runtime_migration.MigrationTests.test_manifest_corruption) ... ok
+test_missing_legacy (test_v87_runtime_migration.MigrationTests.test_missing_legacy) ... ok
+test_partial_failure_every_position (test_v87_runtime_migration.MigrationTests.test_partial_failure_every_position) ... ok
+test_production_path_denied (test_v87_runtime_migration.MigrationTests.test_production_path_denied) ... ok
+test_runtime_symlink (test_v87_runtime_migration.MigrationTests.test_runtime_symlink) ... ok
+test_success_and_restore (test_v87_runtime_migration.MigrationTests.test_success_and_restore) ... ok
+test_tampered_backup (test_v87_runtime_migration.MigrationTests.test_tampered_backup) ... ok
+test_backup_tampering (test_v87_runtime_transaction.TransactionTests.test_backup_tampering) ... ok
+test_baseline_mismatch (test_v87_runtime_transaction.TransactionTests.test_baseline_mismatch) ... ok
+test_corrupted_package (test_v87_runtime_transaction.TransactionTests.test_corrupted_package) ... ok
+test_exception_every_position (test_v87_runtime_transaction.TransactionTests.test_exception_every_position) ... ok
+test_lock_contention (test_v87_runtime_transaction.TransactionTests.test_lock_contention) ... ok
+test_production_denied (test_v87_runtime_transaction.TransactionTests.test_production_denied) ... ok
+test_reapply_denied (test_v87_runtime_transaction.TransactionTests.test_reapply_denied) ... ok
+test_sigkill_every_position (test_v87_runtime_transaction.TransactionTests.test_sigkill_every_position) ... ok
+test_success_and_recovery (test_v87_runtime_transaction.TransactionTests.test_success_and_recovery) ... ok
+test_wrong_digest (test_v87_runtime_transaction.TransactionTests.test_wrong_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 82 tests in 11.259s
+
+OK
+REVISED_PACKAGE=/root/KUZAI-AGENTS-backups/20270101T022545Z-V87-PACKAGE-R4-mbqnRa
+REVISED_PACKAGE_SHA256=528fee3a9fc8d7d3d9e3b77afea3a58cbff7f55e54d644ec3c3df73795130f37
+REVISED_PACKAGE_INTEGRITY=PASS
+deploy.py: Réussi
+DEPLOYMENT_BACKUP=/root/KUZAI-AGENTS-backups/20270101T022545Z-V87-06B-R4-QMirXn
+PRODUCTION_FILES_PREPARED=10
+SQLITE_BACKUP=PASS
+PRODUCTION_BACKUP_INTEGRITY=PASS
+Running as unit: v87-production-migration-r4-1798770345.service; invocation ID: f727ab6affb041359997f17eeed98b46
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3.802s
+CPU time consumed: 385ms
+Starting v87-production-migration-r4-1798770345.service - /usr/bin/python3 -B /root/KUZAI-AGENTS-backups/20270101T022545Z-V87-06B-R4-QMirXn/deploy.py apply /root/KUZAI-AGENTS-backups/20270101T022545Z-V87-06B-R4-QMirXn...
+V87_AUDIT_ATTEMPT=1
+pam_unix(runuser:session): session opened for user www-data(uid=33) by (uid=0)
+pam_unix(runuser:session): session closed for user www-data
+pam_unix(runuser:session): session opened for user www-data(uid=33) by (uid=0)
+pam_unix(runuser:session): session closed for user www-data
+V87_LIVE_AGENT_AUDIT=PASS
+V87_MONITOR_BATCH=PASS
+MONITOR_HTTP=PASS
+DATABASE_INTEGRITY=PASS
 EXTENSA_PID_UNCHANGED=PASS
-RUNTIME_DEPLOYED=0
+PRODUCTION_TRANSACTION=PASS
+v87-production-migration-r4-1798770345.service: Deactivated successfully.
+Finished v87-production-migration-r4-1798770345.service - /usr/bin/python3 -B /root/KUZAI-AGENTS-backups/20270101T022545Z-V87-06B-R4-QMirXn/deploy.py apply /root/KUZAI-AGENTS-backups/20270101T022545Z-V87-06B-R4-QMirXn.
+TRANSACTION_JOURNAL_COMMITTED=PASS
+## main...origin/main
+ M monitor/agent_metrics.php
+ M monitor/agent_render.js
+ M tests/test_v87_daemon.py
+ M tools/agent_runtime_daemon.py
+ M tools/monitor_export.py
+?? tests/test_v87_monitor.py
+## main...origin/main
+ M app/agent_metrics.php
+ M index.php
+PRODUCTION_DEPLOYMENT=PASS
+RUNTIME_DEPLOYED=1
+AGENTS_RESTARTED=1
+EXTENSA_RESTARTED=0
+EXTENSA_PID_UNCHANGED=PASS
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=QUALIFIED_RESPONSE_INTEGRATION
+NEXT_ACTION=FINAL_DOCUMENTATION_AND_PUBLICATION
