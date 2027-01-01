@@ -1,55 +1,43 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:58:02Z
-SOURCE_COMMIT=829643b4a207d2fc7e729e24d3f71ae90dd1b058
+TIMESTAMP_UTC=2027-01-01T03:58:29Z
+SOURCE_COMMIT=f899a11df28b1576460595eb5a096d06e325fba2
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8G
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T035801Z-V87-C-004B-08B-R8G-GDq4wt
-test_deferred_flow_binding.py: Réussi
+STEP_ID=V87-C-004B-08B-R8H
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T035829Z-V87-C-004B-08B-R8H-aQ45UH
+deferred_worker.py: Réussi
 absent-files.txt: Réussi
 BACKUP_INTEGRITY=PASS
-QUALIFIED_LAB_MATCH=PASS:tests/test_deferred_flow_binding.py
-QUALIFIED_LAB_MATCH=PASS:tests/test_deferred_dispatch_guard.py
-FILE=tests/test_deferred_flow_binding.py
-TEST_COUNT=8
-TEST=test_authorization_identity
-TEST=test_expired_or_unsafe_authorization
-TEST=test_flow_acceptance_both_phases
-TEST=test_missing_receipt
-TEST=test_profile_collision
-TEST=test_profile_order
-TEST=test_stale_evidence
-TEST=test_v87_not_flow_evidence
-FILE=tests/test_deferred_dispatch_guard.py
-TEST_COUNT=10
-TEST=test_callback_failure
-TEST=test_default_deny
-TEST=test_direct_queue_allow
-TEST=test_direct_queue_default_deny
-TEST=test_explicit_allow
-TEST=test_explicit_deny
-TEST=test_flow_route_order
-TEST=test_non_boolean_denied
-TEST=test_revocation_after_claim
-TEST=test_v87_unchanged
-SYNTAX=PASS
+SYNTAX_PASS=tools/deferred_worker.py
+SYNTAX_PASS=tools/deferred_live_binding.py
 DIFF_CHECK=PASS
-=== SOURCE SHA256 ===
-62ad148a5ff5ed96ce557e788b5c898b2b8e675bf2685545d39a63b0d4a4ef46  tests/test_deferred_flow_binding.py
-4174f3cc30a3832454ddda9a68635631df641970e94b1af6f0ecc8a9b3716cc2  tests/test_deferred_dispatch_guard.py
-=== GIT STATUS ===
-## main...origin/main
- M core/deferred_bridge.py
- M core/deferred_queue.py
- M tools/agent_runtime_daemon.py
- M tools/deferred_worker.py
-?? core/deferred_flow_binding.py
-?? core/flow_lease.py
-?? tests/test_deferred_dispatch_guard.py
-?? tests/test_deferred_flow_binding.py
-?? tests/test_deferred_flow_lease.py
+=== LIVE BINDING ===
+256e618084d477da50218b0e497c52bf5ecedc63336e8a04b365f55c391f937c  tools/deferred_live_binding.py
+018c77bca09855dadfc942d7193ab9aaca9bf17731b012fd181932d3d919bf15  tools/deferred_worker.py
+=== WORKER DIFF ===
+--- /root/KUZAI-AGENTS-backups/20270101T035829Z-V87-C-004B-08B-R8H-aQ45UH/deferred_worker.py	2027-01-01 04:52:21.625180278 +0100
++++ tools/deferred_worker.py	2027-01-01 04:58:29.155695720 +0100
+@@ -209,6 +209,8 @@
+
+
+ def main():
++    from tools.deferred_live_binding import live_flow_allowed
++
+     if os.geteuid() != 0 or socket.gethostname().split(".")[0] != "fhc2":
+         raise RuntimeError("Unauthorized worker environment")
+
+@@ -289,6 +291,9 @@
+                 live_engine_ready,
+                 lambda: live_ci_ready(STATE),
+                 lambda: paused(STATE),
++                flow_allowed=lambda job: live_flow_allowed(
++                    STATE, job
++                ),
+             )
+
+     print(json.dumps(result, sort_keys=True))
 === SERVICES ===
 MainPID=1003
 Id=kuz-tensa.service
@@ -58,15 +46,15 @@ ActiveState=active
 MainPID=110856
 Id=kuzai-agents.service
 ActiveState=active
-QUALIFIED_TEST_FILES_PERSISTED=2
-PREVIOUS_LAB_TESTS_PASSED=64
-APPLICATION_GUARD_MODIFIED=0
-LIVE_LEASE_CALLBACK_IMPLEMENTED=0
+LIVE_LEASE_CALLBACK_IMPLEMENTED=1
+LIVE_CALLBACK_EXECUTED=0
+LIVE_CALLBACK_TESTED=0
 DATABASE_MIGRATION=0
 RUNTIME_DEPLOYED=0
 APPLICATION_COMMIT=0
 APPLICATION_PUSH=0
+SERVICE_RESTARTED=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=IMPLEMENT_LIVE_LEASE_CALLBACK
+NEXT_ACTION=QUALIFY_LIVE_LEASE_CALLBACK
