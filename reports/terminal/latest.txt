@@ -1,60 +1,40 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:45:38Z
-SOURCE_COMMIT=aca619ca504af1cd6b069f72c8d558a12cbc0adf
+TIMESTAMP_UTC=2027-01-01T02:47:31Z
+SOURCE_COMMIT=7ce04bc0133af48272be24100aa2c37b69803f8e
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-07B-R1
-tools/agent_runtime_daemon.py: Réussi
-core/runtime_control.py: Réussi
-core/deferred_queue.py: Réussi
-tests/test_deferred_queue.py: Réussi
-tools/agent_runtime_daemon.py: Réussi
-core/runtime_control.py: Réussi
-core/deferred_bridge.py: Réussi
-core/deferred_queue.py: Réussi
-tests/test_deferred_queue.py: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T024537Z-V87-07B-R1-41fViU
-BACKUP_INTEGRITY=PASS
-PYTHON_AST_MIGRATION=PASS
-THREE_RUNTIME_ROUTES_CONNECTED=1
-test_idempotent_transport (test_deferred_bridge.DeferredBridgeTest.test_idempotent_transport) ... ok
-test_interrupted_handler (test_deferred_bridge.DeferredBridgeTest.test_interrupted_handler) ... ok
-test_negative_receipt (test_deferred_bridge.DeferredBridgeTest.test_negative_receipt) ... ok
-test_route_mismatch (test_deferred_bridge.DeferredBridgeTest.test_route_mismatch) ... ok
-test_sigkill_receipt_recovery (test_deferred_bridge.DeferredBridgeTest.test_sigkill_receipt_recovery) ... ok
-test_strict_commands (test_deferred_bridge.DeferredBridgeTest.test_strict_commands) ... ok
-test_three_agent_queue_transport (test_deferred_bridge.DeferredBridgeTest.test_three_agent_queue_transport) ... ok
-test_wrong_receipt_identity (test_deferred_bridge.DeferredBridgeTest.test_wrong_receipt_identity) ... ok
-test_bad_batch_id (test_deferred_queue.DeferredQueueTest.test_bad_batch_id) ... ok
-test_engine_unavailable (test_deferred_queue.DeferredQueueTest.test_engine_unavailable) ... ok
-test_idempotent_enqueue (test_deferred_queue.DeferredQueueTest.test_idempotent_enqueue) ... ok
-test_negative_receipt (test_deferred_queue.DeferredQueueTest.test_negative_receipt) ... ok
-test_recovery_after_engine_available (test_deferred_queue.DeferredQueueTest.test_recovery_after_engine_available) ... ok
-test_sigkill_recovery_without_replay (test_deferred_queue.DeferredQueueTest.test_sigkill_recovery_without_replay) ... ok
-test_three_agent_batch (test_deferred_queue.DeferredQueueTest.test_three_agent_batch) ... ok
-test_uncertain_dispatch_and_reconciliation (test_deferred_queue.DeferredQueueTest.test_uncertain_dispatch_and_reconciliation) ... ok
-test_worker_lock (test_deferred_queue.DeferredQueueTest.test_worker_lock) ... ok
-test_wrong_receipt_identity (test_deferred_queue.DeferredQueueTest.test_wrong_receipt_identity) ... ok
-
-----------------------------------------------------------------------
-Ran 18 tests in 0.831s
-
-OK
-## main...origin/main
- M core/runtime_control.py
- M tools/agent_runtime_daemon.py
-?? core/deferred_bridge.py
-?? core/deferred_queue.py
-?? tests/test_deferred_bridge.py
-?? tests/test_deferred_queue.py
-DEFERRED_TRANSPORT_TESTS=PASS
-DURABLE_RECEIPT_TESTS=PASS
-AGENTS_PID_UNCHANGED=PASS
-EXTENSA_PID_UNCHANGED=PASS
+STEP_ID=V87-C-004B-07C
+Basculement sur la nouvelle branche 'feature/v87-deferred-runtime-20270101'
+ core/deferred_bridge.py       | 180 +++++++++++++++++++
+ core/deferred_queue.py        | 392 ++++++++++++++++++++++++++++++++++++++++++
+ core/runtime_control.py       |   3 +-
+ tests/test_deferred_bridge.py | 144 ++++++++++++++++
+ tests/test_deferred_queue.py  | 193 +++++++++++++++++++++
+ tools/agent_runtime_daemon.py |  22 ++-
+ 6 files changed, 927 insertions(+), 7 deletions(-)
+[feature/v87-deferred-runtime-20270101 d82c7e0] feat: qualify durable deferred three-agent runtime transport
+ 6 files changed, 927 insertions(+), 7 deletions(-)
+ create mode 100644 core/deferred_bridge.py
+ create mode 100644 core/deferred_queue.py
+ create mode 100644 tests/test_deferred_bridge.py
+ create mode 100644 tests/test_deferred_queue.py
+remote:
+remote: Create a pull request for 'feature/v87-deferred-runtime-20270101' on GitHub by visiting:
+remote:      https://github.com/Kusanagi8200/KUZAI-AGENTS/pull/new/feature/v87-deferred-runtime-20270101
+remote:
+To https://github.com/Kusanagi8200/KUZAI-AGENTS.git
+ * [new branch]      feature/v87-deferred-runtime-20270101 -> feature/v87-deferred-runtime-20270101
+la branche 'feature/v87-deferred-runtime-20270101' est paramétrée pour suivre 'origin/feature/v87-deferred-runtime-20270101'.
+BRANCH=feature/v87-deferred-runtime-20270101
+COMMIT=d82c7e00482484594f0791d852badd257be439cb
+REMOTE_SYNC=PASS
+https://github.com/Kusanagi8200/KUZAI-AGENTS/pull/85
+PR_CREATED=1
+PUBLICATION_STATUS=PASS
 DEFERRED_RUNTIME_DEPLOYED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=DEFERRED_RUNTIME_CI_AND_DEPLOYMENT
+NEXT_ACTION=VERIFY_GITHUB_CI_AND_DEPLOY
