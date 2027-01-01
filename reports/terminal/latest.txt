@@ -1,68 +1,67 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:02:22Z
-SOURCE_COMMIT=2f3d1487471d45c6e71b9e558ca0f33faf9ebea1
+TIMESTAMP_UTC=2027-01-01T03:05:57Z
+SOURCE_COMMIT=f69e51948acd371f4205badcd7cc0939a58fc5d3
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-07G
-Basculement sur la nouvelle branche 'feature/v87-deferred-worker-20270101'
- config/kuzai-agents-deferred.service |  23 +++
- config/kuzai-agents-deferred.timer   |  11 ++
- core/deferred_queue.py               |  21 ++-
- tests/test_deferred_worker.py        | 125 ++++++++++++++++
- tools/deferred_worker.py             | 268 +++++++++++++++++++++++++++++++++++
- 5 files changed, 445 insertions(+), 3 deletions(-)
-[feature/v87-deferred-worker-20270101 d7d4187] feat: automate durable deferred agent worker
- 5 files changed, 445 insertions(+), 3 deletions(-)
- create mode 100644 config/kuzai-agents-deferred.service
- create mode 100644 config/kuzai-agents-deferred.timer
- create mode 100644 tests/test_deferred_worker.py
- create mode 100644 tools/deferred_worker.py
-remote:
-remote: Create a pull request for 'feature/v87-deferred-worker-20270101' on GitHub by visiting:
-remote:      https://github.com/Kusanagi8200/KUZAI-AGENTS/pull/new/feature/v87-deferred-worker-20270101
-remote:
-To https://github.com/Kusanagi8200/KUZAI-AGENTS.git
- * [new branch]      feature/v87-deferred-worker-20270101 -> feature/v87-deferred-worker-20270101
-la branche 'feature/v87-deferred-worker-20270101' est paramétrée pour suivre 'origin/feature/v87-deferred-worker-20270101'.
-PR_URL=https://github.com/Kusanagi8200/KUZAI-AGENTS/pull/86
-CI_RUN=297 STATUS=queued
-CI_RUN=297 STATUS=in_progress
-CI_RUN=297 STATUS=in_progress
-CI_RUN=297 STATUS=completed
-CI_URL=https://github.com/Kusanagi8200/KUZAI-AGENTS/actions/runs/53079403640
-PR_CI=PASS
-PR_MERGED=PASS
-MERGE_COMMIT=197d37735e7f91acb425895794e435f37c253a2b
-CI_RUN=298 STATUS=in_progress
-CI_RUN=298 STATUS=in_progress
-CI_RUN=298 STATUS=completed
-CI_URL=https://github.com/Kusanagi8200/KUZAI-AGENTS/actions/runs/53079484098
-MAIN_CI=PASS
-Depuis https://github.com/Kusanagi8200/KUZAI-AGENTS
- * branch            main       -> FETCH_HEAD
-   a0dd68d..197d377  main       -> origin/main
-Basculement sur la branche 'main'
-Votre branche est en retard sur 'origin/main' de 2 commits, et peut être mise à jour en avance rapide.
-  (utilisez "git pull" pour mettre à jour votre branche locale)
-Mise à jour a0dd68d..197d377
-Fast-forward
- config/kuzai-agents-deferred.service |  23 +++
- config/kuzai-agents-deferred.timer   |  11 ++
- core/deferred_queue.py               |  21 ++-
- tests/test_deferred_worker.py        | 125 ++++++++++++++++
- tools/deferred_worker.py             | 268 +++++++++++++++++++++++++++++++++++
- 5 files changed, 445 insertions(+), 3 deletions(-)
- create mode 100644 config/kuzai-agents-deferred.service
- create mode 100644 config/kuzai-agents-deferred.timer
- create mode 100644 tests/test_deferred_worker.py
- create mode 100644 tools/deferred_worker.py
-REMOTE_SYNC=PASS
+STEP_ID=V87-C-004B-07H
+agents.sqlite3: Réussi
+receipts.sqlite3: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T030511Z-V87-07H-47AZ8H
+BACKUP_INTEGRITY=PASS
+core/deferred_queue.py: Réussi
+core/deferred_bridge.py: Réussi
+core/runtime_control.py: Réussi
+core/agent_engine.py: Réussi
+core/agent_telemetry.py: Réussi
+core/training_live.py: Réussi
+core/v87_result.py: Réussi
+tools/deferred_worker.py: Réussi
+tools/export_ci_status.py: Réussi
+tools/ci_status_projection.py: Réussi
+tools/export_v87_result.py: Réussi
+config/ci_status_registry.json: Réussi
+INSTALLED_PACKAGE_IMPORTS=PASS
+QUALIFICATION_BATCH=0e9045a4d7f64b8c98fe2f49ffd384e8
+{"status": "PAUSED"}
+{"batch_id": "0e9045a4d7f64b8c98fe2f49ffd384e8", "jobs": [{"agent": "KUZ-AUDIT", "job_id": "0169158b73ea480499b83f51f05c8299", "status": "QUEUED"}, {"agent": "KUZ-MINI", "job_id": "9c67e4e1dcd844dd89fb1749d394e88e", "status": "QUEUED"}, {"agent": "KUZ-CI", "job_id": "ebfeba0c0a40463ea182fc0dabbd5f6c", "status": "QUEUED"}]}
+SYSTEMD_PAUSE_GATE=PASS
+Created symlink /etc/systemd/system/timers.target.wants/kuzai-agents-deferred.timer → /etc/systemd/system/kuzai-agents-deferred.timer.
+{"status": "RESUMED"}
+KUZ-AUDIT_STATUS=RUNNING
+KUZ-MINI_STATUS=QUEUED
+KUZ-CI_STATUS=QUEUED
+KUZ-AUDIT_STATUS=SUCCEEDED
+KUZ-MINI_STATUS=QUEUED
+KUZ-CI_STATUS=QUEUED
+KUZ-AUDIT_STATUS=SUCCEEDED
+KUZ-MINI_STATUS=SUCCEEDED
+KUZ-CI_STATUS=QUEUED
+KUZ-AUDIT_STATUS=SUCCEEDED
+KUZ-MINI_STATUS=SUCCEEDED
+KUZ-CI_STATUS=SUCCEEDED
+KUZ-AUDIT_AUTOMATED_QUALIFICATION=PASS
+KUZ-MINI_AUTOMATED_QUALIFICATION=PASS
+KUZ-CI_AUTOMATED_QUALIFICATION=PASS
+AUTOMATED_BATCH=PASS
+REAL_AGENT_TASKS=3
+REAL_MODEL_REQUESTS=6
+REAL_TOOL_CALLS=3
+DUPLICATE_EXECUTIONS=0
+MONITOR_AUTOMATED_BATCH=PASS
+NEXT                        LEFT LAST                         PASSED UNIT                        ACTIVATES
+Fri 2027-01-01 04:06:05 CET   8s Fri 2027-01-01 04:05:43 CET 13s ago kuzai-agents-deferred.timer kuzai-agents-deferred.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+WORKER_DEPLOYED=1
+WORKER_TIMER_ENABLED=1
+WORKER_TIMER_ACTIVE=1
 AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
-WORKER_DEPLOYED=0
+AUTOMATIC_ENGINE_START=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=SYSTEMD_WORKER_DEPLOYMENT
+NEXT_ACTION=DEFERRED_RUNTIME_DOCUMENTATION_AND_FLOW_INTEGRATION
