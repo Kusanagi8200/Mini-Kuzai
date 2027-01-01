@@ -1,67 +1,35 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:45:25Z
-SOURCE_COMMIT=469aa9e34a8799e8fedecc59b5ae4a8501c2b0b7
+TIMESTAMP_UTC=2027-01-01T03:47:55Z
+SOURCE_COMMIT=45ad199ae89b38b8d0d4253136128b724e0c2c02
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R6
-=== PERSISTENT STORAGE ===
-root:root 700 répertoire /var/lib/kuzai-agents-deferred
-root:root 600 fichier /var/lib/kuzai-agents-deferred/queue.sqlite3
-=== SQLITE READ ONLY ===
-SCHEMA_VERSION=1
-DATABASE_INTEGRITY=ok
-=== TABLES ===
-OBJECT=deferred_jobs
-CREATE TABLE deferred_jobs (
-                        job_id TEXT PRIMARY KEY,
-                        batch_id TEXT NOT NULL,
-                        agent TEXT NOT NULL,
-                        route TEXT NOT NULL,
-                        position INTEGER NOT NULL,
-                        status TEXT NOT NULL CHECK(status IN (
-                            'QUEUED', 'RUNNING', 'SUCCEEDED',
-                            'FAILED', 'REVIEW_REQUIRED'
-                        )),
-                        attempts INTEGER NOT NULL DEFAULT 0
-                            CHECK(attempts IN (0,1)),
-                        created_ms INTEGER NOT NULL,
-                        started_ms INTEGER,
-                        finished_ms INTEGER,
-                        reason TEXT,
-                        receipt TEXT,
-                        UNIQUE(batch_id, agent)
-                    )
-OBJECT=sqlite_autoindex_deferred_jobs_1
-OBJECT=sqlite_autoindex_deferred_jobs_2
-=== JOB STATUS COUNTS ===
-SUCCEEDED=3
-=== BATCH PROFILES ===
-ci-status-audit=1
-gogit-audit=1
-v87-result-audit=1
-DATABASE_READ_ONLY=PASS
-=== WORKER CONFIGURATION ===
-Result=success
-WorkingDirectory=/opt/kuzai-agents-deferred
-User=root
-Group=root
-ReadWritePaths=/opt/kuzai-agents /root/KUZAI-AGENTS-backups
-ProtectSystem=strict
-ActiveState=inactive
-FragmentPath=/etc/systemd/system/kuzai-agents-deferred.service
-=== WORKER TIMER ===
-ActiveState=active
-SubState=waiting
-UnitFileState=enabled
-=== SOURCE STATUS ===
+STEP_ID=V87-C-004B-08B-R7
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T034754Z-V87-C-004B-08B-R7-6e4Yrq
+tracked.patch: Réussi
+git-status.txt: Réussi
+source-commit.txt: Réussi
+untracked.list: Réussi
+untracked.tar: Réussi
+absent-files.txt: Réussi
+BACKUP_INTEGRITY=PASS
+FUNCTION=private_directory
+FUNCTION=lease_path
+FUNCTION=validate
+FUNCTION=read
+FUNCTION=valid
+SYNTAX=PASS
+DIFF_CHECK=PASS
+650a469a8b0ddc4055a17f25ec15000661cfdbd06b0db4018c41e0bad600ef83  core/flow_lease.py
+=== GIT STATUS ===
 ## main...origin/main
  M core/deferred_bridge.py
  M core/deferred_queue.py
  M tools/agent_runtime_daemon.py
  M tools/deferred_worker.py
 ?? core/deferred_flow_binding.py
+?? core/flow_lease.py
 ?? tests/test_deferred_flow_binding.py
 === SERVICES ===
 MainPID=1003
@@ -71,12 +39,15 @@ ActiveState=active
 MainPID=110856
 Id=kuzai-agents.service
 ActiveState=active
-SOURCE_MODIFIED=0
+FLOW_LEASE_MODULE_CREATED=1
+FLOW_LEASE_WRITER_IMPLEMENTED=0
+WORKER_BINDING_IMPLEMENTED=0
 DATABASE_MIGRATION=0
+RUNTIME_DEPLOYED=0
 APPLICATION_COMMIT=0
 APPLICATION_PUSH=0
 SERVICE_RESTARTED=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=IMPLEMENT_PERSISTENT_FLOW_LEASE
+NEXT_ACTION=LEASE_WRITER_AND_WORKER_BINDING
