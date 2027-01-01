@@ -1,85 +1,101 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:38:32Z
-SOURCE_COMMIT=e9433bd0da2167c52498413dba1622063e035278
+TIMESTAMP_UTC=2027-01-01T04:40:46Z
+SOURCE_COMMIT=7b2508b1218549a29f407d062b93938c3d4bbae9
 
-STEP_ID=V87-C-004B-09D
-UTC=20270101T043813Z
+STEP_ID=V87-C-004B-09E
+UTC=20270101T044029Z
 
 === SOURCE INTEGRITY ===
+tools/start_runtime_binding.py: Réussi
+tools/start_privileged_gate.py: Réussi
+tools/final_runtime_binding.py: Réussi
+tools/public-audits/step12_start_runtime.py: Réussi
 core/deferred_flow_collector.py: Réussi
-tests/test_deferred_flow_collector.py: Réussi
-core/deferred_flow_binding.py: Réussi
-core/flow_lease.py: Réussi
-core/deferred_queue.py: Réussi
 
-=== REAL COMPONENT INTEGRATION ===
-INTEGRATION_RUN=1
-SCENARIO=START-DEV-FLOW MODE=success RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=timeout RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=revoked RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=success RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=timeout RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=revoked RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
-INTEGRATION_RUN_1=PASS
-INTEGRATION_RUN=2
-SCENARIO=START-DEV-FLOW MODE=success RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=timeout RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=revoked RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=success RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=timeout RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=revoked RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
-INTEGRATION_RUN_2=PASS
-INTEGRATION_RUN=3
-SCENARIO=START-DEV-FLOW MODE=success RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=timeout RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=revoked RESULT=PASS
-SCENARIO=START-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=success RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=timeout RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=revoked RESULT=PASS
-SCENARIO=FINAL-DEV-FLOW MODE=receipt_mismatch RESULT=PASS
-INTEGRATION_RUN_3=PASS
-INTEGRATION_SCENARIOS=24
-REAL_QUEUE_LEASE_RECEIPTS=PASS
+=== BACKUP ===
+tracked.patch: Réussi
+staged.patch: Réussi
+git-status.txt: Réussi
+source-commit.txt: Réussi
+untracked.list: Réussi
+untracked.tar: Réussi
+runtime-sources.tar: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T044029Z-V87-C-004B-09E-WlaCwT
+BACKUP_INTEGRITY=PASS
 
-=== DEFERRED REGRESSION LOOP ===
+=== AUTHORIZATION CONTEXT WIRING ===
+SOURCE_UPDATED=tools/start_privileged_gate.py
+SOURCE_UPDATED=tools/start_runtime_binding.py
+SOURCE_UPDATED=tools/final_runtime_binding.py
+SOURCE_UPDATED=tools/public-audits/step12_start_runtime.py
+CONTEXT_WIRING=PASS
 
-REGRESSION_RUN=1
+=== AUTHORIZATION CONTRACT TESTS ===
+CONTEXT_TEST_RUN_1=PASS
+CONTEXT_TEST_RUN_2=PASS
+CONTEXT_TEST_RUN_3=PASS
+AUTHORIZATION_CONTEXT_TESTS=PASS
+
+=== DEFERRED REGRESSION ===
 ......................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 182 tests in 5.273s
+Ran 182 tests in 5.370s
 
 OK
 REGRESSION_RUN_1=PASS
-
-REGRESSION_RUN=2
 ......................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 182 tests in 5.419s
+Ran 182 tests in 5.267s
 
 OK
 REGRESSION_RUN_2=PASS
-
-REGRESSION_RUN=3
 ......................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 182 tests in 5.472s
+Ran 182 tests in 5.511s
 
 OK
 REGRESSION_RUN_3=PASS
 
+=== SOURCE VALIDATION ===
+134c8a1175482593bf471ffa2c1b2411e7b2797e9fab726d74279fc6acea6ef4  tools/start_runtime_binding.py
+bb3bd85b5fb7e9d61a4a33f54f0ac66eb40bcce0822096aa2e30329ef3da1c2e  tools/start_privileged_gate.py
+f39eb77a35ee61cb52b3a59b5b1348e287c887f813d0c314e8cb250621611c64  tools/final_runtime_binding.py
+182a881a40245f9fd26e3dacb8cdcdc67e9bc80c4ecf33fa24ee502c7cc32832  tools/public-audits/step12_start_runtime.py
+ M core/deferred_bridge.py
+ M core/deferred_queue.py
+ M tools/agent_runtime_daemon.py
+ M tools/deferred_worker.py
+ M tools/final_runtime_binding.py
+ M tools/public-audits/step12_start_runtime.py
+ M tools/start_privileged_gate.py
+ M tools/start_runtime_binding.py
+?? core/deferred_flow_binding.py
+?? core/deferred_flow_collector.py
+?? core/flow_lease.py
+?? tests/test_deferred_admin.py
+?? tests/test_deferred_admin_database.py
+?? tests/test_deferred_dispatch_guard.py
+?? tests/test_deferred_expiration.py
+?? tests/test_deferred_expiration_callback.py
+?? tests/test_deferred_flow_binding.py
+?? tests/test_deferred_flow_collector.py
+?? tests/test_deferred_flow_lease.py
+?? tests/test_deferred_isolation.py
+?? tests/test_deferred_lease_atomicity.py
+?? tests/test_deferred_live_binding.py
+?? tests/test_deferred_worker_expiration.py
+?? tools/deferred_admin.py
+?? tools/deferred_live_binding.py
+
 === FINAL CONTROLS ===
-COLLECTOR_INTEGRATION=PASS
-DEFERRED_REGRESSION=PASS
-INTEGRATION_LOOPS=3
-REGRESSION_LOOPS=3
+START_CONTEXT_WIRED=1
+FINAL_CONTEXT_WIRED=1
+OBSERVER_INJECTION_AVAILABLE=1
+LIVE_DEFERRED_OBSERVER_PENDING=1
+GATE_REGRESSION_PENDING=1
+TIMING_QUALIFICATION_PENDING=1
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
-APPLICATION_FILES_MODIFIED=0
 PRODUCTION_DATABASE_OPENED=0
 PRODUCTION_GATES_EXECUTED=0
 RUNTIME_DEPLOYED=0
@@ -91,4 +107,4 @@ V87_STARTED=0
 BLIND_ACCESS=0
 SCIENTIFIC_PUBLICATION=0
 STEP_STATUS=PASS
-NEXT_ACTION=START_FINAL_RUNTIME_WIRING
+NEXT_ACTION=LIVE_DEFERRED_OBSERVER_BINDING
