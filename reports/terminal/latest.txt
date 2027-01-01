@@ -1,45 +1,67 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:36:19Z
-SOURCE_COMMIT=63245505bbe7261aa2afe27a8dd2e74a6a860a82
+TIMESTAMP_UTC=2027-01-01T03:40:58Z
+SOURCE_COMMIT=789e4c634ae7cbd4e8d79ffef699f5a4319335b4
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R1
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T033618Z-V87-C-004B-08B-R1-9q4ljL
-=== GIT INVENTORY ===
-## main...origin/main
- M core/deferred_bridge.py
- M core/deferred_queue.py
- M tools/agent_runtime_daemon.py
- M tools/deferred_worker.py
-?? core/deferred_flow_binding.py
-?? tests/test_deferred_flow_binding.py
-6719e77d475a4ccf96fd302992833ec5d1b65175
-=== BACKUP ===
-tracked.patch: Réussi
-staged.patch: Réussi
-git-status.txt: Réussi
-source-commit.txt: Réussi
-untracked.list: Réussi
-untracked.tar: Réussi
+STEP_ID=V87-C-004B-08B-R2
 BACKUP_INTEGRITY=PASS
-=== DIFF STAT ===
- core/deferred_bridge.py       |  3 ++-
- core/deferred_queue.py        | 45 +++++++++++++++++++++++++++++++++++++------
- tools/agent_runtime_daemon.py |  5 +++--
- tools/deferred_worker.py      |  5 +++--
- 4 files changed, 47 insertions(+), 11 deletions(-)
-=== DIFF CHECK ===
-DIFF_CHECK=PASS
-=== PYTHON SYNTAX CHECK ===
-SYNTAX_PASS=core/deferred_bridge.py
-SYNTAX_PASS=core/deferred_queue.py
-SYNTAX_PASS=tools/agent_runtime_daemon.py
-SYNTAX_PASS=tools/deferred_worker.py
-SYNTAX_PASS=core/deferred_flow_binding.py
-SYNTAX_PASS=tests/test_deferred_flow_binding.py
-PYTHON_SYNTAX=PASS
+=== TEST INVENTORY ===
+TEST=test_authorization_identity
+TEST=test_expired_or_unsafe_authorization
+TEST=test_flow_acceptance_both_phases
+TEST=test_missing_receipt
+TEST=test_profile_collision
+TEST=test_profile_order
+TEST=test_stale_evidence
+TEST=test_v87_not_flow_evidence
+TEST_COUNT=8
+=== IMPORTS ===
+IMPORT=tempfile
+IMPORT=time
+IMPORT=unittest
+IMPORT_FROM=pathlib
+IMPORT_FROM=core.deferred_queue
+IMPORT_FROM=core.deferred_bridge
+IMPORT_FROM=core.deferred_flow_binding
+IMPORT_FROM=core.flow_contract
+IMPORT_FROM=tools.deferred_worker
+=== FUNCTION CALLS ===
+CALL=DeferredQueue
+CALL=DeferredTransport
+CALL=Path
+CALL=derive_flow_batch_id
+CALL=dict
+CALL=dispatch
+CALL=evaluate
+CALL=int
+CALL=len
+CALL=range
+CALL=self.addCleanup
+CALL=self.assertEqual
+CALL=self.assertIsNone
+CALL=self.assertNotEqual
+CALL=self.assertRaises
+CALL=self.assertTrue
+CALL=self.calls.append
+CALL=self.complete
+CALL=self.derive
+CALL=self.handler
+CALL=self.observations
+CALL=self.queue.enqueue
+CALL=self.queue.jobs
+CALL=self.record
+CALL=tempfile.TemporaryDirectory
+CALL=tick
+CALL=time.time
+CALL=time.time_ns
+CALL=verified_flow_observations
+=== EXISTING DEFERRED TEST MODULES ===
+test_deferred_bridge.py
+test_deferred_worker.py
+test_deferred_queue.py
+test_deferred_flow_binding.py
 === SERVICES ===
 MainPID=1003
 Id=kuz-tensa.service
@@ -48,12 +70,9 @@ ActiveState=active
 MainPID=110856
 Id=kuzai-agents.service
 ActiveState=active
-=== FINAL STATUS ===
 SOURCE_MODIFIED=0
-APPLICATION_COMMIT=0
-APPLICATION_PUSH=0
-SERVICE_RESTARTED=0
-TRAINING_TRIGGERED=0
+TEST_MODULE_EXECUTED=0
 GATES_EXECUTED=0
+TRAINING_TRIGGERED=0
 STEP_STATUS=PASS
-NEXT_ACTION=ISOLATED_UNIT_TESTS
+NEXT_ACTION=ISOLATED_TEST_EXECUTION
