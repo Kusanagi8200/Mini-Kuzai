@@ -1,18 +1,60 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:42:37Z
-SOURCE_COMMIT=4a9c34ac57a17eef5db8e08db20023dbbe3544f5
+TIMESTAMP_UTC=2027-01-01T02:45:38Z
+SOURCE_COMMIT=aca619ca504af1cd6b069f72c8d558a12cbc0adf
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-07B
+STEP_ID=V87-C-004B-07B-R1
 tools/agent_runtime_daemon.py: Réussi
 core/runtime_control.py: Réussi
 core/deferred_queue.py: Réussi
 tests/test_deferred_queue.py: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T024237Z-V87-07B-aVkDFD
+tools/agent_runtime_daemon.py: Réussi
+core/runtime_control.py: Réussi
+core/deferred_bridge.py: Réussi
+core/deferred_queue.py: Réussi
+tests/test_deferred_queue.py: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T024537Z-V87-07B-R1-41fViU
 BACKUP_INTEGRITY=PASS
-Traceback (most recent call last):
-  File "<stdin>", line 208, in <module>
-AssertionError: gogit_audit
-STEP_STATUS=FAIL
+PYTHON_AST_MIGRATION=PASS
+THREE_RUNTIME_ROUTES_CONNECTED=1
+test_idempotent_transport (test_deferred_bridge.DeferredBridgeTest.test_idempotent_transport) ... ok
+test_interrupted_handler (test_deferred_bridge.DeferredBridgeTest.test_interrupted_handler) ... ok
+test_negative_receipt (test_deferred_bridge.DeferredBridgeTest.test_negative_receipt) ... ok
+test_route_mismatch (test_deferred_bridge.DeferredBridgeTest.test_route_mismatch) ... ok
+test_sigkill_receipt_recovery (test_deferred_bridge.DeferredBridgeTest.test_sigkill_receipt_recovery) ... ok
+test_strict_commands (test_deferred_bridge.DeferredBridgeTest.test_strict_commands) ... ok
+test_three_agent_queue_transport (test_deferred_bridge.DeferredBridgeTest.test_three_agent_queue_transport) ... ok
+test_wrong_receipt_identity (test_deferred_bridge.DeferredBridgeTest.test_wrong_receipt_identity) ... ok
+test_bad_batch_id (test_deferred_queue.DeferredQueueTest.test_bad_batch_id) ... ok
+test_engine_unavailable (test_deferred_queue.DeferredQueueTest.test_engine_unavailable) ... ok
+test_idempotent_enqueue (test_deferred_queue.DeferredQueueTest.test_idempotent_enqueue) ... ok
+test_negative_receipt (test_deferred_queue.DeferredQueueTest.test_negative_receipt) ... ok
+test_recovery_after_engine_available (test_deferred_queue.DeferredQueueTest.test_recovery_after_engine_available) ... ok
+test_sigkill_recovery_without_replay (test_deferred_queue.DeferredQueueTest.test_sigkill_recovery_without_replay) ... ok
+test_three_agent_batch (test_deferred_queue.DeferredQueueTest.test_three_agent_batch) ... ok
+test_uncertain_dispatch_and_reconciliation (test_deferred_queue.DeferredQueueTest.test_uncertain_dispatch_and_reconciliation) ... ok
+test_worker_lock (test_deferred_queue.DeferredQueueTest.test_worker_lock) ... ok
+test_wrong_receipt_identity (test_deferred_queue.DeferredQueueTest.test_wrong_receipt_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.831s
+
+OK
+## main...origin/main
+ M core/runtime_control.py
+ M tools/agent_runtime_daemon.py
+?? core/deferred_bridge.py
+?? core/deferred_queue.py
+?? tests/test_deferred_bridge.py
+?? tests/test_deferred_queue.py
+DEFERRED_TRANSPORT_TESTS=PASS
+DURABLE_RECEIPT_TESTS=PASS
+AGENTS_PID_UNCHANGED=PASS
+EXTENSA_PID_UNCHANGED=PASS
+DEFERRED_RUNTIME_DEPLOYED=0
+TRAINING_STARTED=0
+BLIND_ACCESS=0
+STEP_STATUS=PASS
+NEXT_ACTION=DEFERRED_RUNTIME_CI_AND_DEPLOYMENT
