@@ -1,298 +1,955 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:32:30Z
-SOURCE_COMMIT=c72c32deb9d0c0135099c09ccbc73c3cdf74c1ae
+TIMESTAMP_UTC=2027-01-01T04:35:19Z
+SOURCE_COMMIT=240f59ecc3c6ba5c5af7a5b903d01e9c6a8844e7
 
-STEP_ID=V87-C-004B-09A-R1
-UTC=20270101T043229Z
+STEP_ID=V87-C-004B-09B
+UTC=20270101T043519Z
 
-=== R8 SOURCE INTEGRITY ===
-core/deferred_bridge.py: Réussi
-core/deferred_queue.py: Réussi
-core/flow_lease.py: Réussi
-tools/agent_runtime_daemon.py: Réussi
-tools/deferred_worker.py: Réussi
-tools/deferred_live_binding.py: Réussi
-tools/deferred_admin.py: Réussi
-
-=== START FINAL INTERFACES ===
-FLOW_BINDING_SHA256=b12fbef32c34cb0afa1e4242a6bd8ac5b6f567e13e0630fcb337f6cb91bcabf1
+=== CONTRACT EXTRACTION ===
 
 FILE=tools/start_runtime_binding.py
-IMPORT=importlib.util
-IMPORT=os
-IMPORT=socket
-IMPORT=subprocess
-IMPORT=time
-IMPORT_FROM=pathlib
-IMPORT_FROM=tools.start_privileged_gate
-FUNCTION=refresh_ci() LINES=12-19
-CALLS=count,run,splitlines,str
-FUNCTION=collect_qualified(commit, phase) LINES=21-39
-CALLS=decode,exact_head,exec_module,get,geteuid,gethostname,git,module_from_spec,qualify,refresh_ci,spec_from_file_location,split,strip,type
-FUNCTION=runtime_qualify(commit) LINES=41-42
-CALLS=collect_qualified
-FUNCTION=evaluate_request(step, digest, commit) LINES=44-45
-CALLS=check
+SHA256=b48b18ba6793825caf5e9eee96f7c1d6f255932fab8618c17026b4c12f681ad6
+"""Root-side binding of fresh CI and local agent observations to a DEV-FLOW request."""
+import importlib.util
+import os
+import socket
+import subprocess
+import time
+from pathlib import Path
+from tools.start_privileged_gate import check, exact_head, git, MINI
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def refresh_ci():
+    # The existing exporter verifies backups before replacing its snapshot.
+    # It runs only within the trusted host boundary, after authorization.
+    result = subprocess.run(
+        ["/usr/bin/python3", "-I", "-B", str(ROOT / "tools/export_ci_status.py")],
+        cwd=ROOT, timeout=100, capture_output=True, text=True, check=False)
+    return (result.returncode == 0
+            and result.stdout.splitlines().count("CI_STATUS_EXPORT=PASS") == 1)
+
+def collect_qualified(commit, phase):
+    if (phase not in ("START-DEV-FLOW", "FINAL-DEV-FLOW")
+            or os.geteuid() != 0 or socket.gethostname().split(".")[0] != "fhc2"):
+        return None
+    agents = git(ROOT, "rev-parse", "HEAD").strip().decode("ascii")
+    if not exact_head(ROOT, agents) or not exact_head(MINI, commit):
+        return None
+    if not refresh_ci():
+        return None
+    spec = importlib.util.spec_from_file_location(
+        "step12_runtime_audit", ROOT / "tools/public-audits/step12_start_runtime.py")
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
+    evidence = audit.qualify(phase, return_evidence=True)
+    if (type(evidence) is not dict or evidence.get("agents_sha") != agents
+            or evidence.get("mini_sha") != commit
+            or not exact_head(ROOT, agents) or not exact_head(MINI, commit)):
+        return None
+    return evidence
+
+def runtime_qualify(commit):
+    return collect_qualified(commit, "START-DEV-FLOW") is not None
+
+def evaluate_request(step, digest, commit):
+    return check(step, digest, commit, time.time, runtime_qualify)
+
 
 FILE=tools/start_privileged_gate.py
-IMPORT=hashlib
-IMPORT=json
-IMPORT=os
-IMPORT=stat
-IMPORT=subprocess
-IMPORT_FROM=pathlib
-IMPORT_FROM=core.start_authorization
-FUNCTION=unique(pairs) LINES=13-19
-CALLS=ValueError
-FUNCTION=read_authorization(path=AUTH) LINES=21-37
-CALLS=S_IMODE,S_ISDIR,S_ISREG,ValueError,fdopen,fileno,fstat,len,loads,lstat,open,read
-FUNCTION=git(root, *args) LINES=39-40
-CALLS=check_output,str
-FUNCTION=exact_head(root, commit) LINES=42-56
-CALLS=Path,add,decode,encode,get,git,resolve,split,strip
-FUNCTION=request_matches(step, digest, commit, root=MINI) LINES=58-72
-CALLS=exact_head,exists,get,git,hexdigest,is_symlink,len,loads,sha256,startswith,type
-FUNCTION=check(step, digest, commit, clock, qualify) LINES=74-89
-CALLS=authorized,clock,geteuid,int,qualify,read_authorization,request_matches
+SHA256=3b3c8e23d4df97467393c2583521fc14fcf922970f2612c8320bac60f771cd7a
+import hashlib
+import json
+import os
+import stat
+import subprocess
+from pathlib import Path
+from core.start_authorization import authorized
+AUTH = Path("/etc/kuzai-agents/start-authorization.json")
+MINI = Path("/root/GitHub-Mini-Kuzai/Mini-Kuzai")
+def check(step, digest, commit, clock, qualify):
+    try:
+        if os.geteuid() != 0:
+            return False
+        record = read_authorization()
+        if not authorized(record, step, digest, commit, int(clock())):
+            return False
+        if not request_matches(step, digest, commit):
+            return False
+        if qualify(commit) is not True:
+            return False
+        return (read_authorization() == record
+                and authorized(record, step, digest, commit, int(clock()))
+                and request_matches(step, digest, commit))
+    except Exception:
+        return False
 
 FILE=tools/final_runtime_binding.py
-IMPORT=os
-IMPORT=subprocess
-IMPORT=time
-IMPORT_FROM=pathlib
-IMPORT_FROM=core.start_authorization
-IMPORT_FROM=core.final_gate
-IMPORT_FROM=tools.start_privileged_gate
-IMPORT_FROM=tools.start_runtime_binding
-IMPORT_FROM=tools.final_provenance
-FUNCTION=no_final_receipt(step) LINES=16-18
-CALLS=exists,is_symlink
-FUNCTION=publisher_preflight(step, provenance) LINES=20-44
-CALLS=Path,get,partition,run,splitlines,str
-FUNCTION=check(step, digest, commit, clock=time.time) LINES=46-77
-CALLS=authorized,clock,collect,collect_qualified,dict,exact_head,final_publication_preflight,geteuid,int,no_final_receipt,publisher_preflight,read_authorization,type
+SHA256=599268a07e14932745b81b3c76601a4399c8add1856ad3089e1fa312d8d55bf3
+import os
+import subprocess
+import time
+from pathlib import Path
+from core.start_authorization import authorized
+from core.final_gate import final_publication_preflight
+from tools.start_privileged_gate import read_authorization, exact_head, MINI
+from tools.start_runtime_binding import collect_qualified, ROOT
+from tools.final_provenance import collect
+AUTH = Path("/etc/kuzai-agents/final-authorization.json")
+PYTHON = Path("/root/Mini-Kuzai/.venv/bin/python")
+COMMAND = "FINAL-DEV-FLOW"
+def check(step, digest, commit, clock=time.time):
+    try:
+        if os.geteuid() != 0:
+            return False
+        record = read_authorization(AUTH)
+        if not authorized(record, step, digest, commit, int(clock()), command=COMMAND):
+            return False
+        if not no_final_receipt(step):
+            return False
+        provenance = collect(step, digest, commit)
+        if provenance is None:
+            return False
+        evidence = collect_qualified(commit, COMMAND)
+        if type(evidence) is not dict:
+            return False
+        if publisher_preflight(step, provenance) is not True:
+            return False
+        # Reject changes while collecting and reject replay after a receipt exists.
+        if (read_authorization(AUTH) != record
+                or not authorized(record, step, digest, commit, int(clock()), command=COMMAND)
+                or collect(step, digest, commit) != provenance
+                or not no_final_receipt(step)
+                or not exact_head(ROOT, evidence["agents_sha"])):
+            return False
+        # These facts are derived from the checks above, not supplied by an agent.
+        preconditions = dict(source_fresh=True, expected_commit=True, ci_success=True,
+            sqlite_batch_match=True, monitor_batch_match=True, phase_authorized=True,
+            scientific_scope_denied=True, start_receipt_verified=True,
+            final_report_verified=True, publication_state_reconciled=True)
+        return final_publication_preflight(evidence["observations"], preconditions)
+    except Exception:
+        return False
 
 FILE=tools/start_evidence_adapter.py
-IMPORT_FROM=tools.export_ci_status
-IMPORT_FROM=tools.dev_flow_ci_proof
-IMPORT_FROM=core.flow_ci_evidence
-IMPORT_FROM=core.flow_contract
-FUNCTION=collect_start_evidence(mini_sha, agents_sha, ci_source, observe, clock, acquire=fetch, *, phase='START-DEV-FLOW') LINES=7-30
-CALLS=acquire,ci_source,clock,evaluate,exact_ci,exact_mini_proof,int,observe
+SHA256=447a4ca0c677d1f39ef97cd935d4157dac56ccd677715422e0afc9b19a8e9f87
+"""Acquire technical START evidence without authorizing or publishing."""
+from tools.export_ci_status import fetch
+from tools.dev_flow_ci_proof import exact_mini_proof
+from core.flow_ci_evidence import exact_ci
+from core.flow_contract import evaluate
+
+def collect_start_evidence(mini_sha, agents_sha, ci_source, observe, clock, acquire=fetch, *, phase="START-DEV-FLOW"):
+    """Trusted caller supplies pinned commits and bounded observation collector.
+    Reacquire CI after observation; never infer operator authorization.
+    """
+    try:
+        before = ci_source()
+        if not exact_ci(before, int(clock()), {"AGENTS_CPU_MAIN": agents_sha}):
+            return None
+        first = exact_mini_proof(acquire("Mini-Kuzai", mini_sha=mini_sha), mini_sha, int(clock()))
+        if first is None:
+            return None
+        observations = observe()
+        if not evaluate(phase, observations):
+            return None
+        after = ci_source()
+        if after != before or not exact_ci(after, int(clock()), {"AGENTS_CPU_MAIN": agents_sha}):
+            return None
+        last = exact_mini_proof(acquire("Mini-Kuzai", mini_sha=mini_sha), mini_sha, int(clock()))
+        if last != first:
+            return None
+        return {"mini_sha": mini_sha, "agents_sha": agents_sha,
+                "mini_ci": last, "observations": observations}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, OverflowError):
+        return None
+
 
 FILE=tools/public-audits/step12_start_runtime.py
-IMPORT=importlib.util
-IMPORT=os
-IMPORT=socket
-IMPORT=subprocess
-IMPORT=sys
-IMPORT=time
-IMPORT_FROM=pathlib
-IMPORT_FROM=core.flow_collection
-IMPORT_FROM=core.runtime_control
-IMPORT_FROM=core.agent_engine
-IMPORT_FROM=tools.monitor_export
-IMPORT_FROM=tools.start_evidence_adapter
-FUNCTION=head(root) LINES=22-30
-CALLS=ValueError,check_output,git,str,strip
-FUNCTION=qualify(phase='START-DEV-FLOW', *, return_evidence=False) LINES=32-48
-CALLS=collect,collect_start_evidence,control,geteuid,gethostname,head,health_ok,inference_pid,min,monitor_isolation,pid,snapshot,split,time_ns
+SHA256=2ca2acc59456806064490c273130e26051f727feb15fd78f1d94c502cabd4638
+import importlib.util
+import os
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+from core.flow_collection import collect
+from core.runtime_control import control
+from core.agent_engine import read_github_ci_status
+from tools.monitor_export import snapshot
+from tools.start_evidence_adapter import collect_start_evidence
+MINI=Path("/root/GitHub-Mini-Kuzai/Mini-Kuzai")
+spec=importlib.util.spec_from_file_location("ci_runtime",Path(__file__).with_name("ci_status_runtime.py"))
+ci=importlib.util.module_from_spec(spec)
+def qualify(phase="START-DEV-FLOW", *, return_evidence=False):
+    if phase not in ("START-DEV-FLOW", "FINAL-DEV-FLOW"):
+        return False
+    if os.geteuid()!=0 or socket.gethostname().split(".")[0]!="fhc2":
+        return False
+    agents,mini=head(ROOT),head(MINI)
+    model,agent=ci.inference_pid(),ci.pid("kuzai-agents.service")
+    if min(model,agent)<=0 or not ci.health_ok(control("health",timeout=10)) or not ci.monitor_isolation():
+        return False
+    def observe():
+        return collect(phase,control,lambda:snapshot(ci.DB),ci.read_monitor,
+                       lambda:time.time_ns()//1000000,time.sleep,read_github_ci_status)
+    result=collect_start_evidence(mini,agents,read_github_ci_status,observe,time.time,phase=phase)
+    ok = (result is not None and head(ROOT)==agents and head(MINI)==mini
+            and ci.inference_pid()==model and ci.pid("kuzai-agents.service")==agent
+            and ci.health_ok(control("health",timeout=10)) and ci.monitor_isolation())
+    return (result if ok else None) if return_evidence else ok
 
 FILE=core/flow_collection.py
-IMPORT_FROM=core.flow_contract
-IMPORT_FROM=core.flow_monitor
-FUNCTION=collect(phase, control, database, monitor, clock, sleep, ci_source) LINES=7-34
-CALLS=any,ci_source,clock,control,database,evaluate,get,match,monitor,range,sleep,type
+SHA256=6c56fd838c8c0dc28524b5d30135a6de4226b32fff2bd8ed55f7053b277ec959
+"""Collect bounded route evidence; never authorize a DEV-FLOW transition."""
+from core.flow_contract import evaluate
+from core.flow_monitor import match
+
+ORDER = ("ci-status-audit", "gogit-audit", "science-audit")
+
+def collect(phase, control, database, monitor, clock, sleep, ci_source):
+    started = clock()
+    before = ci_source()
+    if type(before) is not dict or before.get("collection_status") != "OK":
+        return None
+    observations = {}
+    for route in ORDER:
+        result = control(route, timeout=150)
+        if type(result) is not dict:
+            return None
+        row = {k: result.get(k) for k in ("accepted","answer_pass","requests","tools","batch_id")}
+        if any(type(row[k]) is not int or row[k] != v for k,v in (("accepted",1),("answer_pass",1),("requests",2),("tools",1))):
+            return None
+        observations[route] = row
+        if route == ORDER[0] and ci_source() != before:
+            return None
+    if not evaluate(phase, observations):
+        return None
+    if not match(phase, observations, database(), clock(), started):
+        return None
+    for attempt in range(20):
+        if match(phase, observations, monitor(), clock(), started):
+            if ci_source() != before:
+                return None
+            return observations
+        if attempt < 19:
+            sleep(1)
+    return None
+
 
 FILE=core/flow_contract.py
-IMPORT=re
-FUNCTION=evaluate(phase, observations) LINES=10-27
-CALLS=ValueError,add,fullmatch,get,set,type
+SHA256=2ed0b3f6d976e5f2634f0d9f1783e40553fe491858646598e0b0f70c8933cea1
+"""Pure acceptance contract for existing bounded DEV-FLOW observations.
+
+No execution, authorization, network access or model calls.
+"""
+import re
+
+ROUTES = ("gogit-audit", "science-audit", "ci-status-audit")
+PHASES = ("START-DEV-FLOW", "FINAL-DEV-FLOW")
+
+def evaluate(phase, observations):
+    if phase not in PHASES:
+        raise ValueError("Unknown phase")
+    if type(observations) is not dict or set(observations) != set(ROUTES):
+        return False
+    batches = set()
+    for route in ROUTES:
+        row = observations[route]
+        if type(row) is not dict:
+            return False
+        for key, expected in (("accepted", 1), ("answer_pass", 1), ("requests", 2), ("tools", 1)):
+            if type(row.get(key)) is not int or row[key] != expected:
+                return False
+        batch = row.get("batch_id")
+        if type(batch) is not str or re.fullmatch(r"[a-f0-9]{32}", batch) is None or batch in batches:
+            return False
+        batches.add(batch)
+    return True
+
 
 FILE=core/deferred_flow_binding.py
-IMPORT=hashlib
-IMPORT=json
-IMPORT=re
-IMPORT_FROM=core.deferred_queue
-IMPORT_FROM=core.flow_contract
-IMPORT_FROM=core.start_authorization
-FUNCTION=derive_flow_batch_id(record, phase, step, digest, mini_sha, agents_sha, now) LINES=11-36
-CALLS=authorized,dumps,encode,fullmatch,hexdigest,isinstance,sha256
-FUNCTION=verified_flow_observations(phase, batch_id, jobs, receipt_lookup, started_ms, now_ms) LINES=39-96
-CALLS=any,batch_profile,evaluate,identifier,loads,receipt_lookup,receipt_status,type
+SHA256=b12fbef32c34cb0afa1e4242a6bd8ac5b6f567e13e0630fcb337f6cb91bcabf1
+"""Deferred DEV-FLOW identity and receipt evidence; never authorize publication."""
+import hashlib
+import json
+import re
+
+from core.deferred_queue import DeferredQueue, batch_profile, identifier
+from core.flow_contract import evaluate
+from core.start_authorization import authorized
+
+
+def derive_flow_batch_id(
+    record, phase, step, digest, mini_sha, agents_sha, now
+):
+    if not isinstance(agents_sha, str):
+        return None
+
+    if re.fullmatch(r"[a-f0-9]{40}", agents_sha) is None:
+        return None
+
+    if not authorized(
+        record, step, digest, mini_sha, now, command=phase
+    ):
+        return None
+
+    raw = json.dumps(
+        {
+            "authorization": record,
+            "agents_commit": agents_sha,
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode()
+
+    return hashlib.sha256(
+        b"KUZAI-AGENTS:deferred-dev-flow:v1:" + raw
+    ).hexdigest()[:32]
+
+
+def verified_flow_observations(
+    phase, batch_id, jobs, receipt_lookup, started_ms, now_ms
+):
+    try:
+        if not identifier(batch_id):
+            return None
+
+        if (
+            type(started_ms) is not int
+            or type(now_ms) is not int
+            or not 0 <= started_ms <= now_ms
+        ):
+            return None
+
+        if batch_profile(jobs) != "flow":
+            return None
+
+        observations = {}
+
+        for job in jobs:
+            if (
+                job["batch_id"] != batch_id
+                or job["status"] != "SUCCEEDED"
+                or type(job["attempts"]) is not int
+                or job["attempts"] != 1
+            ):
+                return None
+
+            times = (
+                job["created_ms"],
+                job["started_ms"],
+                job["finished_ms"],
+            )
+
+            if any(type(value) is not int for value in times):
+                return None
+
+            created, started, finished = times
+
+            if not started_ms <= created <= started <= finished <= now_ms:
+                return None
+
+            key = job["job_id"]
+            stored = json.loads(job["receipt"])
+            trusted = receipt_lookup(key)
+
+            if stored != trusted:
+                return None
+
+            if DeferredQueue.receipt_status(key, trusted) != "SUCCEEDED":
+                return None
+
+            observations[job["route"]] = trusted
+
+        return observations if evaluate(phase, observations) else None
+
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
 
 FILE=core/flow_lease.py
-IMPORT=json
-IMPORT=os
-IMPORT=stat
-IMPORT=tempfile
-IMPORT_FROM=pathlib
-IMPORT_FROM=core.deferred_flow_binding
-IMPORT_FROM=core.deferred_queue
-FUNCTION=private_directory(directory) LINES=14-32
-CALLS=Path,S_IMODE,S_ISDIR,ValueError,geteuid,is_absolute,lstat,resolve
-FUNCTION=lease_path(directory, batch_id) LINES=35-41
-CALLS=ValueError,identifier,private_directory
-FUNCTION=validate(record, batch_id, now) LINES=44-64
-CALLS=derive_flow_batch_id,set,type
-FUNCTION=read(directory, batch_id) LINES=67-101
-CALLS=S_IMODE,S_ISREG,ValueError,fdopen,fileno,fstat,geteuid,lease_path,len,loads,open,read
-FUNCTION=valid(directory, batch_id, now) LINES=104-108
-CALLS=read,validate
-FUNCTION=_rename_noreplace(source, destination) LINES=112-146
-CALLS=CDLL,OSError,fsencode,fspath,get_errno,rename,strerror
-FUNCTION=write(directory, batch_id, record, now) LINES=149-205
-CALLS=Path,ValueError,_rename_noreplace,close,dumps,encode,exists,fchmod,fdopen,fileno,flush,fsync,is_symlink,lease_path,len,mkstemp,open,read,unlink,validate,write
-FUNCTION=valid_current(directory, batch_id, now, read_current, mini_sha, agents_sha) LINES=208-236
-CALLS=read,read_current,type,validate
-FUNCTION=confirmed_expired(directory, batch_id, now) LINES=239-277
-CALLS=read,type,validate
+SHA256=46a7d66e223b60b08f42c9a61875576581efdb60a67d081680223df48027ed27
+import json
+import os
+import stat
+import tempfile
+from pathlib import Path
+from core.deferred_flow_binding import derive_flow_batch_id
+from core.deferred_queue import identifier
+def validate(record, batch_id, now):
+    if type(record) is not dict:
+        return False
 
-FILE=core/deferred_bridge.py
-IMPORT=json
-IMPORT=os
-IMPORT=re
-IMPORT=sqlite3
-IMPORT=stat
-IMPORT_FROM=contextlib
-IMPORT_FROM=pathlib
-FUNCTION=parse(command) LINES=18-25
-CALLS=fullmatch,groups,isinstance
-FUNCTION=normalize(receipt, job_id) LINES=28-53
-CALLS=ValueError,any,get,isinstance,set,type
-CLASS=ReceiptJournal
-FUNCTION=ReceiptJournal.__init__(self, path) LINES=57-84
-CALLS=Path,S_IMODE,ValueError,close,closing,connect,execute,geteuid,is_absolute,open,resolve,stat
-FUNCTION=ReceiptJournal.connect(self) LINES=86-98
-CALLS=S_IMODE,S_ISREG,ValueError,connect,execute,geteuid,lstat
-FUNCTION=ReceiptJournal.lookup(self, job_id, route=None) LINES=100-114
-CALLS=closing,connect,execute,fetchone,loads,normalize
-FUNCTION=ReceiptJournal.execute_once(self, route, job_id, handler) LINES=116-143
-CALLS=ValueError,closing,connect,dumps,execute,handler,lookup,normalize
-FUNCTION=dispatch(command, path, handlers) LINES=146-160
-CALLS=ReceiptJournal,execute_once,lookup,parse
-CLASS=DeferredTransport
-FUNCTION=DeferredTransport.__init__(self, exchange=None) LINES=164-168
-FUNCTION=DeferredTransport.execute(self, route, job_id) LINES=170-175
-CALLS=ValueError,exchange,items,parse
-FUNCTION=DeferredTransport.receipt(self, job_id) LINES=177-181
-CALLS=ValueError,exchange,parse
+    if set(record) != {
+        "record", "phase", "step", "digest",
+        "mini_sha", "agents_sha"
+    }:
+        return False
+
+    expected = derive_flow_batch_id(
+        record["record"],
+        record["phase"],
+        record["step"],
+        record["digest"],
+        record["mini_sha"],
+        record["agents_sha"],
+        now,
+    )
+
+    return expected is not None and expected == batch_id
+def write(directory, batch_id, record, now):
+    path = lease_path(directory, batch_id)
+
+    if not validate(record, batch_id, now):
+        raise ValueError("INVALID_LEASE")
+
+    raw = json.dumps(
+        record,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode()
+
+    if not 0 < len(raw) <= 8192:
+        raise ValueError("INVALID_LEASE_SIZE")
+
+    if path.exists() or path.is_symlink():
+        if read(directory, batch_id) != record:
+            raise ValueError("LEASE_CONFLICT")
+        return path
+
+    fd, temporary = tempfile.mkstemp(
+        prefix=".flow-",
+        dir=path.parent,
+    )
+
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            os.fchmod(stream.fileno(), 0o600)
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+
+        try:
+            _rename_noreplace(temporary, path)
+        except FileExistsError:
+            pass
+
+        Path(temporary).unlink(missing_ok=True)
+
+        directory_fd = os.open(
+            path.parent,
+            os.O_RDONLY | os.O_DIRECTORY,
+        )
+
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+
+        if read(directory, batch_id) != record:
+            raise ValueError("LEASE_CONFLICT")
+
+        return path
+
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+def valid_current(
+    directory,
+    batch_id,
+    now,
+    read_current,
+    mini_sha,
+    agents_sha,
+):
+    try:
+        lease = read(directory, batch_id)
+
+        if not validate(lease, batch_id, now):
+            return False
+
+        if (
+            lease["mini_sha"] != mini_sha
+            or lease["agents_sha"] != agents_sha
+        ):
+            return False
+
+        current = read_current(lease["phase"])
+
+        return (
+            type(current) is dict
+            and current == lease["record"]
+        )
+
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
 
 FILE=core/deferred_queue.py
-IMPORT=fcntl
-IMPORT=json
-IMPORT=os
-IMPORT=re
-IMPORT=sqlite3
-IMPORT=stat
-IMPORT=time
-IMPORT=uuid
-IMPORT_FROM=contextlib
-IMPORT_FROM=pathlib
-FUNCTION=batch_profile(jobs) LINES=31-43
-CALLS=ValueError,enumerate,items
-FUNCTION=require(ok, label) LINES=46-48
-CALLS=ValueError
-FUNCTION=identifier(value) LINES=51-55
-CALLS=fullmatch,isinstance
-FUNCTION=now() LINES=58-59
-CALLS=time_ns
-CLASS=DeferredQueue
-FUNCTION=DeferredQueue.__init__(self, path) LINES=64-147
-CALLS=Path,S_IMODE,S_ISDIR,S_ISREG,close,connect,execute,exists,fetchall,fetchone,geteuid,is_absolute,is_symlink,lstat,open,require,resolve,stat,transaction
-FUNCTION=DeferredQueue.__enter__(self) LINES=149-150
-FUNCTION=DeferredQueue.__exit__(self, *exc) LINES=152-153
-CALLS=close
-FUNCTION=DeferredQueue.transaction(self) LINES=156-164
-CALLS=execute
-FUNCTION=DeferredQueue.worker_lock(self) LINES=167-190
-CALLS=S_IMODE,S_ISREG,close,flock,fstat,geteuid,open,require
-FUNCTION=DeferredQueue.jobs(self, batch_id) LINES=192-205
-CALLS=dict,execute,identifier,require
-FUNCTION=DeferredQueue.enqueue(self, batch_id, profile='v87') LINES=207-239
-CALLS=batch_profile,enumerate,execute,identifier,items,jobs,now,require,transaction,type,uuid4
-FUNCTION=DeferredQueue.expire_flow_batch(self, batch_id, confirmed_expired) LINES=241-280
-CALLS=any,batch_profile,confirmed_expired,execute,identifier,jobs,now,require,transaction
-FUNCTION=DeferredQueue.isolate_flow_batch(self, batch_id, confirmed_isolation) LINES=282-321
-CALLS=any,batch_profile,confirmed_isolation,execute,identifier,jobs,now,require,transaction
-FUNCTION=DeferredQueue.next_queued(self) LINES=323-329
-CALLS=dict,execute,fetchone
-FUNCTION=DeferredQueue.claim(self, expected_job_id=None) LINES=331-375
-CALLS=batch_profile,dict,execute,fetchone,identifier,jobs,now,require,transaction
-FUNCTION=DeferredQueue.receipt_status(job_id, receipt) LINES=378-413
-CALLS=require,set,type
-FUNCTION=DeferredQueue.finish(self, job_id, status, reason, receipt=None) LINES=415-436
-CALLS=dumps,execute,now,require,transaction
-FUNCTION=DeferredQueue.run_one(self, engine_ready, execute, expected_job_id=None, *, dispatch_allowed=None) LINES=438-511
-CALLS=batch_profile,claim,dispatch_allowed,engine_ready,execute,finish,jobs,receipt_status,worker_lock
-FUNCTION=DeferredQueue.recover_interrupted(self) LINES=513-527
-CALLS=execute,now,transaction,worker_lock
-FUNCTION=DeferredQueue.reconcile(self, job_id, verified_receipt) LINES=529-552
-CALLS=dumps,execute,identifier,now,receipt_status,require,transaction,worker_lock
+SHA256=a36808cf037a73b710af06213d48a7d354c3d8547c5b5a7970e98634d3167397
+import fcntl
+import json
+import os
+import re
+import sqlite3
+import stat
+import time
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+ROUTES = {
+    "KUZ-AUDIT": "gogit-audit",
+    "KUZ-MINI": "v87-result-audit",
+    "KUZ-CI": "ci-status-audit",
+}
+FLOW_ROUTES = {
+    "KUZ-CI": "ci-status-audit",
+    "KUZ-AUDIT": "gogit-audit",
+    "KUZ-MINI": "science-audit",
+}
+PROFILES = {"v87": ROUTES, "flow": FLOW_ROUTES}
+def batch_profile(jobs):
+    layout = [
+        (job["agent"], job["route"], job["position"])
+        for job in jobs
+    ]
+    for name, routes in PROFILES.items():
+        expected = [
+            (agent, route, position)
+            for position, (agent, route) in enumerate(routes.items())
+        ]
+        if layout == expected:
+            return name
+    raise ValueError("INVALID_BATCH_PROFILE")
+def jobs(self, batch_id):
+        require(identifier(batch_id), "INVALID_BATCH_ID")
+
+        return [
+            dict(row)
+            for row in self.db.execute(
+                """
+                SELECT * FROM deferred_jobs
+                WHERE batch_id=?
+                ORDER BY position
+                """,
+                (batch_id,)
+            )
+        ]
+def enqueue(self, batch_id, profile="v87"):
+        require(identifier(batch_id), "INVALID_BATCH_ID")
+        require(
+            type(profile) is str and profile in PROFILES,
+            "INVALID_PROFILE"
+        )
+
+        with self.transaction():
+            existing = self.jobs(batch_id)
+            if existing:
+                require(
+                    batch_profile(existing) == profile,
+                    "BATCH_PROFILE_CONFLICT"
+                )
+                return existing
+
+            for position, (agent, route) in enumerate(PROFILES[profile].items()):
+                self.db.execute(
+                    """
+                    INSERT INTO deferred_jobs (
+                        job_id, batch_id, agent, route, position,
+                        status, created_ms
+                    )
+                    VALUES (?, ?, ?, ?, ?, 'QUEUED', ?)
+                    ON CONFLICT(batch_id, agent) DO NOTHING
+                    """,
+                    (
+                        uuid.uuid4().hex,
+                        batch_id, agent, route, position, now()
+                    )
+                )
+
+        return self.jobs(batch_id)
+def receipt_status(job_id, receipt):
+        require(type(receipt) is dict, "INVALID_RECEIPT")
+
+        require(
+            set(receipt) == {
+                "accepted", "answer_pass", "requests",
+                "tools", "batch_id"
+            },
+            "INVALID_RECEIPT_FIELDS"
+        )
+
+        require(receipt["batch_id"] == job_id, "RECEIPT_ID_MISMATCH")
+
+        for key in ("accepted", "answer_pass"):
+            require(
+                type(receipt[key]) is int and receipt[key] in (0, 1),
+                "INVALID_RECEIPT_FLAG"
+            )
+
+        for key in ("requests", "tools"):
+            require(
+                type(receipt[key]) is int and 0 <= receipt[key] <= 4,
+                "INVALID_RECEIPT_COUNT"
+            )
+
+        if receipt["answer_pass"] == 1:
+            require(
+                receipt["accepted"] == 1
+                and receipt["requests"] == 2
+                and receipt["tools"] == 1,
+                "INVALID_SUCCESS_RECEIPT"
+            )
+
+            return "SUCCEEDED"
+
+        return "FAILED"
+
+FILE=core/deferred_bridge.py
+SHA256=4b525211dacc7077461c056d7e8135210c091a3f6c67d2891bdd7021def4fcfc
+import json
+import os
+import re
+import sqlite3
+import stat
+from contextlib import closing
+from pathlib import Path
+ROUTES = {
+    "gogit": "gogit-audit",
+    "v87": "v87-result-audit",
+    "science": "science-audit",
+    "ci": "ci-status-audit",
+}
+def normalize(receipt, job_id):
+    keys = {"accepted", "answer_pass", "requests", "tools"}
+    if not isinstance(receipt, dict):
+        raise ValueError("Invalid receipt")
+    if set(receipt) not in (keys, keys | {"batch_id"}):
+        raise ValueError("Invalid receipt keys")
+    if any(type(receipt[k]) is not int for k in keys):
+        raise ValueError("Invalid receipt types")
+
+    a, p, r, t = (
+        receipt[k] for k in
+        ("accepted", "answer_pass", "requests", "tools")
+    )
+    if a not in (0, 1) or p not in (0, 1):
+        raise ValueError("Invalid receipt flags")
+    if not (0 <= r <= 4 and 0 <= t <= 4):
+        raise ValueError("Invalid receipt counters")
+    if not a and (p or r or t):
+        raise ValueError("Invalid rejection")
+    if p and (a, r, t) != (1, 2, 1):
+        raise ValueError("Invalid success")
+    if receipt.get("batch_id") != job_id:
+        if "batch_id" in receipt or (a, p, r, t) != (0, 0, 0, 0):
+            raise ValueError("Receipt identity mismatch")
+
+    return {**receipt, "batch_id": job_id}
+class DeferredTransport:
+    def __init__(self, exchange=None):
+        if exchange is None:
+            from core.runtime_control import control
+            exchange = control
+        self.exchange = exchange
+
+    def execute(self, route, job_id):
+        names = {route: name for name, route in ROUTES.items()}
+        command = f"defer-{names[route]}:{job_id}"
+        if parse(command) is None:
+            raise ValueError("Invalid deferred command")
+        return self.exchange(command, timeout=180)
+
+    def receipt(self, job_id):
+        command = f"defer-receipt:{job_id}"
+        if parse(command) is None:
+            raise ValueError("Invalid receipt command")
+        return self.exchange(command, timeout=15)
 
 FILE=tools/deferred_live_binding.py
-IMPORT=time
-IMPORT_FROM=pathlib
-IMPORT_FROM=core.flow_lease
-IMPORT_FROM=tools.start_privileged_gate
-FUNCTION=read_current(phase) LINES=19-26
-CALLS=read_authorization
-FUNCTION=live_flow_allowed(directory, job, *, clock=time.time, current=read_current, head_check=exact_head) LINES=29-62
-CALLS=clock,current,head_check,int,read,validate
+SHA256=256e618084d477da50218b0e497c52bf5ecedc63336e8a04b365f55c391f937c
+"""Live identity checks for deferred DEV-FLOW dispatch."""
+
+import time
+
+from pathlib import Path
+
+from core.flow_lease import read, validate
+from tools.start_privileged_gate import (
+    AUTH,
+    MINI,
+    exact_head,
+    read_authorization,
+)
+
+AGENTS = Path("/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS")
+FINAL_AUTH = Path("/etc/kuzai-agents/final-authorization.json")
+
+
+def read_current(phase):
+    if phase == "START-DEV-FLOW":
+        return read_authorization(AUTH)
+
+    if phase == "FINAL-DEV-FLOW":
+        return read_authorization(FINAL_AUTH)
+
+    return None
+
+
+def live_flow_allowed(
+    directory,
+    job,
+    *,
+    clock=time.time,
+    current=read_current,
+    head_check=exact_head,
+):
+    try:
+        batch_id = job["batch_id"]
+        lease = read(directory, batch_id)
+
+        if not validate(lease, batch_id, int(clock())):
+            return False
+
+        if current(lease["phase"]) != lease["record"]:
+            return False
+
+        if head_check(MINI, lease["mini_sha"]) is not True:
+            return False
+
+        if head_check(AGENTS, lease["agents_sha"]) is not True:
+            return False
+
+        if read(directory, batch_id) != lease:
+            return False
+
+        if current(lease["phase"]) != lease["record"]:
+            return False
+
+        return validate(lease, batch_id, int(clock()))
+
+    except Exception:
+        return False
+
 
 FILE=tools/deferred_worker.py
-IMPORT=argparse
-IMPORT=fcntl
-IMPORT=json
-IMPORT=os
-IMPORT=socket
-IMPORT=stat
-IMPORT=subprocess
-IMPORT=sys
-IMPORT=tempfile
-IMPORT=time
-IMPORT_FROM=contextlib
-IMPORT_FROM=pathlib
-IMPORT_FROM=core.deferred_queue
-IMPORT_FROM=core.deferred_bridge
-IMPORT_FROM=core.runtime_control
-FUNCTION=private_file(path) LINES=24-32
-CALLS=S_IMODE,S_ISREG,ValueError,geteuid,lstat
-FUNCTION=worker_lock(directory) LINES=36-46
-CALLS=close,flock,open,private_file
-FUNCTION=atomic_marker(path, value) LINES=49-67
-CALLS=Path,close,exists,fchmod,fdopen,fileno,flush,fsync,is_symlink,mkstemp,open,private_file,replace,unlink,write
-FUNCTION=paused(directory) LINES=70-75
-CALLS=exists,is_symlink,private_file
-FUNCTION=tick(queue, transport, engine_ready, ci_ready, is_paused, *, flow_allowed=None, flow_expired=None) LINES=78-173
-CALLS=batch_profile,ci_ready,dispatch_allowed,engine_ready,execute,expire_flow_batch,fetchall,fetchone,flow_allowed,is_paused,jobs,next_queued,receipt,receipt_status,reconcile,recover_interrupted,run_one,worker_lock
-FUNCTION=live_engine_ready() LINES=176-191
-CALLS=control,create_connection,get,run
-FUNCTION=live_ci_ready(directory) LINES=194-230
-CALLS=atomic_marker,encode,exists,fresh,int,is_symlink,private_file,read_github_ci_status,read_text,run,str,time
-FUNCTION=main() LINES=233-325
-CALLS=ArgumentParser,DeferredQueue,DeferredTransport,RuntimeError,S_IMODE,S_ISDIR,ValueError,add_argument,add_parser,add_subparsers,atomic_marker,confirmed_expired,dict,dumps,enqueue,execute,fetchall,geteuid,gethostname,int,jobs,live_ci_ready,live_flow_allowed,lstat,parse_args,paused,print,split,tick,time,tuple,unlink
+SHA256=65e2817a6dc1892325d481a011d4a884a1cd64d8031be6f0b3307442d6b47866
+import argparse
+import fcntl
+import json
+import os
+import socket
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from core.deferred_queue import DeferredQueue, PROFILES
+from core.deferred_bridge import DeferredTransport
+from core.runtime_control import control
+ROOT = Path(__file__).resolve().parents[1]
+STATE = Path("/var/lib/kuzai-agents-deferred")
+def tick(
+    queue, transport, engine_ready, ci_ready, is_paused,
+    *, flow_allowed=None, flow_expired=None
+):
+    from core.deferred_queue import batch_profile
 
-INTERFACE_INVENTORY=PASS
+    def dispatch_allowed(job):
+        try:
+            profile = batch_profile(
+                queue.jobs(job["batch_id"])
+            )
 
-=== WORKER TIMING ===
-TimersMonotonic={ OnUnitInactiveUSec=15s ; next_elapse=3h 47min 4.290193s }
-TimersMonotonic={ OnBootUSec=30s ; next_elapse=30s }
-AccuracyUSec=1s
-RandomizedDelayUSec=0
-ActiveState=active
-UnitFileState=enabled
-Type=oneshot
-TimeoutStartUSec=5min
-TimeoutStopUSec=1min 30s
-RuntimeMaxUSec=infinity
+            if profile == "v87":
+                return True
+
+            return (
+                profile == "flow"
+                and flow_allowed is not None
+                and flow_allowed(job) is True
+            )
+        except Exception:
+            return False
+
+    try:
+        with worker_lock(queue.path.parent):
+            queue.recover_interrupted()
+
+            review = queue.db.execute(
+                "SELECT job_id FROM deferred_jobs "
+                "WHERE status='REVIEW_REQUIRED' "
+                "ORDER BY created_ms LIMIT 8"
+            ).fetchall()
+
+            for row in review:
+                job_id = row[0]
+                try:
+                    receipt = transport.receipt(job_id)
+                    queue.receipt_status(job_id, receipt)
+                    queue.reconcile(job_id, receipt)
+                except (OSError, ValueError, TypeError, KeyError):
+                    continue
+
+            if queue.db.execute(
+                "SELECT 1 FROM deferred_jobs "
+                "WHERE status='REVIEW_REQUIRED' LIMIT 1"
+            ).fetchone():
+                return {"status": "REVIEW_REQUIRED"}
+
+            job = queue.next_queued()
+
+            if job is None:
+                return {"status": "IDLE"}
+
+            if is_paused():
+                return {"status": "PAUSED"}
+
+            if not dispatch_allowed(job):
+                if flow_expired is not None:
+                    try:
+                        profile = batch_profile(
+                            queue.jobs(job["batch_id"])
+                        )
+
+                        if profile == "flow":
+                            closed = queue.expire_flow_batch(
+                                job["batch_id"],
+                                flow_expired,
+                            )
+
+                            if closed:
+                                return {
+                                    "status": "FLOW_EXPIRED",
+                                    "batch_id": job["batch_id"],
+                                    "closed_jobs": closed,
+                                }
+
+                    except Exception:
+                        return {"status": "AUTH_DENIED"}
+
+                return {"status": "AUTH_DENIED"}
+
+            if not engine_ready():
+                return {"status": "DEFERRED"}
+
+            if job["route"] == "ci-status-audit" and not ci_ready():
+                return {"status": "CI_DEFERRED"}
+
+            return queue.run_one(
+                lambda: not is_paused() and engine_ready(),
+                transport.execute,
+                expected_job_id=job["job_id"],
+                dispatch_allowed=dispatch_allowed,
+            )
+
+    except BlockingIOError:
+        return {"status": "BUSY"}
+def main():
+    from tools.deferred_live_binding import live_flow_allowed
+    from core.flow_lease import confirmed_expired
+
+    if os.geteuid() != 0 or socket.gethostname().split(".")[0] != "fhc2":
+        raise RuntimeError("Unauthorized worker environment")
+
+    info = STATE.lstat()
+    if (
+        not stat.S_ISDIR(info.st_mode)
+        or info.st_uid != 0
+        or stat.S_IMODE(info.st_mode) != 0o700
+    ):
+        raise RuntimeError("Unsafe worker state directory")
+
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    enqueue = commands.add_parser("enqueue")
+    enqueue.add_argument("batch_id")
+    enqueue.add_argument("--profile", choices=tuple(PROFILES), default="v87")
+
+    status = commands.add_parser("status")
+    status.add_argument("batch_id", nargs="?")
+
+    for name in ("tick", "pause", "resume"):
+        commands.add_parser(name)
+
+    args = parser.parse_args()
+
+    with DeferredQueue(STATE / "queue.sqlite3") as queue:
+        if args.command == "enqueue":
+            if args.profile == "flow":
+                raise ValueError("FLOW_GATE_REQUIRED")
+
+            jobs = queue.enqueue(args.batch_id, profile=args.profile)
+            result = {
+                "batch_id": args.batch_id,
+                "jobs": [
+                    {
+                        "agent": j["agent"],
+                        "job_id": j["job_id"],
+                        "status": j["status"]
+                    }
+                    for j in jobs
+                ]
+            }
+
+        elif args.command == "status":
+            if args.batch_id:
+                jobs = queue.jobs(args.batch_id)
+                result = {"jobs": [
+                    {
+                        "agent": j["agent"],
+                        "job_id": j["job_id"],
+                        "status": j["status"],
+                        "attempts": j["attempts"]
+                    }
+                    for j in jobs
+                ]}
+            else:
+                result = {
+                    "counts": dict(queue.db.execute(
+                        "SELECT status,count(*) FROM deferred_jobs "
+                        "GROUP BY status"
+                    ).fetchall())
+                }
+            result["paused"] = paused(STATE)
+
+        elif args.command == "pause":
+            atomic_marker(STATE / "paused", b"1")
+            result = {"status": "PAUSED"}
+
+        elif args.command == "resume":
+            if paused(STATE):
+                (STATE / "paused").unlink()
+            result = {"status": "RESUMED"}
+
+        else:
+            result = tick(
+                queue, DeferredTransport(),
+                live_engine_ready,
+                lambda: live_ci_ready(STATE),
+                lambda: paused(STATE),
+                flow_allowed=lambda job: live_flow_allowed(
+                    STATE, job
+                ),
+                flow_expired=lambda batch_id: confirmed_expired(
+                    STATE, batch_id, int(time.time())
+                ),
+            )
+
+    print(json.dumps(result, sort_keys=True))
+
+CONTRACT_EXTRACTION=PASS
 
 === FINAL CONTROLS ===
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
 APPLICATION_FILES_MODIFIED=0
 PRODUCTION_DATABASE_OPENED=0
-PRODUCTION_DATABASE_MODIFIED=0
 PRODUCTION_GATES_EXECUTED=0
 SERVICE_RESTARTED=0
 RUNTIME_DEPLOYED=0
@@ -303,4 +960,4 @@ V87_STARTED=0
 BLIND_ACCESS=0
 SCIENTIFIC_PUBLICATION=0
 STEP_STATUS=PASS
-NEXT_ACTION=START_FINAL_COLLECTOR_BINDING
+NEXT_ACTION=IMPLEMENT_DEFERRED_COLLECTOR
