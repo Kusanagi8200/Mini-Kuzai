@@ -1,68 +1,13 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:20:16Z
-SOURCE_COMMIT=dcfc6e5ca7bb413df0dddc60bedc46feb0ba7d97
+TIMESTAMP_UTC=2027-01-01T04:29:20Z
+SOURCE_COMMIT=f9617a0e4d376820dc0186d634b78a32d9a14972
 
+STEP_ID=V87-C-004B-09A
+UTC=20270101T042919Z
 
-
-##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8Z
-tools/deferred_admin.py: Réussi
-core/deferred_queue.py: Réussi
-tests/test_deferred_admin.py: Réussi
-/var/tmp/V87-C-004B-08B-R8Y-YUXOV1/source/tests/test_deferred_admin_database.py: Réussi
-QUALIFIED_LAB_MATCH=PASS
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T042015Z-V87-C-004B-08B-R8Z-QuRpv0
-tracked.patch: Réussi
-staged.patch: Réussi
-git-status.txt: Réussi
-source-commit.txt: Réussi
-untracked.list: Réussi
-untracked.tar: Réussi
-absent-files.txt: Réussi
-BACKUP_INTEGRITY=PASS
-ADMIN_DATABASE_TESTS_PERSISTED=15
-test_deferred_admin.py=16
-test_deferred_admin_database.py=15
-test_deferred_bridge.py=8
-test_deferred_dispatch_guard.py=10
-test_deferred_expiration.py=12
-test_deferred_expiration_callback.py=18
-test_deferred_flow_binding.py=8
-test_deferred_flow_lease.py=18
-test_deferred_isolation.py=12
-test_deferred_lease_atomicity.py=8
-test_deferred_live_binding.py=15
-test_deferred_queue.py=10
-test_deferred_worker.py=10
-test_deferred_worker_expiration.py=8
-TOTAL_DEFERRED_TESTS=168
-TEST_INVENTORY=PASS
-SYNTAX_CHECK=PASS
-DIFF_CHECK=PASS
-=== SOURCE SHA256 ===
-4b525211dacc7077461c056d7e8135210c091a3f6c67d2891bdd7021def4fcfc  core/deferred_bridge.py
-a36808cf037a73b710af06213d48a7d354c3d8547c5b5a7970e98634d3167397  core/deferred_queue.py
-b12fbef32c34cb0afa1e4242a6bd8ac5b6f567e13e0630fcb337f6cb91bcabf1  core/deferred_flow_binding.py
-46a7d66e223b60b08f42c9a61875576581efdb60a67d081680223df48027ed27  core/flow_lease.py
-4d4acfddcfd3e40db5a1d861955c5601582ee8a4f0352d013c00d73837db94f0  tools/agent_runtime_daemon.py
-65e2817a6dc1892325d481a011d4a884a1cd64d8031be6f0b3307442d6b47866  tools/deferred_worker.py
-256e618084d477da50218b0e497c52bf5ecedc63336e8a04b365f55c391f937c  tools/deferred_live_binding.py
-b02b897abf3fcf366e30829b9002ab728949138d72b17c773fe21e57735d7a77  tools/deferred_admin.py
-c8d8e36aa08b701cfc761f14baca686f36b31d178c5b2ad9da430c7a5e35a013  tests/test_deferred_admin_database.py
-be27a9bcb7d8a053212dd19d128c0152e200124255a8b01893040f1b5d1e8545  tests/test_deferred_admin.py
-31d0ec02b94d111f5c4aa13e18684b01f0265649d4db7925772c5db310b29731  tests/test_deferred_bridge.py
-4174f3cc30a3832454ddda9a68635631df641970e94b1af6f0ecc8a9b3716cc2  tests/test_deferred_dispatch_guard.py
-911ca4279162ab9689fb0931b4db670c40c560dffe008b727ee78a85ca558216  tests/test_deferred_expiration_callback.py
-efb10a354fdb7d98de3c49f99ba61a43958bad504a498ca39e4dcc0828d3da0b  tests/test_deferred_expiration.py
-62ad148a5ff5ed96ce557e788b5c898b2b8e675bf2685545d39a63b0d4a4ef46  tests/test_deferred_flow_binding.py
-82ed679ea6fc188c029caf988f8083c14086191fe5df9c0635ca701eb81e6e52  tests/test_deferred_flow_lease.py
-5d1abaac1093d64807bd6fa19b38f38d8a8938feb84110da674ff7ee4169c946  tests/test_deferred_isolation.py
-b294c62b7aa0d0c34daed6e7988a125c033d1883a3d87ae285acb65cb9578824  tests/test_deferred_lease_atomicity.py
-90bedda85db43a00dc4e7af330b409ebd25eeadaccac6794d3eaca04e2fc335c  tests/test_deferred_live_binding.py
-fb1684b2d1eba22ed4e8e060086e4d324a8e52adb00e55272955604fad33f34b  tests/test_deferred_queue.py
-982cc6bebf1e739197575e59fa4975461765d4bc6f3e478be08a665ff91bae95  tests/test_deferred_worker_expiration.py
-2c343f2b92fc85afc0df2cfc0a5a64387cdb2d381c1dfdd6d1894e972852582b  tests/test_deferred_worker.py
-=== GIT STATUS ===
+=== SOURCE STATE ===
+main
+6719e77d475a4ccf96fd302992833ec5d1b65175
  M core/deferred_bridge.py
  M core/deferred_queue.py
  M tools/agent_runtime_daemon.py
@@ -82,20 +27,50 @@ fb1684b2d1eba22ed4e8e060086e4d324a8e52adb00e55272955604fad33f34b  tests/test_def
 ?? tests/test_deferred_worker_expiration.py
 ?? tools/deferred_admin.py
 ?? tools/deferred_live_binding.py
+
+=== R8 SOURCE INTEGRITY ===
+core/deferred_bridge.py: Réussi
+core/deferred_queue.py: Réussi
+core/deferred_flow_binding.py: Réussi
+core/flow_lease.py: Réussi
+tools/agent_runtime_daemon.py: Réussi
+tools/deferred_worker.py: Réussi
+tools/deferred_live_binding.py: Réussi
+tools/deferred_admin.py: Réussi
+R8_SOURCE_INTEGRITY=PASS
+
+=== START FINAL INTERFACES ===
+  File "<string>", line 42
+    f"({\", \".join(names)})"
+         ^
+SyntaxError: unexpected character after line continuation character
+
+=== WORKER TIMING ===
+TimersMonotonic={ OnUnitInactiveUSec=15s ; next_elapse=3h 43min 45.237125s }
+TimersMonotonic={ OnBootUSec=30s ; next_elapse=30s }
+AccuracyUSec=1s
+RandomizedDelayUSec=0
+ActiveState=active
+UnitFileState=enabled
+Type=oneshot
+TimeoutStartUSec=5min
+TimeoutStopUSec=1min 30s
+RuntimeMaxUSec=infinity
+
+=== FINAL CONTROLS ===
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
-PREVIOUS_TESTS_PASSED=168
-ADMIN_DATABASE_TESTS_PERSISTED=15
-ADMIN_ISOLATION_LAB_QUALIFICATION=PASS
-ADMIN_ISOLATION_PRODUCTION_QUALIFIED=0
+APPLICATION_FILES_MODIFIED=0
 PRODUCTION_DATABASE_OPENED=0
 PRODUCTION_DATABASE_MODIFIED=0
-ADMIN_ISOLATION_EXECUTED=0
-DATABASE_MIGRATION=0
+PRODUCTION_GATES_EXECUTED=0
+SERVICE_RESTARTED=0
 RUNTIME_DEPLOYED=0
 APPLICATION_COMMIT=0
 APPLICATION_PUSH=0
-TRAINING_TRIGGERED=0
-PRODUCTION_GATES_EXECUTED=0
+TRAINING_STARTED=0
+V87_STARTED=0
+BLIND_ACCESS=0
+SCIENTIFIC_PUBLICATION=0
 STEP_STATUS=PASS
-NEXT_ACTION=RESUME_START_FINAL_GATE_INTEGRATION
+NEXT_ACTION=START_FINAL_COLLECTOR_BINDING
