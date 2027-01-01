@@ -1,78 +1,24 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:40:58Z
-SOURCE_COMMIT=789e4c634ae7cbd4e8d79ffef699f5a4319335b4
+TIMESTAMP_UTC=2027-01-01T03:41:24Z
+SOURCE_COMMIT=7dbeb41670d45bc5128d9386f8aa39a68384c037
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R2
+STEP_ID=V87-C-004B-08B-R3
 BACKUP_INTEGRITY=PASS
-=== TEST INVENTORY ===
-TEST=test_authorization_identity
-TEST=test_expired_or_unsafe_authorization
-TEST=test_flow_acceptance_both_phases
-TEST=test_missing_receipt
-TEST=test_profile_collision
-TEST=test_profile_order
-TEST=test_stale_evidence
-TEST=test_v87_not_flow_evidence
-TEST_COUNT=8
-=== IMPORTS ===
-IMPORT=tempfile
-IMPORT=time
-IMPORT=unittest
-IMPORT_FROM=pathlib
-IMPORT_FROM=core.deferred_queue
-IMPORT_FROM=core.deferred_bridge
-IMPORT_FROM=core.deferred_flow_binding
-IMPORT_FROM=core.flow_contract
-IMPORT_FROM=tools.deferred_worker
-=== FUNCTION CALLS ===
-CALL=DeferredQueue
-CALL=DeferredTransport
-CALL=Path
-CALL=derive_flow_batch_id
-CALL=dict
-CALL=dispatch
-CALL=evaluate
-CALL=int
-CALL=len
-CALL=range
-CALL=self.addCleanup
-CALL=self.assertEqual
-CALL=self.assertIsNone
-CALL=self.assertNotEqual
-CALL=self.assertRaises
-CALL=self.assertTrue
-CALL=self.calls.append
-CALL=self.complete
-CALL=self.derive
-CALL=self.handler
-CALL=self.observations
-CALL=self.queue.enqueue
-CALL=self.queue.jobs
-CALL=self.record
-CALL=tempfile.TemporaryDirectory
-CALL=tick
-CALL=time.time
-CALL=time.time_ns
-CALL=verified_flow_observations
-=== EXISTING DEFERRED TEST MODULES ===
-test_deferred_bridge.py
-test_deferred_worker.py
-test_deferred_queue.py
-test_deferred_flow_binding.py
-=== SERVICES ===
-MainPID=1003
-Id=kuz-tensa.service
-ActiveState=active
-
-MainPID=110856
-Id=kuzai-agents.service
-ActiveState=active
+LAB_PATH=/var/tmp/V87-C-004B-08B-R3-Sl6p96
+=== ISOLATED TESTS ===
+TEST_EXIT_CODE=226
+=== SERVICE ISOLATION ===
+SERVICE_ACTIVE=kuz-tensa.service
+SERVICE_ACTIVE=kuzai-agents.service
+EXTENSA_PID_UNCHANGED=PASS
+AGENTS_PID_UNCHANGED=PASS
 SOURCE_MODIFIED=0
-TEST_MODULE_EXECUTED=0
-GATES_EXECUTED=0
+APPLICATION_COMMIT=0
+APPLICATION_PUSH=0
 TRAINING_TRIGGERED=0
-STEP_STATUS=PASS
-NEXT_ACTION=ISOLATED_TEST_EXECUTION
+GATES_EXECUTED=0
+STEP_STATUS=FAIL
+NEXT_ACTION=ANALYZE_TEST_FAILURE
