@@ -1,343 +1,75 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:08:16Z
-SOURCE_COMMIT=8b107dc070b50ff5e77c10547ed1ed2aed9e3dc4
+TIMESTAMP_UTC=2027-01-01T04:09:04Z
+SOURCE_COMMIT=b405a9613847792d40f39c982815af731a803afc
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8R
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T040815Z-V87-C-004B-08B-R8R-hEERT7
-tracked.patch: Réussi
-git-status.txt: Réussi
-untracked.list: Réussi
-untracked.tar: Réussi
-absent-files.txt: Réussi
+STEP_ID=V87-C-004B-08B-R8S
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T040903Z-V87-C-004B-08B-R8S-yx6IUS
+core/deferred_queue.py: Réussi
 BACKUP_INTEGRITY=PASS
-QUALIFIED_LAB_MATCH=PASS
-ATOMICITY_TESTS_PERSISTED=8
-
-=== core/deferred_queue.py ===
-def transaction(self):
-        self.db.execute("BEGIN IMMEDIATE")
-
-        try:
-            yield
-            self.db.execute("COMMIT")
-        except BaseException:
-            self.db.execute("ROLLBACK")
-            raise
-def expire_flow_batch(self, batch_id, confirmed_expired):
-        """Close queued FLOW jobs without altering existing evidence."""
-
-        require(identifier(batch_id), "INVALID_BATCH_ID")
-
-        with self.transaction():
-            jobs = self.jobs(batch_id)
-
-            if not jobs:
-                return 0
-
-            if batch_profile(jobs) != "flow":
-                return 0
-
-            if any(
-                job["status"] in (
-                    "RUNNING", "REVIEW_REQUIRED"
-                )
-                for job in jobs
-            ):
-                return 0
-
-            if confirmed_expired(batch_id) is not True:
-                return 0
-
-            result = self.db.execute(
-                """
-                UPDATE deferred_jobs
-                SET status='FAILED',
-                    finished_ms=?,
-                    reason='FLOW_LEASE_EXPIRED'
-                WHERE batch_id=?
-                  AND status='QUEUED'
-                  AND attempts=0
-                  AND receipt IS NULL
-                """,
-                (now(), batch_id),
-            )
-
-            return result.rowcount
-def next_queued(self):
-        row = self.db.execute(
-            "SELECT * FROM deferred_jobs "
-            "WHERE status='QUEUED' AND attempts=0 "
-            "ORDER BY created_ms, batch_id, position LIMIT 1"
-        ).fetchone()
-        return dict(row) if row is not None else None
-def claim(self, expected_job_id=None):
-        require(
-            expected_job_id is None or identifier(expected_job_id),
-            "INVALID_EXPECTED_JOB"
-        )
-        with self.transaction():
-            running = self.db.execute(
-                """
-                SELECT count(*) FROM deferred_jobs
-                WHERE status='RUNNING'
-                """
-            ).fetchone()[0]
-
-            if running:
-                return None
-
-            row = self.db.execute(
-                """
-                SELECT * FROM deferred_jobs
-                WHERE status='QUEUED' AND attempts=0
-                ORDER BY created_ms, batch_id, position
-                LIMIT 1
-                """
-            ).fetchone()
-
-            if row is None:
-                return None
-
-            if expected_job_id is not None and row["job_id"] != expected_job_id:
-                return None
-
-            batch_profile(self.jobs(row["batch_id"]))
-
-            result = self.db.execute(
-                """
-                UPDATE deferred_jobs
-                SET status='RUNNING', attempts=1, started_ms=?
-                WHERE job_id=? AND status='QUEUED' AND attempts=0
-                """,
-                (now(), row["job_id"])
-            )
-
-            require(result.rowcount == 1, "CLAIM_CONFLICT")
-
-            return dict(row)
-def run_one(
-        self, engine_ready, execute, expected_job_id=None,
-        *, dispatch_allowed=None
-    ):
-        try:
-            with self.worker_lock():
-
-                try:
-                    ready = engine_ready()
-                except (OSError, ValueError, TimeoutError):
-                    ready = False
-
-                if ready is not True:
-                    return {"status": "DEFERRED"}
-
-                job = self.claim(expected_job_id)
-
-                if job is None:
-                    return {"status": "IDLE_OR_RECOVERY_REQUIRED"}
-
-                job_id = job["job_id"]
-
-                try:
-                    profile = batch_profile(
-                        self.jobs(job["batch_id"])
-                    )
-
-                    allowed = (
-                        profile == "v87"
-                        or (
-                            profile == "flow"
-                            and dispatch_allowed is not None
-                            and dispatch_allowed(job) is True
-                        )
-                    )
-                except Exception:
-                    allowed = False
-
-                if not allowed:
-                    self.finish(
-                        job_id,
-                        "FAILED",
-                        "DISPATCH_AUTH_DENIED",
-                    )
-                    return {
-                        "status": "AUTH_DENIED",
-                        "job_id": job_id,
-                    }
-
-                try:
-                    receipt = execute(job["route"], job_id)
-                    status = self.receipt_status(job_id, receipt)
-
-                except Exception:
-                    self.finish(
-                        job_id,
-                        "REVIEW_REQUIRED",
-                        "DISPATCH_UNCERTAIN"
-                    )
-
-                    return {
-                        "status": "REVIEW_REQUIRED",
-                        "job_id": job_id,
-                    }
-
-                self.finish(job_id, status, "RECEIPT_VERIFIED", receipt)
-
-                return {
-                    "status": status,
-                    "job_id": job_id,
-                }
-
-        except BlockingIOError:
-            return {"status": "BUSY"}
-
-=== tools/deferred_worker.py ===
-def tick(
-    queue, transport, engine_ready, ci_ready, is_paused,
-    *, flow_allowed=None, flow_expired=None
-):
-    from core.deferred_queue import batch_profile
-
-    def dispatch_allowed(job):
-        try:
-            profile = batch_profile(
-                queue.jobs(job["batch_id"])
-            )
-
-            if profile == "v87":
-                return True
-
-            return (
-                profile == "flow"
-                and flow_allowed is not None
-                and flow_allowed(job) is True
-            )
-        except Exception:
-            return False
-
-    try:
-        with worker_lock(queue.path.parent):
-            queue.recover_interrupted()
-
-            review = queue.db.execute(
-                "SELECT job_id FROM deferred_jobs "
-                "WHERE status='REVIEW_REQUIRED' "
-                "ORDER BY created_ms LIMIT 8"
-            ).fetchall()
-
-            for row in review:
-                job_id = row[0]
-                try:
-                    receipt = transport.receipt(job_id)
-                    queue.receipt_status(job_id, receipt)
-                    queue.reconcile(job_id, receipt)
-                except (OSError, ValueError, TypeError, KeyError):
-                    continue
-
-            if queue.db.execute(
-                "SELECT 1 FROM deferred_jobs "
-                "WHERE status='REVIEW_REQUIRED' LIMIT 1"
-            ).fetchone():
-                return {"status": "REVIEW_REQUIRED"}
-
-            job = queue.next_queued()
-
-            if job is None:
-                return {"status": "IDLE"}
-
-            if is_paused():
-                return {"status": "PAUSED"}
-
-            if not dispatch_allowed(job):
-                if flow_expired is not None:
-                    try:
-                        profile = batch_profile(
-                            queue.jobs(job["batch_id"])
-                        )
-
-                        if profile == "flow":
-                            closed = queue.expire_flow_batch(
-                                job["batch_id"],
-                                flow_expired,
-                            )
-
-                            if closed:
-                                return {
-                                    "status": "FLOW_EXPIRED",
-                                    "batch_id": job["batch_id"],
-                                    "closed_jobs": closed,
-                                }
-
-                    except Exception:
-                        return {"status": "AUTH_DENIED"}
-
-                return {"status": "AUTH_DENIED"}
-
-            if not engine_ready():
-                return {"status": "DEFERRED"}
-
-            if job["route"] == "ci-status-audit" and not ci_ready():
-                return {"status": "CI_DEFERRED"}
-
-            return queue.run_one(
-                lambda: not is_paused() and engine_ready(),
-                transport.execute,
-                expected_job_id=job["job_id"],
-                dispatch_allowed=dispatch_allowed,
-            )
-
-    except BlockingIOError:
-        return {"status": "BUSY"}
-
-=== tools/deferred_live_binding.py ===
-def live_flow_allowed(
-    directory,
-    job,
-    *,
-    clock=time.time,
-    current=read_current,
-    head_check=exact_head,
-):
-    try:
-        batch_id = job["batch_id"]
-        lease = read(directory, batch_id)
-
-        if not validate(lease, batch_id, int(clock())):
-            return False
-
-        if current(lease["phase"]) != lease["record"]:
-            return False
-
-        if head_check(MINI, lease["mini_sha"]) is not True:
-            return False
-
-        if head_check(AGENTS, lease["agents_sha"]) is not True:
-            return False
-
-        if read(directory, batch_id) != lease:
-            return False
-
-        if current(lease["phase"]) != lease["record"]:
-            return False
-
-        return validate(lease, batch_id, int(clock()))
-
-    except Exception:
-        return False
+SYNTAX_CHECK=PASS
 DIFF_CHECK=PASS
+=== ISOLATION DIFF ===
+--- /root/KUZAI-AGENTS-backups/20270101T040903Z-V87-C-004B-08B-R8S-yx6IUS/core/deferred_queue.py	2027-01-01 05:00:03.349807024 +0100
++++ core/deferred_queue.py	2027-01-01 05:09:03.396998248 +0100
+@@ -279,6 +279,47 @@
+
+             return result.rowcount
+
++    def isolate_flow_batch(self, batch_id, confirmed_isolation):
++        """Close untouched FLOW jobs after explicit isolation approval."""
++
++        require(identifier(batch_id), "INVALID_BATCH_ID")
++
++        with self.transaction():
++            jobs = self.jobs(batch_id)
++
++            if not jobs:
++                return 0
++
++            if batch_profile(jobs) != "flow":
++                return 0
++
++            if any(
++                job["status"] in (
++                    "RUNNING", "REVIEW_REQUIRED"
++                )
++                for job in jobs
++            ):
++                return 0
++
++            if confirmed_isolation(batch_id) is not True:
++                return 0
++
++            result = self.db.execute(
++                """
++                UPDATE deferred_jobs
++                SET status='FAILED',
++                    finished_ms=?,
++                    reason='FLOW_BATCH_ISOLATED'
++                WHERE batch_id=?
++                  AND status='QUEUED'
++                  AND attempts=0
++                  AND receipt IS NULL
++                """,
++                (now(), batch_id),
++            )
++
++            return result.rowcount
++
+     def next_queued(self):
+         row = self.db.execute(
+             "SELECT * FROM deferred_jobs "
 === SOURCE SHA256 ===
-619ff2cb4b07d593e75172476034555a3977291bdc0e4dadf0e63009f3f3f9f5  core/deferred_queue.py
-46a7d66e223b60b08f42c9a61875576581efdb60a67d081680223df48027ed27  core/flow_lease.py
-65e2817a6dc1892325d481a011d4a884a1cd64d8031be6f0b3307442d6b47866  tools/deferred_worker.py
-256e618084d477da50218b0e497c52bf5ecedc63336e8a04b365f55c391f937c  tools/deferred_live_binding.py
-b294c62b7aa0d0c34daed6e7988a125c033d1883a3d87ae285acb65cb9578824  tests/test_deferred_lease_atomicity.py
+a36808cf037a73b710af06213d48a7d354c3d8547c5b5a7970e98634d3167397  core/deferred_queue.py
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
 PREVIOUS_TESTS_PASSED=125
-ATOMICITY_TESTS_PERSISTED=8
-APPLICATION_LOGIC_MODIFIED=0
+FLOW_ISOLATION_PRIMITIVE_IMPLEMENTED=1
+FLOW_ISOLATION_PRIMITIVE_TESTED=0
+AUTOMATIC_ISOLATION_ENABLED=0
 PRODUCTION_DATABASE_MODIFIED=0
 DATABASE_MIGRATION=0
 RUNTIME_DEPLOYED=0
@@ -346,4 +78,4 @@ APPLICATION_PUSH=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=IMPLEMENT_FLOW_BATCH_ISOLATION
+NEXT_ACTION=QUALIFY_FLOW_ISOLATION_TRANSACTION
