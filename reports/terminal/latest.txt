@@ -1,52 +1,87 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:08:20Z
-SOURCE_COMMIT=724f1cac6143f4a1f35bc1c34f1a0fd4201baf4d
+TIMESTAMP_UTC=2027-01-01T02:14:13Z
+SOURCE_COMMIT=6fd4fa800c94c4aa9d4f90f4a6f15065d36b6b0c
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-03E-05G-R1
-.github/workflows/ci.yml
-.github/workflows/scientific-provenance-cpu.yml
-WORKFLOW_REVIEW=PASS
-README.md: Réussi
-INITIAL_STATE: Réussi
-/root/KUZAI-AGENTS-backups/20270101T020817Z-V87-05G-R1-cfyah3/before.bundle est correct
-Le colis contient cette référence :
-3509540e31570a58042b50ac29645dd931f5176e refs/heads/main
-Le colis enregistre l'historique complet.
-The bundle uses this hash algorithm: sha1
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T020817Z-V87-05G-R1-cfyah3
-BACKUP_INTEGRITY=PASS
-README_UPDATED=1
-QUALIFICATION_DOCUMENT_CREATED=1
-DOCUMENTATION_CONVENTIONS=PASS
-[main 797a990] docs: record V87 runtime migration qualification and remaining gates
- 2 files changed, 105 insertions(+)
- create mode 100644 docs/STEP-V87-RUNTIME-MIGRATION-QUALIFICATION.md
-##### SECTION RESULTS FOR ASSISTANT ######
-DOC_BADGES_PASS=1
-DOC_DASH_PASS=1
-DOC_HEADINGS_PASS=1
-DOC_SIGNATURE_PASS=1
-WORKTREE_CLEAN=1
-To https://github.com/Kusanagi8200/KUZAI-AGENTS.git
-   bccfc5b..797a990  main -> main
-797a990 docs: record V87 runtime migration qualification and remaining gates
-3509540 feat: qualify isolated V87 runtime transaction and maintenance guards
+STEP_ID=V87-C-004B-06A
+kuzai-agents.service=ACTIVE
+kuz-tensa.service=ACTIVE
+kuzai-monitor-export.timer=ACTIVE
+apache2.service=ACTIVE
+PRODUCTION_BASELINE=PASS
+PACKAGE_INTEGRITY=PASS
+SERVICE_UNIT_MATCH=PASS
+RUNNING_TASKS=0
+DATABASE_INTEGRITY=PASS
+AGENTS_HEALTH=PASS
+LIVE_SHA256=b31001608e87b571546a7d81a78fe98366a3ee19a139bc66f96595eee10fceda
+/opt/kuzai-monitor-export/monitor_export.py=MATCH
+LIVE_SHA256=d8d04b9c13ca1b23637f4da90d6b840b8319a876abd8460034b4865d3f95fe61
+/var/www/html/KUZAI-MONITOR/app/agent_metrics.php=MATCH
+LIVE_RENDERER_EXACT_MATCHES=1
+MONITOR_BASELINE=PASS
+=== ETAT DU DEPOT MONITOR ===
 ## main...origin/main
-PUBLISHED_HEAD=797a990a52361c5b9b2d4912d2ec90c606f987f4
-DOCUMENTATION_UPDATED=1
-SOURCE_PUSHED=1
-REMOTE_SYNC=PASS
-WORKTREE_CLEAN=PASS
-REMOTE_CI_VERIFIED=0
+72faacc8dcb943b3e2700558f6b354ad90c8dc55
+./INITIAL_STATE: Réussi
+./monitor/agent_metrics.php: Réussi
+./monitor/agent_render.js: Réussi
+./tools/monitor_export.py: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T021410Z-V87-06A-YcnjFT
+BACKUP_INTEGRITY=PASS
+V87_MONITOR_TOOL_REGISTERED=1
+V87_MONITOR_TEST_CREATED=1
+No syntax errors detected in monitor/agent_metrics.php
+test_all_ten_metrics_and_numeric_output (test_ci_status_monitor_gogit.CIStatusGogitTest.test_all_ten_metrics_and_numeric_output) ... ok
+test_apache_denial_not_generic_command_failure (test_ci_status_monitor_gogit.CIStatusGogitTest.test_apache_denial_not_generic_command_failure) ... ok
+test_bounded_gogit_timeout_preserves_other_audits (test_ci_status_monitor_gogit.CIStatusGogitTest.test_bounded_gogit_timeout_preserves_other_audits) ... ok
+test_failures_block_qualification (test_ci_status_monitor_gogit.CIStatusGogitTest.test_failures_block_qualification) ... ok
+test_grouped_script_syntax_and_guard (test_ci_status_monitor_gogit.CIStatusGogitTest.test_grouped_script_syntax_and_guard) ... ok
+test_preflight_failure_never_calls_runtime_audit (test_ci_status_monitor_gogit.CIStatusGogitTest.test_preflight_failure_never_calls_runtime_audit) ... ok
+test_real_private_telemetry_projects_only_named_metadata (test_ci_status_monitor_gogit.CIStatusMonitorTest.test_real_private_telemetry_projects_only_named_metadata) ... ok
+test_wrong_old_or_duplicate_batch_rejected (test_ci_status_monitor_gogit.CIStatusMonitorTest.test_wrong_old_or_duplicate_batch_rejected) ... ok
+test_duplicate (test_flow_monitor.FlowMonitorTests.test_duplicate) ... ok
+test_old_batch (test_flow_monitor.FlowMonitorTests.test_old_batch) ... ok
+test_stale_future (test_flow_monitor.FlowMonitorTests.test_stale_future) ... ok
+test_valid (test_flow_monitor.FlowMonitorTests.test_valid) ... ok
+test_wrong_tool (test_flow_monitor.FlowMonitorTests.test_wrong_tool) ... ok
+test_missing_database_not_created (test_monitor_export.MonitorExportTests.test_missing_database_not_created) ... ok
+test_snapshot (test_monitor_export.MonitorExportTests.test_snapshot) ... ok
+test_contract (test_monitor_inventory_contract.MonitorInventoryContractTest.test_contract) ... ok
+test_collector (test_monitor_layout.LayoutTests.test_collector) ... ok
+test_layout (test_monitor_layout.LayoutTests.test_layout) ... ok
+test_patch (test_monitor_patch.MonitorPatchTests.test_patch) ... ok
+test_bad_types_ids_tools_limits_and_shapes (test_monitor_semantics.MonitorBoundaryTest.test_bad_types_ids_tools_limits_and_shapes) ... ok
+test_exact_fresh_export_and_age_limits (test_monitor_semantics.MonitorBoundaryTest.test_exact_fresh_export_and_age_limits) ... ok
+test_nested_extra_fields_rejected_without_leakage (test_monitor_semantics.MonitorBoundaryTest.test_nested_extra_fields_rejected_without_leakage) ... ok
+test_unknown_and_rejected_are_preserved_as_metadata (test_monitor_semantics.MonitorBoundaryTest.test_unknown_and_rejected_are_preserved_as_metadata) ... ok
+test_historical_and_observed_semantics (test_monitor_semantics.MonitorRenderTest.test_historical_and_observed_semantics) ... ok
+test_php_to_renderer (test_monitor_semantics.MonitorRenderTest.test_php_to_renderer) ... ok
+test_unknown_rejection_and_unavailable (test_monitor_semantics.MonitorRenderTest.test_unknown_rejection_and_unavailable) ... ok
+test_exact_renderer_upgrade_preserves_layout (test_monitor_semantics.MonitorUpgradeTest.test_exact_renderer_upgrade_preserves_layout) ... ok
+test_unit_contract (test_monitor_wal.MonitorWalTests.test_unit_contract) ... ok
+test_writer_lifecycle (test_monitor_wal.MonitorWalTests.test_writer_lifecycle) ... ok
+test_audit_contract (test_scientific_monitor.ScientificMonitorTest.test_audit_contract) ... ok
+test_scientific_tool (test_scientific_monitor.ScientificMonitorTest.test_scientific_tool) ... ok
+test_v87_metadata_end_to_end (test_v87_monitor.V87MonitorTest.test_v87_metadata_end_to_end) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 3.040s
+
+OK
+ M monitor/agent_metrics.php
+ M monitor/agent_render.js
+ M tools/monitor_export.py
+?? tests/test_v87_monitor.py
+PRODUCTION_PREFLIGHT=PASS
+V87_MONITOR_SOURCE_TESTS=PASS
 AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
-PRODUCTION_DEPLOYMENT_ENABLED=0
+SOURCE_COMMITTED=0
 RUNTIME_DEPLOYED=0
-SERVICE_RESTARTED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=REMOTE_CI_AND_PUBLICATION_VERIFICATION
+NEXT_ACTION=GROUPED_PRODUCTION_DEPLOYMENT
