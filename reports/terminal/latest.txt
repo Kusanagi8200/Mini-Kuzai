@@ -1,67 +1,82 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:05:57Z
-SOURCE_COMMIT=f69e51948acd371f4205badcd7cc0939a58fc5d3
+TIMESTAMP_UTC=2027-01-01T03:14:40Z
+SOURCE_COMMIT=acffba3d3d6f8f7461c87315d731401cd86f94ba
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-07H
-agents.sqlite3: Réussi
-receipts.sqlite3: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T030511Z-V87-07H-47AZ8H
-BACKUP_INTEGRITY=PASS
+STEP_ID=V87-C-004B-08A
+Depuis https://github.com/Kusanagi8200/KUZAI-AGENTS
+ * branch            main       -> FETCH_HEAD
+   197d377..6719e77  main       -> origin/main
+Mise à jour 197d377..6719e77
+Fast-forward
+ README.md                                        |  7 +--
+ docs/STEP-V87-RUNTIME-MIGRATION-QUALIFICATION.md | 57 ++++++++++++++++++++++--
+ 2 files changed, 57 insertions(+), 7 deletions(-)
 core/deferred_queue.py: Réussi
 core/deferred_bridge.py: Réussi
-core/runtime_control.py: Réussi
-core/agent_engine.py: Réussi
-core/agent_telemetry.py: Réussi
-core/training_live.py: Réussi
-core/v87_result.py: Réussi
+tools/agent_runtime_daemon.py: Réussi
 tools/deferred_worker.py: Réussi
-tools/export_ci_status.py: Réussi
-tools/ci_status_projection.py: Réussi
-tools/export_v87_result.py: Réussi
-config/ci_status_registry.json: Réussi
-INSTALLED_PACKAGE_IMPORTS=PASS
-QUALIFICATION_BATCH=0e9045a4d7f64b8c98fe2f49ffd384e8
-{"status": "PAUSED"}
-{"batch_id": "0e9045a4d7f64b8c98fe2f49ffd384e8", "jobs": [{"agent": "KUZ-AUDIT", "job_id": "0169158b73ea480499b83f51f05c8299", "status": "QUEUED"}, {"agent": "KUZ-MINI", "job_id": "9c67e4e1dcd844dd89fb1749d394e88e", "status": "QUEUED"}, {"agent": "KUZ-CI", "job_id": "ebfeba0c0a40463ea182fc0dabbd5f6c", "status": "QUEUED"}]}
-SYSTEMD_PAUSE_GATE=PASS
-Created symlink /etc/systemd/system/timers.target.wants/kuzai-agents-deferred.timer → /etc/systemd/system/kuzai-agents-deferred.timer.
-{"status": "RESUMED"}
-KUZ-AUDIT_STATUS=RUNNING
-KUZ-MINI_STATUS=QUEUED
-KUZ-CI_STATUS=QUEUED
-KUZ-AUDIT_STATUS=SUCCEEDED
-KUZ-MINI_STATUS=QUEUED
-KUZ-CI_STATUS=QUEUED
-KUZ-AUDIT_STATUS=SUCCEEDED
-KUZ-MINI_STATUS=SUCCEEDED
-KUZ-CI_STATUS=QUEUED
-KUZ-AUDIT_STATUS=SUCCEEDED
-KUZ-MINI_STATUS=SUCCEEDED
-KUZ-CI_STATUS=SUCCEEDED
-KUZ-AUDIT_AUTOMATED_QUALIFICATION=PASS
-KUZ-MINI_AUTOMATED_QUALIFICATION=PASS
-KUZ-CI_AUTOMATED_QUALIFICATION=PASS
-AUTOMATED_BATCH=PASS
-REAL_AGENT_TASKS=3
-REAL_MODEL_REQUESTS=6
-REAL_TOOL_CALLS=3
-DUPLICATE_EXECUTIONS=0
-MONITOR_AUTOMATED_BATCH=PASS
-NEXT                        LEFT LAST                         PASSED UNIT                        ACTIVATES
-Fri 2027-01-01 04:06:05 CET   8s Fri 2027-01-01 04:05:43 CET 13s ago kuzai-agents-deferred.timer kuzai-agents-deferred.service
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T031438Z-V87-08A-5EwdBN
+BACKUP_INTEGRITY=PASS
+DISTINCT_FLOW_PROFILE_CREATED=1
+FLOW_RECEIPT_BINDING_CREATED=1
+EXISTING_FLOW_GATES_UNCHANGED=1
+test_idempotent_transport (test_deferred_bridge.DeferredBridgeTest.test_idempotent_transport) ... ok
+test_interrupted_handler (test_deferred_bridge.DeferredBridgeTest.test_interrupted_handler) ... ok
+test_negative_receipt (test_deferred_bridge.DeferredBridgeTest.test_negative_receipt) ... ok
+test_route_mismatch (test_deferred_bridge.DeferredBridgeTest.test_route_mismatch) ... ok
+test_sigkill_receipt_recovery (test_deferred_bridge.DeferredBridgeTest.test_sigkill_receipt_recovery) ... ok
+test_strict_commands (test_deferred_bridge.DeferredBridgeTest.test_strict_commands) ... ok
+test_three_agent_queue_transport (test_deferred_bridge.DeferredBridgeTest.test_three_agent_queue_transport) ... ok
+test_wrong_receipt_identity (test_deferred_bridge.DeferredBridgeTest.test_wrong_receipt_identity) ... ok
+test_authorization_identity (test_deferred_flow_binding.FlowDeferredTest.test_authorization_identity) ... ok
+test_expired_or_unsafe_authorization (test_deferred_flow_binding.FlowDeferredTest.test_expired_or_unsafe_authorization) ... ok
+test_flow_acceptance_both_phases (test_deferred_flow_binding.FlowDeferredTest.test_flow_acceptance_both_phases) ... ok
+test_missing_receipt (test_deferred_flow_binding.FlowDeferredTest.test_missing_receipt) ... ok
+test_profile_collision (test_deferred_flow_binding.FlowDeferredTest.test_profile_collision) ... ok
+test_profile_order (test_deferred_flow_binding.FlowDeferredTest.test_profile_order) ... ok
+test_stale_evidence (test_deferred_flow_binding.FlowDeferredTest.test_stale_evidence) ... ok
+test_v87_not_flow_evidence (test_deferred_flow_binding.FlowDeferredTest.test_v87_not_flow_evidence) ... ok
+test_bad_batch_id (test_deferred_queue.DeferredQueueTest.test_bad_batch_id) ... ok
+test_engine_unavailable (test_deferred_queue.DeferredQueueTest.test_engine_unavailable) ... ok
+test_idempotent_enqueue (test_deferred_queue.DeferredQueueTest.test_idempotent_enqueue) ... ok
+test_negative_receipt (test_deferred_queue.DeferredQueueTest.test_negative_receipt) ... ok
+test_recovery_after_engine_available (test_deferred_queue.DeferredQueueTest.test_recovery_after_engine_available) ... ok
+test_sigkill_recovery_without_replay (test_deferred_queue.DeferredQueueTest.test_sigkill_recovery_without_replay) ... ok
+test_three_agent_batch (test_deferred_queue.DeferredQueueTest.test_three_agent_batch) ... ok
+test_uncertain_dispatch_and_reconciliation (test_deferred_queue.DeferredQueueTest.test_uncertain_dispatch_and_reconciliation) ... ok
+test_worker_lock (test_deferred_queue.DeferredQueueTest.test_worker_lock) ... ok
+test_wrong_receipt_identity (test_deferred_queue.DeferredQueueTest.test_wrong_receipt_identity) ... ok
+test_ci_gate (test_deferred_worker.WorkerTest.test_ci_gate) ... ok
+test_ci_refresh_backoff (test_deferred_worker.WorkerTest.test_ci_refresh_backoff) ... ok
+test_expected_head (test_deferred_worker.WorkerTest.test_expected_head) ... ok
+test_idle_without_probe (test_deferred_worker.WorkerTest.test_idle_without_probe) ... ok
+test_lock (test_deferred_worker.WorkerTest.test_lock) ... ok
+test_one_job_per_tick (test_deferred_worker.WorkerTest.test_one_job_per_tick) ... ok
+test_paused (test_deferred_worker.WorkerTest.test_paused) ... ok
+test_recover_receipt (test_deferred_worker.WorkerTest.test_recover_receipt) ... ok
+test_unavailable (test_deferred_worker.WorkerTest.test_unavailable) ... ok
+test_unknown_receipt_blocks (test_deferred_worker.WorkerTest.test_unknown_receipt_blocks) ... ok
 
-1 timers listed.
-Pass --all to see loaded but inactive timers, too.
-WORKER_DEPLOYED=1
-WORKER_TIMER_ENABLED=1
+----------------------------------------------------------------------
+Ran 36 tests in 1.857s
+
+OK
+## main...origin/main
+ M core/deferred_bridge.py
+ M core/deferred_queue.py
+ M tools/agent_runtime_daemon.py
+ M tools/deferred_worker.py
+?? core/deferred_flow_binding.py
+?? tests/test_deferred_flow_binding.py
+START_FINAL_PROFILE_TESTS=PASS
+EXISTING_AUTHORIZATION_GATES_UNCHANGED=1
 WORKER_TIMER_ACTIVE=1
-AGENTS_PID_UNCHANGED=PASS
-EXTENSA_PID_UNCHANGED=PASS
-AUTOMATIC_ENGINE_START=0
+START_FINAL_TRIGGERED=0
+PUBLICATION_PERFORMED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=DEFERRED_RUNTIME_DOCUMENTATION_AND_FLOW_INTEGRATION
+NEXT_ACTION=START_FINAL_GATE_BINDING_QUALIFICATION
