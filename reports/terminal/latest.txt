@@ -1,137 +1,40 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:12:49Z
-SOURCE_COMMIT=b23d8dbf62cc18547b5d672943422d6b3983e043
+TIMESTAMP_UTC=2027-01-01T04:13:45Z
+SOURCE_COMMIT=4afdae3bd17471bb574d60f31c3158974136eefd
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8U
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T041248Z-V87-C-004B-08B-R8U-ZhCvBo
-tracked.patch: Réussi
-git-status.txt: Réussi
-untracked.list: Réussi
-untracked.tar: Réussi
-absent-files.txt: Réussi
-BACKUP_INTEGRITY=PASS
-SYNTAX_PASS=tools/deferred_admin.py
-SYNTAX_PASS=tests/test_deferred_isolation.py
-=== ADMIN CONTROLLER ===
-"""Explicit administrative isolation of deferred FLOW batches."""
-
-import argparse
-import json
-import os
-import socket
-
-from core.deferred_queue import DeferredQueue, identifier
-from core.flow_lease import private_directory
-from tools.deferred_worker import STATE, worker_lock
-
-
-def isolate(queue, batch_id, confirmation):
-    """Isolate only the explicitly confirmed FLOW batch."""
-
-    if not identifier(batch_id):
-        raise ValueError("INVALID_BATCH_ID")
-
-    if type(confirmation) is not str:
-        raise ValueError("CONFIRMATION_REQUIRED")
-
-    if confirmation != batch_id:
-        raise ValueError("CONFIRMATION_MISMATCH")
-
-    with worker_lock(queue.path.parent):
-        with queue.worker_lock():
-            closed = queue.isolate_flow_batch(
-                batch_id,
-                lambda candidate: candidate == confirmation,
-            )
-
-    return {
-        "status": "FLOW_ISOLATED" if closed else "NO_CHANGE",
-        "batch_id": batch_id,
-        "closed_jobs": closed,
-    }
-
-
-def main():
-    if os.geteuid() != 0:
-        raise RuntimeError("ROOT_REQUIRED")
-
-    if socket.gethostname().split(".")[0] != "fhc2":
-        raise RuntimeError("INVALID_HOST")
-
-    parser = argparse.ArgumentParser(
-        description="Explicit FLOW batch administration"
-    )
-
-    parser.add_argument(
-        "action",
-        choices=("isolate",),
-    )
-
-    parser.add_argument(
-        "--batch-id",
-        required=True,
-    )
-
-    parser.add_argument(
-        "--confirm-batch",
-        required=True,
-    )
-
-    args = parser.parse_args()
-
-    if not identifier(args.batch_id):
-        parser.error("INVALID_BATCH_ID")
-
-    if args.confirm_batch != args.batch_id:
-        parser.error("CONFIRMATION_MISMATCH")
-
-    directory = private_directory(STATE)
-
-    database = directory / "queue.sqlite3"
-
-    if not database.is_file() or database.is_symlink():
-        raise RuntimeError("EXISTING_DATABASE_REQUIRED")
-
-    queue = DeferredQueue(database)
-
-    try:
-        result = isolate(
-            queue,
-            args.batch_id,
-            args.confirm_batch,
-        )
-    finally:
-        queue.db.close()
-
-    print(json.dumps(result, sort_keys=True))
-
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-
-DIFF_CHECK=PASS
-=== SOURCE SHA256 ===
-800d029244bd378ebac2e635b1c9b7cdf742105e7a9b44f2cb9e3ab96d067beb  tools/deferred_admin.py
-5d1abaac1093d64807bd6fa19b38f38d8a8938feb84110da674ff7ee4169c946  tests/test_deferred_isolation.py
-EXTENSA_PID_UNCHANGED=PASS
-AGENTS_PID_UNCHANGED=PASS
-PREVIOUS_TESTS_PASSED=137
-QUALIFIED_TESTS_PERSISTED=12
-ADMIN_ISOLATION_IMPLEMENTED=1
-ADMIN_ISOLATION_TESTED=0
-ADMIN_ISOLATION_EXECUTED=0
-AUTOMATIC_ISOLATION_ENABLED=0
-PRODUCTION_DATABASE_MODIFIED=0
-DATABASE_MIGRATION=0
-RUNTIME_DEPLOYED=0
-APPLICATION_COMMIT=0
-APPLICATION_PUSH=0
+STEP_ID=V87-C-004B-08B-R8V-DIAG
+=== RAPPORTS LOCAUX ===
+=== LABORATOIRES R8V ===
+=== RESULTATS DISPONIBLES ===
+=== SERVICES ===
+MainPID=1003
+ActiveState=active
+SubState=running
+MainPID=110856
+ActiveState=active
+SubState=running
+=== ETAT GIT ===
+ M core/deferred_bridge.py
+ M core/deferred_queue.py
+ M tools/agent_runtime_daemon.py
+ M tools/deferred_worker.py
+?? core/deferred_flow_binding.py
+?? core/flow_lease.py
+?? tests/test_deferred_dispatch_guard.py
+?? tests/test_deferred_expiration.py
+?? tests/test_deferred_expiration_callback.py
+?? tests/test_deferred_flow_binding.py
+?? tests/test_deferred_flow_lease.py
+?? tests/test_deferred_isolation.py
+?? tests/test_deferred_lease_atomicity.py
+?? tests/test_deferred_live_binding.py
+?? tests/test_deferred_worker_expiration.py
+?? tools/deferred_admin.py
+?? tools/deferred_live_binding.py
+STEP_STATUS=DIAGNOSTIC
+NEXT_ACTION=RECOVER_R8V_RESULT
 TRAINING_TRIGGERED=0
-PRODUCTION_GATES_EXECUTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_ADMIN_ISOLATION_CONTROL
+RUNTIME_DEPLOYED=0
