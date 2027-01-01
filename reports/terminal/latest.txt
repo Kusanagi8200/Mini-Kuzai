@@ -1,256 +1,42 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:18:39Z
-SOURCE_COMMIT=430fa69c1672091e60b7eb59484db0306d1352c2
+TIMESTAMP_UTC=2027-01-01T04:19:03Z
+SOURCE_COMMIT=ea3b7a44f93813b3184424869e56e2318c91a009
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8W
+STEP_ID=V87-C-004B-08B-R8X
 tools/deferred_admin.py: Réussi
 core/deferred_queue.py: Réussi
-tools/deferred_worker.py: Réussi
-/var/tmp/V87-C-004B-08B-R8V-IbJRiT/source/tests/test_deferred_admin.py: Réussi
-QUALIFIED_LAB_MATCH=PASS
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T041838Z-V87-C-004B-08B-R8W-y14jlE
-tracked.patch: Réussi
-staged.patch: Réussi
-git-status.txt: Réussi
-source-commit.txt: Réussi
-untracked.list: Réussi
-untracked.tar: Réussi
-absent-files.txt: Réussi
+tests/test_deferred_admin.py: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T041903Z-V87-C-004B-08B-R8X-RszJIJ
+tools/deferred_admin.py: Réussi
 BACKUP_INTEGRITY=PASS
-ADMIN_TESTS_PERSISTED=16
+ADMIN_DATABASE_HARDENING_IMPLEMENTED=1
+SYNTAX_CHECK=PASS
+DIFF_CHECK=PASS
+=== SOURCE SHA256 ===
+b02b897abf3fcf366e30829b9002ab728949138d72b17c773fe21e57735d7a77  tools/deferred_admin.py
+a36808cf037a73b710af06213d48a7d354c3d8547c5b5a7970e98634d3167397  core/deferred_queue.py
+be27a9bcb7d8a053212dd19d128c0152e200124255a8b01893040f1b5d1e8545  tests/test_deferred_admin.py
+=== ADMIN CONTROLLER ===
+"""Explicit administrative isolation of deferred FLOW batches."""
 
-=== core/deferred_queue.py ===
-def __init__(self, path):
-        self.path = Path(path)
-        parent = self.path.parent
+import argparse
+import json
+import os
+import socket
+import sqlite3
+import stat
 
-        require(self.path.is_absolute(), "ABSOLUTE_PATH_REQUIRED")
-        require(parent.resolve() == parent, "UNSAFE_DIRECTORY")
+from pathlib import Path
 
-        s = parent.stat()
+from core.deferred_queue import DeferredQueue, identifier
+from core.flow_lease import private_directory
+from tools.deferred_worker import STATE, worker_lock
 
-        require(
-            stat.S_ISDIR(s.st_mode)
-            and s.st_uid == os.geteuid()
-            and not s.st_mode & 0o077,
-            "PRIVATE_DIRECTORY_REQUIRED"
-        )
 
-        require(not self.path.is_symlink(), "DATABASE_SYMLINK")
-
-        if not self.path.exists():
-            try:
-                fd = os.open(
-                    self.path,
-                    os.O_CREAT | os.O_EXCL |
-                    os.O_WRONLY | os.O_NOFOLLOW,
-                    0o600
-                )
-                os.close(fd)
-            except FileExistsError:
-                pass
-
-        s = self.path.lstat()
-
-        require(
-            stat.S_ISREG(s.st_mode)
-            and s.st_uid == os.geteuid()
-            and stat.S_IMODE(s.st_mode) == 0o600,
-            "PRIVATE_DATABASE_REQUIRED"
-        )
-
-        self.db = sqlite3.connect(
-            self.path, timeout=5, isolation_level=None
-        )
-
-        self.db.row_factory = sqlite3.Row
-        self.db.execute("PRAGMA busy_timeout=5000")
-        self.db.execute("PRAGMA journal_mode=WAL")
-
-        with self.transaction():
-            version = self.db.execute(
-                "PRAGMA user_version"
-            ).fetchone()[0]
-
-            require(version in (0, 1), "UNSUPPORTED_QUEUE_SCHEMA")
-
-            if version == 0:
-                tables = self.db.execute(
-                    "SELECT name FROM sqlite_master WHERE type='table'"
-                ).fetchall()
-
-                require(not tables, "UNEXPECTED_DATABASE_CONTENT")
-
-                self.db.execute("""
-                    CREATE TABLE deferred_jobs (
-                        job_id TEXT PRIMARY KEY,
-                        batch_id TEXT NOT NULL,
-                        agent TEXT NOT NULL,
-                        route TEXT NOT NULL,
-                        position INTEGER NOT NULL,
-                        status TEXT NOT NULL CHECK(status IN (
-                            'QUEUED', 'RUNNING', 'SUCCEEDED',
-                            'FAILED', 'REVIEW_REQUIRED'
-                        )),
-                        attempts INTEGER NOT NULL DEFAULT 0
-                            CHECK(attempts IN (0,1)),
-                        created_ms INTEGER NOT NULL,
-                        started_ms INTEGER,
-                        finished_ms INTEGER,
-                        reason TEXT,
-                        receipt TEXT,
-                        UNIQUE(batch_id, agent)
-                    )
-                """)
-
-                self.db.execute("PRAGMA user_version=1")
-def transaction(self):
-        self.db.execute("BEGIN IMMEDIATE")
-
-        try:
-            yield
-            self.db.execute("COMMIT")
-        except BaseException:
-            self.db.execute("ROLLBACK")
-            raise
-def worker_lock(self):
-        lock = self.path.parent / "deferred-worker.lock"
-
-        fd = os.open(
-            lock,
-            os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK,
-            0o600
-        )
-
-        try:
-            s = os.fstat(fd)
-
-            require(
-                stat.S_ISREG(s.st_mode)
-                and s.st_uid == os.geteuid()
-                and stat.S_IMODE(s.st_mode) == 0o600,
-                "INVALID_WORKER_LOCK"
-            )
-
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            yield
-
-        finally:
-            os.close(fd)
-
-=== tools/deferred_worker.py ===
-def worker_lock(directory):
-    path = directory / "automation.lock"
-    fd = os.open(
-        path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600
-    )
-    try:
-        private_file(path)
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        yield
-    finally:
-        os.close(fd)
-def main():
-    from tools.deferred_live_binding import live_flow_allowed
-    from core.flow_lease import confirmed_expired
-
-    if os.geteuid() != 0 or socket.gethostname().split(".")[0] != "fhc2":
-        raise RuntimeError("Unauthorized worker environment")
-
-    info = STATE.lstat()
-    if (
-        not stat.S_ISDIR(info.st_mode)
-        or info.st_uid != 0
-        or stat.S_IMODE(info.st_mode) != 0o700
-    ):
-        raise RuntimeError("Unsafe worker state directory")
-
-    parser = argparse.ArgumentParser()
-    commands = parser.add_subparsers(dest="command", required=True)
-
-    enqueue = commands.add_parser("enqueue")
-    enqueue.add_argument("batch_id")
-    enqueue.add_argument("--profile", choices=tuple(PROFILES), default="v87")
-
-    status = commands.add_parser("status")
-    status.add_argument("batch_id", nargs="?")
-
-    for name in ("tick", "pause", "resume"):
-        commands.add_parser(name)
-
-    args = parser.parse_args()
-
-    with DeferredQueue(STATE / "queue.sqlite3") as queue:
-        if args.command == "enqueue":
-            if args.profile == "flow":
-                raise ValueError("FLOW_GATE_REQUIRED")
-
-            jobs = queue.enqueue(args.batch_id, profile=args.profile)
-            result = {
-                "batch_id": args.batch_id,
-                "jobs": [
-                    {
-                        "agent": j["agent"],
-                        "job_id": j["job_id"],
-                        "status": j["status"]
-                    }
-                    for j in jobs
-                ]
-            }
-
-        elif args.command == "status":
-            if args.batch_id:
-                jobs = queue.jobs(args.batch_id)
-                result = {"jobs": [
-                    {
-                        "agent": j["agent"],
-                        "job_id": j["job_id"],
-                        "status": j["status"],
-                        "attempts": j["attempts"]
-                    }
-                    for j in jobs
-                ]}
-            else:
-                result = {
-                    "counts": dict(queue.db.execute(
-                        "SELECT status,count(*) FROM deferred_jobs "
-                        "GROUP BY status"
-                    ).fetchall())
-                }
-            result["paused"] = paused(STATE)
-
-        elif args.command == "pause":
-            atomic_marker(STATE / "paused", b"1")
-            result = {"status": "PAUSED"}
-
-        elif args.command == "resume":
-            if paused(STATE):
-                (STATE / "paused").unlink()
-            result = {"status": "RESUMED"}
-
-        else:
-            result = tick(
-                queue, DeferredTransport(),
-                live_engine_ready,
-                lambda: live_ci_ready(STATE),
-                lambda: paused(STATE),
-                flow_allowed=lambda job: live_flow_allowed(
-                    STATE, job
-                ),
-                flow_expired=lambda batch_id: confirmed_expired(
-                    STATE, batch_id, int(time.time())
-                ),
-            )
-
-    print(json.dumps(result, sort_keys=True))
-
-=== tools/deferred_admin.py ===
-def isolate(queue, batch_id, confirmation):
-    """Isolate only the explicitly confirmed FLOW batch."""
-
+def validate_confirmation(batch_id, confirmation):
     if not identifier(batch_id):
         raise ValueError("INVALID_BATCH_ID")
 
@@ -260,18 +46,107 @@ def isolate(queue, batch_id, confirmation):
     if confirmation != batch_id:
         raise ValueError("CONFIRMATION_MISMATCH")
 
-    with worker_lock(queue.path.parent):
-        with queue.worker_lock():
-            closed = queue.isolate_flow_batch(
-                batch_id,
-                lambda candidate: candidate == confirmation,
-            )
+
+def isolate_locked(queue, batch_id, confirmation):
+    closed = queue.isolate_flow_batch(
+        batch_id,
+        lambda candidate: candidate == confirmation,
+    )
 
     return {
         "status": "FLOW_ISOLATED" if closed else "NO_CHANGE",
         "batch_id": batch_id,
         "closed_jobs": closed,
     }
+
+
+def isolate(queue, batch_id, confirmation):
+    validate_confirmation(batch_id, confirmation)
+
+    with worker_lock(queue.path.parent):
+        with queue.worker_lock():
+            return isolate_locked(
+                queue, batch_id, confirmation
+            )
+
+
+def validate_database(path):
+    info = path.lstat()
+
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_uid != os.geteuid()
+        or stat.S_IMODE(info.st_mode) != 0o600
+        or info.st_nlink != 1
+    ):
+        raise ValueError("UNSAFE_EXISTING_DATABASE")
+
+    return info.st_dev, info.st_ino
+
+
+def isolate_existing(directory, batch_id, confirmation):
+    validate_confirmation(batch_id, confirmation)
+
+    directory = private_directory(directory)
+    database = directory / "queue.sqlite3"
+
+    # No constructor invocation and no implicit creation.
+    queue = DeferredQueue.__new__(DeferredQueue)
+    queue.path = database
+
+    with worker_lock(directory):
+        with queue.worker_lock():
+            identity = validate_database(database)
+
+            connection = sqlite3.connect(
+                database.as_uri() + "?mode=rw",
+                uri=True,
+                timeout=5,
+                isolation_level=None,
+            )
+
+            try:
+                connection.row_factory = sqlite3.Row
+
+                if validate_database(database) != identity:
+                    raise RuntimeError("DATABASE_IDENTITY_CHANGED")
+
+                connection.execute(
+                    "PRAGMA busy_timeout=5000"
+                )
+
+                version = connection.execute(
+                    "PRAGMA user_version"
+                ).fetchone()[0]
+
+                if version != 1:
+                    raise RuntimeError("UNSUPPORTED_QUEUE_SCHEMA")
+
+                table = connection.execute(
+                    "SELECT type FROM sqlite_master "
+                    "WHERE name='deferred_jobs'"
+                ).fetchone()
+
+                if table is None or table[0] != "table":
+                    raise RuntimeError("QUEUE_TABLE_REQUIRED")
+
+                integrity = connection.execute(
+                    "PRAGMA quick_check"
+                ).fetchall()
+
+                if [row[0] for row in integrity] != ["ok"]:
+                    raise RuntimeError("DATABASE_INTEGRITY_FAILED")
+
+                queue.db = connection
+
+                return isolate_locked(
+                    queue, batch_id, confirmation
+                )
+
+            finally:
+                connection.close()
+
+
 def main():
     if os.geteuid() != 0:
         raise RuntimeError("ROOT_REQUIRED")
@@ -283,98 +158,39 @@ def main():
         description="Explicit FLOW batch administration"
     )
 
-    parser.add_argument(
-        "action",
-        choices=("isolate",),
-    )
-
-    parser.add_argument(
-        "--batch-id",
-        required=True,
-    )
-
-    parser.add_argument(
-        "--confirm-batch",
-        required=True,
-    )
+    parser.add_argument("action", choices=("isolate",))
+    parser.add_argument("--batch-id", required=True)
+    parser.add_argument("--confirm-batch", required=True)
 
     args = parser.parse_args()
 
-    if not identifier(args.batch_id):
-        parser.error("INVALID_BATCH_ID")
-
-    if args.confirm_batch != args.batch_id:
-        parser.error("CONFIRMATION_MISMATCH")
-
-    directory = private_directory(STATE)
-
-    database = directory / "queue.sqlite3"
-
-    if not database.is_file() or database.is_symlink():
-        raise RuntimeError("EXISTING_DATABASE_REQUIRED")
-
-    queue = DeferredQueue(database)
-
     try:
-        result = isolate(
-            queue,
+        validate_confirmation(
             args.batch_id,
             args.confirm_batch,
         )
-    finally:
-        queue.db.close()
+    except ValueError as exc:
+        parser.error(str(exc))
+
+    result = isolate_existing(
+        STATE,
+        args.batch_id,
+        args.confirm_batch,
+    )
 
     print(json.dumps(result, sort_keys=True))
 
     return 0
 
-=== core/flow_lease.py ===
-def private_directory(directory):
-    directory = Path(directory)
 
-    if not directory.is_absolute():
-        raise ValueError("ABSOLUTE_DIRECTORY_REQUIRED")
-
-    if directory.resolve() != directory:
-        raise ValueError("UNSAFE_DIRECTORY")
-
-    info = directory.lstat()
-
-    if (
-        not stat.S_ISDIR(info.st_mode)
-        or info.st_uid != os.geteuid()
-        or stat.S_IMODE(info.st_mode) != 0o700
-    ):
-        raise ValueError("PRIVATE_DIRECTORY_REQUIRED")
-
-    return directory
-ADMIN_TEST_INVENTORY=16
-SYNTAX_CHECK=PASS
-=== PRODUCTION DATABASE METADATA ===
-répertoire | root:root | 700 | 2 | /var/lib/kuzai-agents-deferred
-fichier | root:root | 600 | 1 | /var/lib/kuzai-agents-deferred/queue.sqlite3
-=== WORKER SYSTEMD RESTRICTIONS ===
-WorkingDirectory=/opt/kuzai-agents-deferred
-User=root
-Group=root
-ReadWritePaths=/opt/kuzai-agents /root/KUZAI-AGENTS-backups
-InaccessiblePaths=
-ProtectHome=no
-ProtectSystem=strict
-NoNewPrivileges=yes
-=== SOURCE SHA256 ===
-a36808cf037a73b710af06213d48a7d354c3d8547c5b5a7970e98634d3167397  core/deferred_queue.py
-46a7d66e223b60b08f42c9a61875576581efdb60a67d081680223df48027ed27  core/flow_lease.py
-65e2817a6dc1892325d481a011d4a884a1cd64d8031be6f0b3307442d6b47866  tools/deferred_worker.py
-800d029244bd378ebac2e635b1c9b7cdf742105e7a9b44f2cb9e3ab96d067beb  tools/deferred_admin.py
-be27a9bcb7d8a053212dd19d128c0152e200124255a8b01893040f1b5d1e8545  tests/test_deferred_admin.py
-DIFF_CHECK=PASS
+if __name__ == "__main__":
+    raise SystemExit(main())
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
 PREVIOUS_TESTS_PASSED=153
-ADMIN_TESTS_PERSISTED=16
-ADMIN_DATABASE_PREFLIGHT_INVENTORY=PASS
-APPLICATION_LOGIC_MODIFIED=0
+ADMIN_DATABASE_HARDENING_IMPLEMENTED=1
+ADMIN_DATABASE_HARDENING_TESTED=0
+IMPLICIT_DATABASE_CREATION_DISABLED=1
 PRODUCTION_DATABASE_OPENED=0
 PRODUCTION_DATABASE_MODIFIED=0
 ADMIN_ISOLATION_EXECUTED=0
@@ -385,4 +201,4 @@ APPLICATION_PUSH=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=HARDEN_ADMIN_DATABASE_OPENING
+NEXT_ACTION=QUALIFY_HARDENED_ADMIN_DATABASE
