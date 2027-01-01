@@ -1,186 +1,44 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:30:19Z
-SOURCE_COMMIT=4ae4636bafdd33d303ad4f38993b54b0a61d1a9d
+TIMESTAMP_UTC=2027-01-01T02:37:12Z
+SOURCE_COMMIT=53f9c40c4f5ee009a71c2b29c526f753c4b1867a
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-06C
-PRODUCTION_FILES_VERIFIED=10/10
-SOURCE_RUNTIME_MATCH=PASS
-AGENTS_HEALTH=PASS
-agents/docs/STEP-V87-RUNTIME-MIGRATION-QUALIFICATION.md: Réussi
-agents/monitor/agent_metrics.php: Réussi
-agents/monitor/agent_render.js: Réussi
-agents/README.md: Réussi
-agents/tests/test_v87_daemon.py: Réussi
-agents/tests/test_v87_monitor.py: Réussi
-agents/tools/agent_runtime_daemon.py: Réussi
-agents/tools/monitor_export.py: Réussi
-monitor/app/agent_metrics.php: Réussi
-monitor/index.php: Réussi
-monitor/README.md: Réussi
-deploy.py: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T023012Z-V87-06C-k4MJMO
+STEP_ID=V87-C-004B-07A
+INITIAL_STATE: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T023711Z-V87-07A-0wG5qP
 BACKUP_INTEGRITY=PASS
-DEPLOYMENT_CONTROLLER_ARCHIVED=1
-AGENTS_DOCUMENTATION_UPDATED=1
-MONITOR_DOCUMENTATION_UPDATED=1
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/index.php
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/app/agent_metrics.php
-test_branch_isolated (test_gogit.GuardTests.test_branch_isolated) ... ok
-test_guard_accepts (test_gogit.GuardTests.test_guard_accepts) ... ok
-test_guard_rejects (test_gogit.GuardTests.test_guard_rejects) ... ok
-test_source_guard_blocks_report (test_gogit.GuardTests.test_source_guard_blocks_report) ... ok
-test_ignored_php (test_verify_sources.IntegrityTests.test_ignored_php) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpt4f2m54m/remote.git/
-ok
-test_invalid_php (test_verify_sources.IntegrityTests.test_invalid_php) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpkeqa4tp7/remote.git/
-No syntax errors detected in /tmp/tmpkeqa4tp7/checkout/app/agent_metrics.php
-SOURCE_MATCH=app/agent_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpkeqa4tp7/checkout/app/llm_metrics.php
-SOURCE_MATCH=app/llm_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpkeqa4tp7/checkout/app/system_metrics.php
-SOURCE_MATCH=app/system_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpkeqa4tp7/checkout/app/training_metrics.php
-SOURCE_MATCH=app/training_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-PHP Parse error:  Unclosed '(' in /tmp/tmpkeqa4tp7/checkout/index.php on line 1
-Errors parsing /tmp/tmpkeqa4tp7/checkout/index.php
-ok
-test_missing (test_verify_sources.IntegrityTests.test_missing) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpicda_e7b/remote.git/
-ok
-test_modified (test_verify_sources.IntegrityTests.test_modified) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmp2c6zmdlr/remote.git/
-ok
-test_remote_divergence (test_verify_sources.IntegrityTests.test_remote_divergence) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmps6k_92t0/remote.git/
-ok
-test_symlink (test_verify_sources.IntegrityTests.test_symlink) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpjrjet1x5/remote.git/
-ok
-test_valid (test_verify_sources.IntegrityTests.test_valid) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpkxo69_k8/remote.git/
-No syntax errors detected in /tmp/tmpkxo69_k8/checkout/app/agent_metrics.php
-SOURCE_MATCH=app/agent_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpkxo69_k8/checkout/app/llm_metrics.php
-SOURCE_MATCH=app/llm_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpkxo69_k8/checkout/app/system_metrics.php
-SOURCE_MATCH=app/system_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpkxo69_k8/checkout/app/training_metrics.php
-SOURCE_MATCH=app/training_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpkxo69_k8/checkout/index.php
-SOURCE_MATCH=index.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-ok
+DEFERRED_QUEUE_CREATED=1
+RECOVERY_CONTROLLER_CREATED=1
+test_bad_batch_id (test_deferred_queue.DeferredQueueTest.test_bad_batch_id) ... ok
+test_engine_unavailable (test_deferred_queue.DeferredQueueTest.test_engine_unavailable) ... ok
+test_idempotent_enqueue (test_deferred_queue.DeferredQueueTest.test_idempotent_enqueue) ... ok
+test_negative_receipt (test_deferred_queue.DeferredQueueTest.test_negative_receipt) ... ok
+test_recovery_after_engine_available (test_deferred_queue.DeferredQueueTest.test_recovery_after_engine_available) ... ok
+test_sigkill_recovery_without_replay (test_deferred_queue.DeferredQueueTest.test_sigkill_recovery_without_replay) ... ok
+test_three_agent_batch (test_deferred_queue.DeferredQueueTest.test_three_agent_batch) ... ok
+test_uncertain_dispatch_and_reconciliation (test_deferred_queue.DeferredQueueTest.test_uncertain_dispatch_and_reconciliation) ... ok
+test_worker_lock (test_deferred_queue.DeferredQueueTest.test_worker_lock) ... ok
+test_wrong_receipt_identity (test_deferred_queue.DeferredQueueTest.test_wrong_receipt_identity) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.659s
+Ran 10 tests in 0.533s
 
 OK
-[main 270f405] feat: record validated V87 production runtime and monitor integration
- 9 files changed, 676 insertions(+), 20 deletions(-)
- create mode 100644 tests/test_v87_monitor.py
- create mode 100644 tools/v87_production_deploy.py
-##### SECTION RESULTS FOR ASSISTANT ######
-DOC_BADGES_PASS=1
-DOC_DASH_PASS=1
-DOC_HEADINGS_PASS=1
-DOC_SIGNATURE_PASS=1
-WORKTREE_CLEAN=1
-[main 828bb1f] feat: validate live V87 agent telemetry integration
- 3 files changed, 17 insertions(+), 2 deletions(-)
-To https://github.com/Kusanagi8200/KUZAI-AGENTS.git
-   797a990..270f405  main -> main
-REPOSITORY=KUZAI-AGENTS
-PUBLISHED_HEAD=270f405199c55605a0599c895930dd695124625d
 ## main...origin/main
-To https://github.com/Kusanagi8200/KUZAI-MONITOR.git
-   72faacc..828bb1f  main -> main
-REPOSITORY=KUZAI-MONITOR
-PUBLISHED_HEAD=828bb1fc3f2852f4f9e8d3982268e53c7923e119
-## main...origin/main
-DOCUMENTATION_UPDATED=1
-AGENTS_SOURCE_PUBLISHED=1
-MONITOR_SOURCE_PUBLISHED=1
-REMOTE_SYNC=PASS
-REMOTE_CI_VERIFIED=0
-RUNTIME_DEPLOYED=1
-SERVICE_RESTARTED_IN_THIS_STEP=0
+?? core/deferred_queue.py
+?? tests/test_deferred_queue.py
+DEFERRED_QUEUE_TESTS=PASS
+THREE_AGENT_BATCH=PASS
+OFFLINE_SIMULATION=PASS
+DUPLICATE_PREVENTION=PASS
+SIGKILL_RECOVERY=PASS
+UNSAFE_AUTOMATIC_REPLAY=DENIED
+AGENTS_PID_UNCHANGED=PASS
 EXTENSA_PID_UNCHANGED=PASS
+DEFERRED_RUNTIME_DEPLOYED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 STEP_STATUS=PASS
-NEXT_ACTION=FINAL_REMOTE_CI_VERIFICATION
+NEXT_ACTION=DEFERRED_AGENT_TRANSPORT_INTEGRATION
