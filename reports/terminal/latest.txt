@@ -1,44 +1,18 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:37:12Z
-SOURCE_COMMIT=53f9c40c4f5ee009a71c2b29c526f753c4b1867a
+TIMESTAMP_UTC=2027-01-01T02:42:37Z
+SOURCE_COMMIT=4a9c34ac57a17eef5db8e08db20023dbbe3544f5
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-07A
-INITIAL_STATE: Réussi
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T023711Z-V87-07A-0wG5qP
+STEP_ID=V87-C-004B-07B
+tools/agent_runtime_daemon.py: Réussi
+core/runtime_control.py: Réussi
+core/deferred_queue.py: Réussi
+tests/test_deferred_queue.py: Réussi
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T024237Z-V87-07B-aVkDFD
 BACKUP_INTEGRITY=PASS
-DEFERRED_QUEUE_CREATED=1
-RECOVERY_CONTROLLER_CREATED=1
-test_bad_batch_id (test_deferred_queue.DeferredQueueTest.test_bad_batch_id) ... ok
-test_engine_unavailable (test_deferred_queue.DeferredQueueTest.test_engine_unavailable) ... ok
-test_idempotent_enqueue (test_deferred_queue.DeferredQueueTest.test_idempotent_enqueue) ... ok
-test_negative_receipt (test_deferred_queue.DeferredQueueTest.test_negative_receipt) ... ok
-test_recovery_after_engine_available (test_deferred_queue.DeferredQueueTest.test_recovery_after_engine_available) ... ok
-test_sigkill_recovery_without_replay (test_deferred_queue.DeferredQueueTest.test_sigkill_recovery_without_replay) ... ok
-test_three_agent_batch (test_deferred_queue.DeferredQueueTest.test_three_agent_batch) ... ok
-test_uncertain_dispatch_and_reconciliation (test_deferred_queue.DeferredQueueTest.test_uncertain_dispatch_and_reconciliation) ... ok
-test_worker_lock (test_deferred_queue.DeferredQueueTest.test_worker_lock) ... ok
-test_wrong_receipt_identity (test_deferred_queue.DeferredQueueTest.test_wrong_receipt_identity) ... ok
-
-----------------------------------------------------------------------
-Ran 10 tests in 0.533s
-
-OK
-## main...origin/main
-?? core/deferred_queue.py
-?? tests/test_deferred_queue.py
-DEFERRED_QUEUE_TESTS=PASS
-THREE_AGENT_BATCH=PASS
-OFFLINE_SIMULATION=PASS
-DUPLICATE_PREVENTION=PASS
-SIGKILL_RECOVERY=PASS
-UNSAFE_AUTOMATIC_REPLAY=DENIED
-AGENTS_PID_UNCHANGED=PASS
-EXTENSA_PID_UNCHANGED=PASS
-DEFERRED_RUNTIME_DEPLOYED=0
-TRAINING_STARTED=0
-BLIND_ACCESS=0
-STEP_STATUS=PASS
-NEXT_ACTION=DEFERRED_AGENT_TRANSPORT_INTEGRATION
+Traceback (most recent call last):
+  File "<stdin>", line 208, in <module>
+AssertionError: gogit_audit
+STEP_STATUS=FAIL
