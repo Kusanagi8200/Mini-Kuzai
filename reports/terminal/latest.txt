@@ -1,95 +1,474 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:50:57Z
-SOURCE_COMMIT=f3ca0119a886db80b98332869fafe23414a1af36
+TIMESTAMP_UTC=2027-01-01T03:51:35Z
+SOURCE_COMMIT=d3371baafd465abf1c4f6c7b0b548663b8b8e133
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8B
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T035054Z-V87-C-004B-08B-R8B-8PA8O4
-BACKUP_INTEGRITY=PASS
-LAB_PATH=/var/tmp/V87-C-004B-08B-R8B-75ugFo
-Running as unit: v87-lease-tests-1798775455.service; invocation ID: 0cf4956b6cfc4114bb8915871a5fe99f
-SANDBOX_PREFLIGHT=PASS
-test_idempotent_transport (test_deferred_bridge.DeferredBridgeTest.test_idempotent_transport) ... ok
-test_interrupted_handler (test_deferred_bridge.DeferredBridgeTest.test_interrupted_handler) ... ok
-test_negative_receipt (test_deferred_bridge.DeferredBridgeTest.test_negative_receipt) ... ok
-test_route_mismatch (test_deferred_bridge.DeferredBridgeTest.test_route_mismatch) ... ok
-test_sigkill_receipt_recovery (test_deferred_bridge.DeferredBridgeTest.test_sigkill_receipt_recovery) ... ok
-test_strict_commands (test_deferred_bridge.DeferredBridgeTest.test_strict_commands) ... ok
-test_three_agent_queue_transport (test_deferred_bridge.DeferredBridgeTest.test_three_agent_queue_transport) ... ok
-test_wrong_receipt_identity (test_deferred_bridge.DeferredBridgeTest.test_wrong_receipt_identity) ... ok
-test_authorization_identity (test_deferred_flow_binding.FlowDeferredTest.test_authorization_identity) ... ok
-test_expired_or_unsafe_authorization (test_deferred_flow_binding.FlowDeferredTest.test_expired_or_unsafe_authorization) ... ok
-test_flow_acceptance_both_phases (test_deferred_flow_binding.FlowDeferredTest.test_flow_acceptance_both_phases) ... ok
-test_missing_receipt (test_deferred_flow_binding.FlowDeferredTest.test_missing_receipt) ... ok
-test_profile_collision (test_deferred_flow_binding.FlowDeferredTest.test_profile_collision) ... ok
-test_profile_order (test_deferred_flow_binding.FlowDeferredTest.test_profile_order) ... ok
-test_stale_evidence (test_deferred_flow_binding.FlowDeferredTest.test_stale_evidence) ... ok
-test_v87_not_flow_evidence (test_deferred_flow_binding.FlowDeferredTest.test_v87_not_flow_evidence) ... ok
-test_changed_record (test_deferred_flow_lease.FlowLeaseTest.test_changed_record) ... ok
-test_conflicting_file (test_deferred_flow_lease.FlowLeaseTest.test_conflicting_file) ... ok
-test_corrupted_lease (test_deferred_flow_lease.FlowLeaseTest.test_corrupted_lease) ... ok
-test_current_record (test_deferred_flow_lease.FlowLeaseTest.test_current_record) ... ok
-test_duplicate_fields (test_deferred_flow_lease.FlowLeaseTest.test_duplicate_fields) ... ok
-test_expired_current_record (test_deferred_flow_lease.FlowLeaseTest.test_expired_current_record) ... ok
-test_expired_lease (test_deferred_flow_lease.FlowLeaseTest.test_expired_lease) ... ok
-test_idempotent_write (test_deferred_flow_lease.FlowLeaseTest.test_idempotent_write) ... ok
-test_invalid_batch (test_deferred_flow_lease.FlowLeaseTest.test_invalid_batch) ... ok
-test_missing_lease (test_deferred_flow_lease.FlowLeaseTest.test_missing_lease) ... ok
-test_private_mode (test_deferred_flow_lease.FlowLeaseTest.test_private_mode) ... ok
-test_revoked_record (test_deferred_flow_lease.FlowLeaseTest.test_revoked_record) ... ok
-test_roundtrip (test_deferred_flow_lease.FlowLeaseTest.test_roundtrip) ... ok
-test_symlink_rejected (test_deferred_flow_lease.FlowLeaseTest.test_symlink_rejected) ... ok
-test_unsafe_directory (test_deferred_flow_lease.FlowLeaseTest.test_unsafe_directory) ... ok
-test_unsafe_permissions (test_deferred_flow_lease.FlowLeaseTest.test_unsafe_permissions) ... ok
-test_wrong_agents_commit (test_deferred_flow_lease.FlowLeaseTest.test_wrong_agents_commit) ... ok
-test_wrong_mini_commit (test_deferred_flow_lease.FlowLeaseTest.test_wrong_mini_commit) ... ok
-test_bad_batch_id (test_deferred_queue.DeferredQueueTest.test_bad_batch_id) ... ok
-test_engine_unavailable (test_deferred_queue.DeferredQueueTest.test_engine_unavailable) ... ok
-test_idempotent_enqueue (test_deferred_queue.DeferredQueueTest.test_idempotent_enqueue) ... ok
-test_negative_receipt (test_deferred_queue.DeferredQueueTest.test_negative_receipt) ... ok
-test_recovery_after_engine_available (test_deferred_queue.DeferredQueueTest.test_recovery_after_engine_available) ... ok
-test_sigkill_recovery_without_replay (test_deferred_queue.DeferredQueueTest.test_sigkill_recovery_without_replay) ... ok
-test_three_agent_batch (test_deferred_queue.DeferredQueueTest.test_three_agent_batch) ... ok
-test_uncertain_dispatch_and_reconciliation (test_deferred_queue.DeferredQueueTest.test_uncertain_dispatch_and_reconciliation) ... ok
-test_worker_lock (test_deferred_queue.DeferredQueueTest.test_worker_lock) ... ok
-test_wrong_receipt_identity (test_deferred_queue.DeferredQueueTest.test_wrong_receipt_identity) ... ok
-test_ci_gate (test_deferred_worker.WorkerTest.test_ci_gate) ... ok
-test_ci_refresh_backoff (test_deferred_worker.WorkerTest.test_ci_refresh_backoff) ... ok
-test_expected_head (test_deferred_worker.WorkerTest.test_expected_head) ... ok
-test_idle_without_probe (test_deferred_worker.WorkerTest.test_idle_without_probe) ... ok
-test_lock (test_deferred_worker.WorkerTest.test_lock) ... ok
-test_one_job_per_tick (test_deferred_worker.WorkerTest.test_one_job_per_tick) ... ok
-test_paused (test_deferred_worker.WorkerTest.test_paused) ... ok
-test_recover_receipt (test_deferred_worker.WorkerTest.test_recover_receipt) ... ok
-test_unavailable (test_deferred_worker.WorkerTest.test_unavailable) ... ok
-test_unknown_receipt_blocks (test_deferred_worker.WorkerTest.test_unknown_receipt_blocks) ... ok
+STEP_ID=V87-C-004B-08B-R8C
+=== FILE=tools/deferred_worker.py ===
+def tick(queue, transport, engine_ready, ci_ready, is_paused):
+    try:
+        with worker_lock(queue.path.parent):
+            queue.recover_interrupted()
 
-----------------------------------------------------------------------
-Ran 54 tests in 1.981s
+            review = queue.db.execute(
+                "SELECT job_id FROM deferred_jobs "
+                "WHERE status='REVIEW_REQUIRED' "
+                "ORDER BY created_ms LIMIT 8"
+            ).fetchall()
 
-OK
-TESTS_EXPECTED=54
-TESTS_RUN=54
-TEST_FAILURES=0
-TEST_ERRORS=0
-TEST_SKIPPED=0
-Finished with result: success
-Main processes terminated with: code=exited/status=0
-Service runtime: 2.082s
-CPU time consumed: 402ms
-Memory peak: 256.0K
-Memory swap peak: 0B
-TEST_EXIT_CODE=0
-EXTENSA_PID_UNCHANGED=PASS
-AGENTS_PID_UNCHANGED=PASS
+            for row in review:
+                job_id = row[0]
+                try:
+                    receipt = transport.receipt(job_id)
+                    queue.receipt_status(job_id, receipt)
+                    queue.reconcile(job_id, receipt)
+                except (OSError, ValueError, TypeError, KeyError):
+                    continue
+
+            if queue.db.execute(
+                "SELECT 1 FROM deferred_jobs "
+                "WHERE status='REVIEW_REQUIRED' LIMIT 1"
+            ).fetchone():
+                return {"status": "REVIEW_REQUIRED"}
+
+            job = queue.next_queued()
+
+            if job is None:
+                return {"status": "IDLE"}
+
+            if is_paused():
+                return {"status": "PAUSED"}
+
+            if not engine_ready():
+                return {"status": "DEFERRED"}
+
+            if job["route"] == "ci-status-audit" and not ci_ready():
+                return {"status": "CI_DEFERRED"}
+
+            return queue.run_one(
+                lambda: not is_paused() and engine_ready(),
+                transport.execute,
+                expected_job_id=job["job_id"],
+            )
+
+    except BlockingIOError:
+        return {"status": "BUSY"}
+
+def live_engine_ready():
+    try:
+        for unit in ("kuzai-agents.service", "kuz-tensa.service"):
+            if subprocess.run(
+                ["systemctl", "is-active", "--quiet", unit],
+                timeout=5
+            ).returncode != 0:
+                return False
+
+        with socket.create_connection(("127.0.0.1", 8087), timeout=2):
+            pass
+
+        return control("health", timeout=3).get("accepted") == 1
+
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+def live_ci_ready(directory):
+    from core.agent_engine import read_github_ci_status
+
+    def fresh():
+        try:
+            snapshot = read_github_ci_status()
+            return (
+                snapshot["collection_status"] == "OK"
+                and 0 <= time.time() - snapshot["generated_at"] <= 210
+            )
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+
+    if fresh():
+        return True
+
+    marker = directory / "ci-refresh.last"
+    now = int(time.time())
+
+    if marker.exists() or marker.is_symlink():
+        private_file(marker)
+        last = int(marker.read_text())
+        if now - last < 300:
+            return False
+
+    atomic_marker(marker, str(now).encode())
+
+    try:
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "tools/export_ci_status.py")],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=60,
+        )
+        return result.returncode == 0 and fresh()
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+def main():
+    if os.geteuid() != 0 or socket.gethostname().split(".")[0] != "fhc2":
+        raise RuntimeError("Unauthorized worker environment")
+
+    info = STATE.lstat()
+    if (
+        not stat.S_ISDIR(info.st_mode)
+        or info.st_uid != 0
+        or stat.S_IMODE(info.st_mode) != 0o700
+    ):
+        raise RuntimeError("Unsafe worker state directory")
+
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    enqueue = commands.add_parser("enqueue")
+    enqueue.add_argument("batch_id")
+    enqueue.add_argument("--profile", choices=tuple(PROFILES), default="v87")
+
+    status = commands.add_parser("status")
+    status.add_argument("batch_id", nargs="?")
+
+    for name in ("tick", "pause", "resume"):
+        commands.add_parser(name)
+
+    args = parser.parse_args()
+
+    with DeferredQueue(STATE / "queue.sqlite3") as queue:
+        if args.command == "enqueue":
+            jobs = queue.enqueue(args.batch_id, profile=args.profile)
+            result = {
+                "batch_id": args.batch_id,
+                "jobs": [
+                    {
+                        "agent": j["agent"],
+                        "job_id": j["job_id"],
+                        "status": j["status"]
+                    }
+                    for j in jobs
+                ]
+            }
+
+        elif args.command == "status":
+            if args.batch_id:
+                jobs = queue.jobs(args.batch_id)
+                result = {"jobs": [
+                    {
+                        "agent": j["agent"],
+                        "job_id": j["job_id"],
+                        "status": j["status"],
+                        "attempts": j["attempts"]
+                    }
+                    for j in jobs
+                ]}
+            else:
+                result = {
+                    "counts": dict(queue.db.execute(
+                        "SELECT status,count(*) FROM deferred_jobs "
+                        "GROUP BY status"
+                    ).fetchall())
+                }
+            result["paused"] = paused(STATE)
+
+        elif args.command == "pause":
+            atomic_marker(STATE / "paused", b"1")
+            result = {"status": "PAUSED"}
+
+        elif args.command == "resume":
+            if paused(STATE):
+                (STATE / "paused").unlink()
+            result = {"status": "RESUMED"}
+
+        else:
+            result = tick(
+                queue, DeferredTransport(),
+                live_engine_ready,
+                lambda: live_ci_ready(STATE),
+                lambda: paused(STATE),
+            )
+
+    print(json.dumps(result, sort_keys=True))
+=== FILE=core/deferred_queue.py ===
+def next_queued(self):
+        row = self.db.execute(
+            "SELECT * FROM deferred_jobs "
+            "WHERE status='QUEUED' AND attempts=0 "
+            "ORDER BY created_ms, batch_id, position LIMIT 1"
+        ).fetchone()
+        return dict(row) if row is not None else None
+
+def claim(self, expected_job_id=None):
+        require(
+            expected_job_id is None or identifier(expected_job_id),
+            "INVALID_EXPECTED_JOB"
+        )
+        with self.transaction():
+            running = self.db.execute(
+                """
+                SELECT count(*) FROM deferred_jobs
+                WHERE status='RUNNING'
+                """
+            ).fetchone()[0]
+
+            if running:
+                return None
+
+            row = self.db.execute(
+                """
+                SELECT * FROM deferred_jobs
+                WHERE status='QUEUED' AND attempts=0
+                ORDER BY created_ms, batch_id, position
+                LIMIT 1
+                """
+            ).fetchone()
+
+            if row is None:
+                return None
+
+            if expected_job_id is not None and row["job_id"] != expected_job_id:
+                return None
+
+            batch_profile(self.jobs(row["batch_id"]))
+
+            result = self.db.execute(
+                """
+                UPDATE deferred_jobs
+                SET status='RUNNING', attempts=1, started_ms=?
+                WHERE job_id=? AND status='QUEUED' AND attempts=0
+                """,
+                (now(), row["job_id"])
+            )
+
+            require(result.rowcount == 1, "CLAIM_CONFLICT")
+
+            return dict(row)
+
+def finish(self, job_id, status, reason, receipt=None):
+        require(
+            status in ("SUCCEEDED", "FAILED", "REVIEW_REQUIRED"),
+            "INVALID_FINAL_STATUS"
+        )
+
+        with self.transaction():
+            result = self.db.execute(
+                """
+                UPDATE deferred_jobs
+                SET status=?, finished_ms=?, reason=?, receipt=?
+                WHERE job_id=? AND status='RUNNING'
+                """,
+                (
+                    status, now(), reason,
+                    json.dumps(receipt, sort_keys=True)
+                        if receipt is not None else None,
+                    job_id
+                )
+            )
+
+            require(result.rowcount == 1, "FINISH_CONFLICT")
+
+def run_one(self, engine_ready, execute, expected_job_id=None):
+        try:
+            with self.worker_lock():
+
+                try:
+                    ready = engine_ready()
+                except (OSError, ValueError, TimeoutError):
+                    ready = False
+
+                if ready is not True:
+                    return {"status": "DEFERRED"}
+
+                job = self.claim(expected_job_id)
+
+                if job is None:
+                    return {"status": "IDLE_OR_RECOVERY_REQUIRED"}
+
+                job_id = job["job_id"]
+
+                try:
+                    receipt = execute(job["route"], job_id)
+                    status = self.receipt_status(job_id, receipt)
+
+                except Exception:
+                    self.finish(
+                        job_id,
+                        "REVIEW_REQUIRED",
+                        "DISPATCH_UNCERTAIN"
+                    )
+
+                    return {
+                        "status": "REVIEW_REQUIRED",
+                        "job_id": job_id,
+                    }
+
+                self.finish(job_id, status, "RECEIPT_VERIFIED", receipt)
+
+                return {
+                    "status": status,
+                    "job_id": job_id,
+                }
+
+        except BlockingIOError:
+            return {"status": "BUSY"}
+=== FILE=tests/test_deferred_worker.py ===
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from types import SimpleNamespace
+
+from core.deferred_queue import DeferredQueue
+from tools.deferred_worker import tick, worker_lock, live_ci_ready
+
+
+class FakeTransport:
+    def __init__(self):
+        self.calls = []
+        self.receipts = {}
+
+    def execute(self, route, job_id):
+        self.calls.append((route, job_id))
+        receipt = {
+            "accepted": 1, "answer_pass": 1,
+            "requests": 2, "tools": 1, "batch_id": job_id
+        }
+        self.receipts[job_id] = receipt
+        return receipt
+
+    def receipt(self, job_id):
+        return self.receipts.get(
+            job_id, {"deferred_state": "MISSING"}
+        )
+
+
+class WorkerTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.directory = Path(self.tmp.name)
+        self.queue = DeferredQueue(self.directory / "queue.sqlite3")
+        self.addCleanup(self.queue.db.close)
+        self.transport = FakeTransport()
+        self.batch = "a" * 32
+
+    def step(self, ready=True, ci=True, pause=False):
+        return tick(
+            self.queue, self.transport,
+            lambda: ready, lambda: ci, lambda: pause
+        )["status"]
+
+    def test_idle_without_probe(self):
+        def forbidden():
+            raise AssertionError("Unexpected readiness probe")
+
+        result = tick(
+            self.queue, self.transport,
+            forbidden, forbidden, lambda: False
+        )
+        self.assertEqual(result["status"], "IDLE")
+
+    def test_unavailable(self):
+        self.queue.enqueue(self.batch)
+        self.assertEqual(self.step(ready=False), "DEFERRED")
+        self.assertEqual(self.transport.calls, [])
+        self.assertTrue(all(
+            j["attempts"] == 0 for j in self.queue.jobs(self.batch)
+        ))
+
+    def test_paused(self):
+        self.queue.enqueue(self.batch)
+        self.assertEqual(self.step(pause=True), "PAUSED")
+        self.assertEqual(self.transport.calls, [])
+
+    def test_one_job_per_tick(self):
+        self.queue.enqueue(self.batch)
+
+        for count in range(1, 4):
+            self.assertEqual(self.step(), "SUCCEEDED")
+            self.assertEqual(len(self.transport.calls), count)
+
+        self.assertEqual(self.step(), "IDLE")
+
+    def test_ci_gate(self):
+        self.queue.enqueue(self.batch)
+        self.step()
+        self.step()
+
+        self.assertEqual(self.step(ci=False), "CI_DEFERRED")
+        self.assertEqual(len(self.transport.calls), 2)
+        self.assertEqual(self.queue.jobs(self.batch)[2]["attempts"], 0)
+
+    def test_recover_receipt(self):
+        self.queue.enqueue(self.batch)
+        job = self.queue.claim()
+
+        self.transport.execute(job["route"], job["job_id"])
+
+        self.assertEqual(self.step(), "SUCCEEDED")
+        self.assertEqual(self.queue.jobs(self.batch)[0]["status"], "SUCCEEDED")
+        self.assertEqual(len(self.transport.calls), 2)
+        self.assertEqual(len({j for _, j in self.transport.calls}), 2)
+
+    def test_unknown_receipt_blocks(self):
+        self.queue.enqueue(self.batch)
+        self.queue.claim()
+
+        self.assertEqual(self.step(), "REVIEW_REQUIRED")
+        self.assertEqual(self.transport.calls, [])
+
+    def test_lock(self):
+        with worker_lock(self.directory):
+            self.assertEqual(self.step(), "BUSY")
+
+    def test_expected_head(self):
+        self.queue.enqueue(self.batch)
+        self.assertIsNone(self.queue.claim("f" * 32))
+        self.assertEqual(self.queue.jobs(self.batch)[0]["attempts"], 0)
+
+    def test_ci_refresh_backoff(self):
+        with patch(
+            "core.agent_engine.read_github_ci_status",
+            side_effect=ValueError
+        ), patch(
+            "tools.deferred_worker.subprocess.run",
+            return_value=SimpleNamespace(returncode=1)
+        ) as refresh:
+            self.assertFalse(live_ci_ready(self.directory))
+            self.assertFalse(live_ci_ready(self.directory))
+            self.assertEqual(refresh.call_count, 1)
+
+WORKER_INTERFACE_EXPORT=PASS
+=== WORKER DEPLOYMENT ===
+WorkingDirectory=/opt/kuzai-agents-deferred
+User=root
+ReadWritePaths=/opt/kuzai-agents /root/KUZAI-AGENTS-backups
+ReadOnlyPaths=
+InaccessiblePaths=
+ProtectHome=no
+ProtectSystem=strict
+=== SOURCE INTEGRITY ===
+8d86d5ee991ff8778cfdb7287b781857441a00d66fdf3dadab592c5d320f6cdd  core/flow_lease.py
+b12fbef32c34cb0afa1e4242a6bd8ac5b6f567e13e0630fcb337f6cb91bcabf1  core/deferred_flow_binding.py
+7a1bc2de72c5ee68c366b015212bc55c5bbe90a193acb3f2a21ed150347b771b  core/deferred_queue.py
+fdad24cbcfca92bcbea418207266a18aec0b01966d1ff7aa1d4e1b29b24871a6  tools/deferred_worker.py
+2c343f2b92fc85afc0df2cfc0a5a64387cdb2d381c1dfdd6d1894e972852582b  tests/test_deferred_worker.py
+DIFF_CHECK=PASS
+=== SERVICES ===
+MainPID=1003
+Id=kuz-tensa.service
+ActiveState=active
+
+MainPID=110856
+Id=kuzai-agents.service
+ActiveState=active
+SOURCE_MODIFIED=0
 DATABASE_MIGRATION=0
 RUNTIME_DEPLOYED=0
-APPLICATION_COMMIT=0
-APPLICATION_PUSH=0
-SERVICE_RESTARTED=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=WORKER_DISPATCH_AUTHORIZATION
+NEXT_ACTION=APPLY_WORKER_DISPATCH_GUARD
