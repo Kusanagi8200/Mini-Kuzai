@@ -1,206 +1,383 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:16:51Z
-SOURCE_COMMIT=8f4b484e42844f049ec16eaeaa52440eff9759ff
+TIMESTAMP_UTC=2027-01-01T04:18:39Z
+SOURCE_COMMIT=430fa69c1672091e60b7eb59484db0306d1352c2
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8V
-LAB_PATH=/var/tmp/V87-C-004B-08B-R8V-IbJRiT
-Running as unit: v87-admin-isolation-1798777006.service
-ISOLATION_PASS=/dev/nvidia0
-ISOLATION_PASS=/dev/nvidiactl
-ISOLATION_PASS=/dev/dri/renderD128
-ISOLATION_PASS=/root/GitHub-Mini-Kuzai
-ISOLATION_PASS=/root/GitHub-KUZAI-AGENTS
-ISOLATION_PASS=/var/lib/kuzai-agents
-ISOLATION_PASS=/var/lib/kuzai-agents-deferred
-ISOLATION_PASS=/opt/kuzai-agents
-ISOLATION_PASS=/etc/kuzai-agents/start-authorization.json
-ISOLATION_PASS=/etc/kuzai-agents/final-authorization.json
-AUTH_DIRECTORY_CONTENT_ISOLATION=PASS
-NETWORK_ISOLATION_PASS=2
-NETWORK_ISOLATION_PASS=10
-SANDBOX_PREFLIGHT=PASS
-test_automation_lock_busy (test_deferred_admin.AdminIsolationTest.test_automation_lock_busy) ... ok
-test_confirmation_mismatch (test_deferred_admin.AdminIsolationTest.test_confirmation_mismatch) ... ok
-test_confirmation_missing (test_deferred_admin.AdminIsolationTest.test_confirmation_missing) ... ok
-test_confirmation_non_string (test_deferred_admin.AdminIsolationTest.test_confirmation_non_string) ... ok
-test_explicit_isolation (test_deferred_admin.AdminIsolationTest.test_explicit_isolation) ... ok
-test_idempotent (test_deferred_admin.AdminIsolationTest.test_idempotent) ... ok
-test_invalid_batch (test_deferred_admin.AdminIsolationTest.test_invalid_batch) ... ok
-test_locks_released_after_failure (test_deferred_admin.AdminIsolationTest.test_locks_released_after_failure) ... ok
-test_missing_batch (test_deferred_admin.AdminIsolationTest.test_missing_batch) ... ok
-test_non_root_denied (test_deferred_admin.AdminIsolationTest.test_non_root_denied) ... ok
-test_other_batch_preserved (test_deferred_admin.AdminIsolationTest.test_other_batch_preserved) ... ok
-test_queue_lock_busy (test_deferred_admin.AdminIsolationTest.test_queue_lock_busy) ... ok
-test_review_job_preserved (test_deferred_admin.AdminIsolationTest.test_review_job_preserved) ... ok
-test_running_job_preserved (test_deferred_admin.AdminIsolationTest.test_running_job_preserved) ... ok
-test_v87_preserved (test_deferred_admin.AdminIsolationTest.test_v87_preserved) ... ok
-test_wrong_host_denied (test_deferred_admin.AdminIsolationTest.test_wrong_host_denied) ... ok
-test_idempotent_transport (test_deferred_bridge.DeferredBridgeTest.test_idempotent_transport) ... ok
-test_interrupted_handler (test_deferred_bridge.DeferredBridgeTest.test_interrupted_handler) ... ok
-test_negative_receipt (test_deferred_bridge.DeferredBridgeTest.test_negative_receipt) ... ok
-test_route_mismatch (test_deferred_bridge.DeferredBridgeTest.test_route_mismatch) ... ok
-test_sigkill_receipt_recovery (test_deferred_bridge.DeferredBridgeTest.test_sigkill_receipt_recovery) ... ok
-test_strict_commands (test_deferred_bridge.DeferredBridgeTest.test_strict_commands) ... ok
-test_three_agent_queue_transport (test_deferred_bridge.DeferredBridgeTest.test_three_agent_queue_transport) ... ok
-test_wrong_receipt_identity (test_deferred_bridge.DeferredBridgeTest.test_wrong_receipt_identity) ... ok
-test_callback_failure (test_deferred_dispatch_guard.DispatchGuardTest.test_callback_failure) ... ok
-test_default_deny (test_deferred_dispatch_guard.DispatchGuardTest.test_default_deny) ... ok
-test_direct_queue_allow (test_deferred_dispatch_guard.DispatchGuardTest.test_direct_queue_allow) ... ok
-test_direct_queue_default_deny (test_deferred_dispatch_guard.DispatchGuardTest.test_direct_queue_default_deny) ... ok
-test_explicit_allow (test_deferred_dispatch_guard.DispatchGuardTest.test_explicit_allow) ... ok
-test_explicit_deny (test_deferred_dispatch_guard.DispatchGuardTest.test_explicit_deny) ... ok
-test_flow_route_order (test_deferred_dispatch_guard.DispatchGuardTest.test_flow_route_order) ... ok
-test_non_boolean_denied (test_deferred_dispatch_guard.DispatchGuardTest.test_non_boolean_denied) ... ok
-test_revocation_after_claim (test_deferred_dispatch_guard.DispatchGuardTest.test_revocation_after_claim) ... ok
-test_v87_unchanged (test_deferred_dispatch_guard.DispatchGuardTest.test_v87_unchanged) ... ok
-test_confirmation_failure_rolls_back (test_deferred_expiration.ExpirationTest.test_confirmation_failure_rolls_back) ... ok
-test_expired_flow (test_deferred_expiration.ExpirationTest.test_expired_flow) ... ok
-test_failed_job_preserved (test_deferred_expiration.ExpirationTest.test_failed_job_preserved) ... ok
-test_idempotent_expiration (test_deferred_expiration.ExpirationTest.test_idempotent_expiration) ... ok
-test_missing_batch (test_deferred_expiration.ExpirationTest.test_missing_batch) ... ok
-test_non_boolean_confirmation (test_deferred_expiration.ExpirationTest.test_non_boolean_confirmation) ... ok
-test_other_batch_preserved (test_deferred_expiration.ExpirationTest.test_other_batch_preserved) ... ok
-test_review_batch_untouched (test_deferred_expiration.ExpirationTest.test_review_batch_untouched) ... ok
-test_running_batch_untouched (test_deferred_expiration.ExpirationTest.test_running_batch_untouched) ... ok
-test_successful_receipt_preserved (test_deferred_expiration.ExpirationTest.test_successful_receipt_preserved) ... ok
-test_unconfirmed_expiration (test_deferred_expiration.ExpirationTest.test_unconfirmed_expiration) ... ok
-test_v87_unchanged (test_deferred_expiration.ExpirationTest.test_v87_unchanged) ... ok
-test_after_expiration (test_deferred_expiration_callback.ExpirationCallbackTest.test_after_expiration) ... ok
-test_before_expiration (test_deferred_expiration_callback.ExpirationCallbackTest.test_before_expiration) ... ok
-test_before_issue (test_deferred_expiration_callback.ExpirationCallbackTest.test_before_issue) ... ok
-test_changed_commit (test_deferred_expiration_callback.ExpirationCallbackTest.test_changed_commit) ... ok
-test_changed_during_verification (test_deferred_expiration_callback.ExpirationCallbackTest.test_changed_during_verification) ... ok
-test_changed_expiration (test_deferred_expiration_callback.ExpirationCallbackTest.test_changed_expiration) ... ok
-test_changed_phase (test_deferred_expiration_callback.ExpirationCallbackTest.test_changed_phase) ... ok
-test_corrupted_lease (test_deferred_expiration_callback.ExpirationCallbackTest.test_corrupted_lease) ... ok
-test_exact_expiration_boundary (test_deferred_expiration_callback.ExpirationCallbackTest.test_exact_expiration_boundary) ... ok
-test_expiration_without_network (test_deferred_expiration_callback.ExpirationCallbackTest.test_expiration_without_network) ... ok
-test_final_expiration (test_deferred_expiration_callback.ExpirationCallbackTest.test_final_expiration) ... ok
-test_invalid_clock_type (test_deferred_expiration_callback.ExpirationCallbackTest.test_invalid_clock_type) ... ok
-test_invalid_duration (test_deferred_expiration_callback.ExpirationCallbackTest.test_invalid_duration) ... ok
-test_missing_lease (test_deferred_expiration_callback.ExpirationCallbackTest.test_missing_lease) ... ok
-test_read_failure (test_deferred_expiration_callback.ExpirationCallbackTest.test_read_failure) ... ok
-test_symlink_rejected (test_deferred_expiration_callback.ExpirationCallbackTest.test_symlink_rejected) ... ok
-test_unsafe_permissions (test_deferred_expiration_callback.ExpirationCallbackTest.test_unsafe_permissions) ... ok
-test_wrong_batch_identity (test_deferred_expiration_callback.ExpirationCallbackTest.test_wrong_batch_identity) ... ok
-test_authorization_identity (test_deferred_flow_binding.FlowDeferredTest.test_authorization_identity) ... ok
-test_expired_or_unsafe_authorization (test_deferred_flow_binding.FlowDeferredTest.test_expired_or_unsafe_authorization) ... ok
-test_flow_acceptance_both_phases (test_deferred_flow_binding.FlowDeferredTest.test_flow_acceptance_both_phases) ... ok
-test_missing_receipt (test_deferred_flow_binding.FlowDeferredTest.test_missing_receipt) ... ok
-test_profile_collision (test_deferred_flow_binding.FlowDeferredTest.test_profile_collision) ... ok
-test_profile_order (test_deferred_flow_binding.FlowDeferredTest.test_profile_order) ... ok
-test_stale_evidence (test_deferred_flow_binding.FlowDeferredTest.test_stale_evidence) ... ok
-test_v87_not_flow_evidence (test_deferred_flow_binding.FlowDeferredTest.test_v87_not_flow_evidence) ... ok
-test_changed_record (test_deferred_flow_lease.FlowLeaseTest.test_changed_record) ... ok
-test_conflicting_file (test_deferred_flow_lease.FlowLeaseTest.test_conflicting_file) ... ok
-test_corrupted_lease (test_deferred_flow_lease.FlowLeaseTest.test_corrupted_lease) ... ok
-test_current_record (test_deferred_flow_lease.FlowLeaseTest.test_current_record) ... ok
-test_duplicate_fields (test_deferred_flow_lease.FlowLeaseTest.test_duplicate_fields) ... ok
-test_expired_current_record (test_deferred_flow_lease.FlowLeaseTest.test_expired_current_record) ... ok
-test_expired_lease (test_deferred_flow_lease.FlowLeaseTest.test_expired_lease) ... ok
-test_idempotent_write (test_deferred_flow_lease.FlowLeaseTest.test_idempotent_write) ... ok
-test_invalid_batch (test_deferred_flow_lease.FlowLeaseTest.test_invalid_batch) ... ok
-test_missing_lease (test_deferred_flow_lease.FlowLeaseTest.test_missing_lease) ... ok
-test_private_mode (test_deferred_flow_lease.FlowLeaseTest.test_private_mode) ... ok
-test_revoked_record (test_deferred_flow_lease.FlowLeaseTest.test_revoked_record) ... ok
-test_roundtrip (test_deferred_flow_lease.FlowLeaseTest.test_roundtrip) ... ok
-test_symlink_rejected (test_deferred_flow_lease.FlowLeaseTest.test_symlink_rejected) ... ok
-test_unsafe_directory (test_deferred_flow_lease.FlowLeaseTest.test_unsafe_directory) ... ok
-test_unsafe_permissions (test_deferred_flow_lease.FlowLeaseTest.test_unsafe_permissions) ... ok
-test_wrong_agents_commit (test_deferred_flow_lease.FlowLeaseTest.test_wrong_agents_commit) ... ok
-test_wrong_mini_commit (test_deferred_flow_lease.FlowLeaseTest.test_wrong_mini_commit) ... ok
-test_confirmation_failure_rolls_back (test_deferred_isolation.IsolationTest.test_confirmation_failure_rolls_back) ... ok
-test_failed_job_preserved (test_deferred_isolation.IsolationTest.test_failed_job_preserved) ... ok
-test_idempotent_isolation (test_deferred_isolation.IsolationTest.test_idempotent_isolation) ... ok
-test_isolated_flow (test_deferred_isolation.IsolationTest.test_isolated_flow) ... ok
-test_missing_batch (test_deferred_isolation.IsolationTest.test_missing_batch) ... ok
-test_non_boolean_confirmation (test_deferred_isolation.IsolationTest.test_non_boolean_confirmation) ... ok
-test_other_batch_preserved (test_deferred_isolation.IsolationTest.test_other_batch_preserved) ... ok
-test_review_batch_untouched (test_deferred_isolation.IsolationTest.test_review_batch_untouched) ... ok
-test_running_batch_untouched (test_deferred_isolation.IsolationTest.test_running_batch_untouched) ... ok
-test_successful_receipt_preserved (test_deferred_isolation.IsolationTest.test_successful_receipt_preserved) ... ok
-test_unconfirmed_isolation (test_deferred_isolation.IsolationTest.test_unconfirmed_isolation) ... ok
-test_v87_unchanged (test_deferred_isolation.IsolationTest.test_v87_unchanged) ... ok
-test_concurrent_writers (test_deferred_lease_atomicity.LeaseAtomicityTest.test_concurrent_writers) ... ok
-test_crash_after_rename (test_deferred_lease_atomicity.LeaseAtomicityTest.test_crash_after_rename) ... ok
-test_crash_before_rename (test_deferred_lease_atomicity.LeaseAtomicityTest.test_crash_before_rename) ... ok
-test_existing_file_never_overwritten (test_deferred_lease_atomicity.LeaseAtomicityTest.test_existing_file_never_overwritten) ... ok
-test_orphan_does_not_block_retry (test_deferred_lease_atomicity.LeaseAtomicityTest.test_orphan_does_not_block_retry) ... ok
-test_rename_conflict_preserves_target (test_deferred_lease_atomicity.LeaseAtomicityTest.test_rename_conflict_preserves_target) ... ok
-test_rename_failure_cleans_temporary (test_deferred_lease_atomicity.LeaseAtomicityTest.test_rename_failure_cleans_temporary) ... ok
-test_retry_after_crash (test_deferred_lease_atomicity.LeaseAtomicityTest.test_retry_after_crash) ... ok
-test_agents_divergence (test_deferred_live_binding.LiveBindingTest.test_agents_divergence) ... ok
-test_changed_record (test_deferred_live_binding.LiveBindingTest.test_changed_record) ... ok
-test_corrupted_lease (test_deferred_live_binding.LiveBindingTest.test_corrupted_lease) ... ok
-test_expiration_during_check (test_deferred_live_binding.LiveBindingTest.test_expiration_during_check) ... ok
-test_expired (test_deferred_live_binding.LiveBindingTest.test_expired) ... ok
-test_git_failure (test_deferred_live_binding.LiveBindingTest.test_git_failure) ... ok
-test_lease_changed_during_check (test_deferred_live_binding.LiveBindingTest.test_lease_changed_during_check) ... ok
-test_mini_divergence (test_deferred_live_binding.LiveBindingTest.test_mini_divergence) ... ok
-test_missing_lease (test_deferred_live_binding.LiveBindingTest.test_missing_lease) ... ok
-test_non_boolean_git_result (test_deferred_live_binding.LiveBindingTest.test_non_boolean_git_result) ... ok
-test_phase_selection (test_deferred_live_binding.LiveBindingTest.test_phase_selection) ... ok
-test_revocation_during_check (test_deferred_live_binding.LiveBindingTest.test_revocation_during_check) ... ok
-test_revoked (test_deferred_live_binding.LiveBindingTest.test_revoked) ... ok
-test_valid_final (test_deferred_live_binding.LiveBindingTest.test_valid_final) ... ok
-test_valid_start (test_deferred_live_binding.LiveBindingTest.test_valid_start) ... ok
-test_bad_batch_id (test_deferred_queue.DeferredQueueTest.test_bad_batch_id) ... ok
-test_engine_unavailable (test_deferred_queue.DeferredQueueTest.test_engine_unavailable) ... ok
-test_idempotent_enqueue (test_deferred_queue.DeferredQueueTest.test_idempotent_enqueue) ... ok
-test_negative_receipt (test_deferred_queue.DeferredQueueTest.test_negative_receipt) ... ok
-test_recovery_after_engine_available (test_deferred_queue.DeferredQueueTest.test_recovery_after_engine_available) ... ok
-test_sigkill_recovery_without_replay (test_deferred_queue.DeferredQueueTest.test_sigkill_recovery_without_replay) ... ok
-test_three_agent_batch (test_deferred_queue.DeferredQueueTest.test_three_agent_batch) ... ok
-test_uncertain_dispatch_and_reconciliation (test_deferred_queue.DeferredQueueTest.test_uncertain_dispatch_and_reconciliation) ... ok
-test_worker_lock (test_deferred_queue.DeferredQueueTest.test_worker_lock) ... ok
-test_wrong_receipt_identity (test_deferred_queue.DeferredQueueTest.test_wrong_receipt_identity) ... ok
-test_ci_gate (test_deferred_worker.WorkerTest.test_ci_gate) ... ok
-test_ci_refresh_backoff (test_deferred_worker.WorkerTest.test_ci_refresh_backoff) ... ok
-test_expected_head (test_deferred_worker.WorkerTest.test_expected_head) ... ok
-test_idle_without_probe (test_deferred_worker.WorkerTest.test_idle_without_probe) ... ok
-test_lock (test_deferred_worker.WorkerTest.test_lock) ... ok
-test_one_job_per_tick (test_deferred_worker.WorkerTest.test_one_job_per_tick) ... ok
-test_paused (test_deferred_worker.WorkerTest.test_paused) ... ok
-test_recover_receipt (test_deferred_worker.WorkerTest.test_recover_receipt) ... ok
-test_unavailable (test_deferred_worker.WorkerTest.test_unavailable) ... ok
-test_unknown_receipt_blocks (test_deferred_worker.WorkerTest.test_unknown_receipt_blocks) ... ok
-test_expiration_failure_preserved (test_deferred_worker_expiration.WorkerExpirationTest.test_expiration_failure_preserved) ... ok
-test_expiration_without_engine (test_deferred_worker_expiration.WorkerExpirationTest.test_expiration_without_engine) ... ok
-test_expired_batch_closed (test_deferred_worker_expiration.WorkerExpirationTest.test_expired_batch_closed) ... ok
-test_missing_lease_not_closed (test_deferred_worker_expiration.WorkerExpirationTest.test_missing_lease_not_closed) ... ok
-test_next_v87_batch_unblocked (test_deferred_worker_expiration.WorkerExpirationTest.test_next_v87_batch_unblocked) ... ok
-test_partial_batch_receipt_preserved (test_deferred_worker_expiration.WorkerExpirationTest.test_partial_batch_receipt_preserved) ... ok
-test_paused_batch_preserved (test_deferred_worker_expiration.WorkerExpirationTest.test_paused_batch_preserved) ... ok
-test_unconfirmed_expiration_preserved (test_deferred_worker_expiration.WorkerExpirationTest.test_unconfirmed_expiration_preserved) ... ok
+STEP_ID=V87-C-004B-08B-R8W
+tools/deferred_admin.py: Réussi
+core/deferred_queue.py: Réussi
+tools/deferred_worker.py: Réussi
+/var/tmp/V87-C-004B-08B-R8V-IbJRiT/source/tests/test_deferred_admin.py: Réussi
+QUALIFIED_LAB_MATCH=PASS
+BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T041838Z-V87-C-004B-08B-R8W-y14jlE
+tracked.patch: Réussi
+staged.patch: Réussi
+git-status.txt: Réussi
+source-commit.txt: Réussi
+untracked.list: Réussi
+untracked.tar: Réussi
+absent-files.txt: Réussi
+BACKUP_INTEGRITY=PASS
+ADMIN_TESTS_PERSISTED=16
 
-----------------------------------------------------------------------
-Ran 153 tests in 4.853s
+=== core/deferred_queue.py ===
+def __init__(self, path):
+        self.path = Path(path)
+        parent = self.path.parent
 
-OK
-TESTS_EXPECTED=153
-TESTS_RUN=153
-TEST_FAILURES=0
-TEST_ERRORS=0
-TEST_SKIPPED=0
-Finished with result: success
-Main processes terminated with: code=exited/status=0
-Service runtime: 4.987s
-CPU time consumed: 912ms
-Memory peak: 512.0K
-Memory swap peak: 0B
-TEST_EXIT_CODE=0
+        require(self.path.is_absolute(), "ABSOLUTE_PATH_REQUIRED")
+        require(parent.resolve() == parent, "UNSAFE_DIRECTORY")
+
+        s = parent.stat()
+
+        require(
+            stat.S_ISDIR(s.st_mode)
+            and s.st_uid == os.geteuid()
+            and not s.st_mode & 0o077,
+            "PRIVATE_DIRECTORY_REQUIRED"
+        )
+
+        require(not self.path.is_symlink(), "DATABASE_SYMLINK")
+
+        if not self.path.exists():
+            try:
+                fd = os.open(
+                    self.path,
+                    os.O_CREAT | os.O_EXCL |
+                    os.O_WRONLY | os.O_NOFOLLOW,
+                    0o600
+                )
+                os.close(fd)
+            except FileExistsError:
+                pass
+
+        s = self.path.lstat()
+
+        require(
+            stat.S_ISREG(s.st_mode)
+            and s.st_uid == os.geteuid()
+            and stat.S_IMODE(s.st_mode) == 0o600,
+            "PRIVATE_DATABASE_REQUIRED"
+        )
+
+        self.db = sqlite3.connect(
+            self.path, timeout=5, isolation_level=None
+        )
+
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA busy_timeout=5000")
+        self.db.execute("PRAGMA journal_mode=WAL")
+
+        with self.transaction():
+            version = self.db.execute(
+                "PRAGMA user_version"
+            ).fetchone()[0]
+
+            require(version in (0, 1), "UNSUPPORTED_QUEUE_SCHEMA")
+
+            if version == 0:
+                tables = self.db.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                ).fetchall()
+
+                require(not tables, "UNEXPECTED_DATABASE_CONTENT")
+
+                self.db.execute("""
+                    CREATE TABLE deferred_jobs (
+                        job_id TEXT PRIMARY KEY,
+                        batch_id TEXT NOT NULL,
+                        agent TEXT NOT NULL,
+                        route TEXT NOT NULL,
+                        position INTEGER NOT NULL,
+                        status TEXT NOT NULL CHECK(status IN (
+                            'QUEUED', 'RUNNING', 'SUCCEEDED',
+                            'FAILED', 'REVIEW_REQUIRED'
+                        )),
+                        attempts INTEGER NOT NULL DEFAULT 0
+                            CHECK(attempts IN (0,1)),
+                        created_ms INTEGER NOT NULL,
+                        started_ms INTEGER,
+                        finished_ms INTEGER,
+                        reason TEXT,
+                        receipt TEXT,
+                        UNIQUE(batch_id, agent)
+                    )
+                """)
+
+                self.db.execute("PRAGMA user_version=1")
+def transaction(self):
+        self.db.execute("BEGIN IMMEDIATE")
+
+        try:
+            yield
+            self.db.execute("COMMIT")
+        except BaseException:
+            self.db.execute("ROLLBACK")
+            raise
+def worker_lock(self):
+        lock = self.path.parent / "deferred-worker.lock"
+
+        fd = os.open(
+            lock,
+            os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK,
+            0o600
+        )
+
+        try:
+            s = os.fstat(fd)
+
+            require(
+                stat.S_ISREG(s.st_mode)
+                and s.st_uid == os.geteuid()
+                and stat.S_IMODE(s.st_mode) == 0o600,
+                "INVALID_WORKER_LOCK"
+            )
+
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            yield
+
+        finally:
+            os.close(fd)
+
+=== tools/deferred_worker.py ===
+def worker_lock(directory):
+    path = directory / "automation.lock"
+    fd = os.open(
+        path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600
+    )
+    try:
+        private_file(path)
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+    finally:
+        os.close(fd)
+def main():
+    from tools.deferred_live_binding import live_flow_allowed
+    from core.flow_lease import confirmed_expired
+
+    if os.geteuid() != 0 or socket.gethostname().split(".")[0] != "fhc2":
+        raise RuntimeError("Unauthorized worker environment")
+
+    info = STATE.lstat()
+    if (
+        not stat.S_ISDIR(info.st_mode)
+        or info.st_uid != 0
+        or stat.S_IMODE(info.st_mode) != 0o700
+    ):
+        raise RuntimeError("Unsafe worker state directory")
+
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    enqueue = commands.add_parser("enqueue")
+    enqueue.add_argument("batch_id")
+    enqueue.add_argument("--profile", choices=tuple(PROFILES), default="v87")
+
+    status = commands.add_parser("status")
+    status.add_argument("batch_id", nargs="?")
+
+    for name in ("tick", "pause", "resume"):
+        commands.add_parser(name)
+
+    args = parser.parse_args()
+
+    with DeferredQueue(STATE / "queue.sqlite3") as queue:
+        if args.command == "enqueue":
+            if args.profile == "flow":
+                raise ValueError("FLOW_GATE_REQUIRED")
+
+            jobs = queue.enqueue(args.batch_id, profile=args.profile)
+            result = {
+                "batch_id": args.batch_id,
+                "jobs": [
+                    {
+                        "agent": j["agent"],
+                        "job_id": j["job_id"],
+                        "status": j["status"]
+                    }
+                    for j in jobs
+                ]
+            }
+
+        elif args.command == "status":
+            if args.batch_id:
+                jobs = queue.jobs(args.batch_id)
+                result = {"jobs": [
+                    {
+                        "agent": j["agent"],
+                        "job_id": j["job_id"],
+                        "status": j["status"],
+                        "attempts": j["attempts"]
+                    }
+                    for j in jobs
+                ]}
+            else:
+                result = {
+                    "counts": dict(queue.db.execute(
+                        "SELECT status,count(*) FROM deferred_jobs "
+                        "GROUP BY status"
+                    ).fetchall())
+                }
+            result["paused"] = paused(STATE)
+
+        elif args.command == "pause":
+            atomic_marker(STATE / "paused", b"1")
+            result = {"status": "PAUSED"}
+
+        elif args.command == "resume":
+            if paused(STATE):
+                (STATE / "paused").unlink()
+            result = {"status": "RESUMED"}
+
+        else:
+            result = tick(
+                queue, DeferredTransport(),
+                live_engine_ready,
+                lambda: live_ci_ready(STATE),
+                lambda: paused(STATE),
+                flow_allowed=lambda job: live_flow_allowed(
+                    STATE, job
+                ),
+                flow_expired=lambda batch_id: confirmed_expired(
+                    STATE, batch_id, int(time.time())
+                ),
+            )
+
+    print(json.dumps(result, sort_keys=True))
+
+=== tools/deferred_admin.py ===
+def isolate(queue, batch_id, confirmation):
+    """Isolate only the explicitly confirmed FLOW batch."""
+
+    if not identifier(batch_id):
+        raise ValueError("INVALID_BATCH_ID")
+
+    if type(confirmation) is not str:
+        raise ValueError("CONFIRMATION_REQUIRED")
+
+    if confirmation != batch_id:
+        raise ValueError("CONFIRMATION_MISMATCH")
+
+    with worker_lock(queue.path.parent):
+        with queue.worker_lock():
+            closed = queue.isolate_flow_batch(
+                batch_id,
+                lambda candidate: candidate == confirmation,
+            )
+
+    return {
+        "status": "FLOW_ISOLATED" if closed else "NO_CHANGE",
+        "batch_id": batch_id,
+        "closed_jobs": closed,
+    }
+def main():
+    if os.geteuid() != 0:
+        raise RuntimeError("ROOT_REQUIRED")
+
+    if socket.gethostname().split(".")[0] != "fhc2":
+        raise RuntimeError("INVALID_HOST")
+
+    parser = argparse.ArgumentParser(
+        description="Explicit FLOW batch administration"
+    )
+
+    parser.add_argument(
+        "action",
+        choices=("isolate",),
+    )
+
+    parser.add_argument(
+        "--batch-id",
+        required=True,
+    )
+
+    parser.add_argument(
+        "--confirm-batch",
+        required=True,
+    )
+
+    args = parser.parse_args()
+
+    if not identifier(args.batch_id):
+        parser.error("INVALID_BATCH_ID")
+
+    if args.confirm_batch != args.batch_id:
+        parser.error("CONFIRMATION_MISMATCH")
+
+    directory = private_directory(STATE)
+
+    database = directory / "queue.sqlite3"
+
+    if not database.is_file() or database.is_symlink():
+        raise RuntimeError("EXISTING_DATABASE_REQUIRED")
+
+    queue = DeferredQueue(database)
+
+    try:
+        result = isolate(
+            queue,
+            args.batch_id,
+            args.confirm_batch,
+        )
+    finally:
+        queue.db.close()
+
+    print(json.dumps(result, sort_keys=True))
+
+    return 0
+
+=== core/flow_lease.py ===
+def private_directory(directory):
+    directory = Path(directory)
+
+    if not directory.is_absolute():
+        raise ValueError("ABSOLUTE_DIRECTORY_REQUIRED")
+
+    if directory.resolve() != directory:
+        raise ValueError("UNSAFE_DIRECTORY")
+
+    info = directory.lstat()
+
+    if (
+        not stat.S_ISDIR(info.st_mode)
+        or info.st_uid != os.geteuid()
+        or stat.S_IMODE(info.st_mode) != 0o700
+    ):
+        raise ValueError("PRIVATE_DIRECTORY_REQUIRED")
+
+    return directory
+ADMIN_TEST_INVENTORY=16
+SYNTAX_CHECK=PASS
+=== PRODUCTION DATABASE METADATA ===
+répertoire | root:root | 700 | 2 | /var/lib/kuzai-agents-deferred
+fichier | root:root | 600 | 1 | /var/lib/kuzai-agents-deferred/queue.sqlite3
+=== WORKER SYSTEMD RESTRICTIONS ===
+WorkingDirectory=/opt/kuzai-agents-deferred
+User=root
+Group=root
+ReadWritePaths=/opt/kuzai-agents /root/KUZAI-AGENTS-backups
+InaccessiblePaths=
+ProtectHome=no
+ProtectSystem=strict
+NoNewPrivileges=yes
+=== SOURCE SHA256 ===
+a36808cf037a73b710af06213d48a7d354c3d8547c5b5a7970e98634d3167397  core/deferred_queue.py
+46a7d66e223b60b08f42c9a61875576581efdb60a67d081680223df48027ed27  core/flow_lease.py
+65e2817a6dc1892325d481a011d4a884a1cd64d8031be6f0b3307442d6b47866  tools/deferred_worker.py
+800d029244bd378ebac2e635b1c9b7cdf742105e7a9b44f2cb9e3ab96d067beb  tools/deferred_admin.py
+be27a9bcb7d8a053212dd19d128c0152e200124255a8b01893040f1b5d1e8545  tests/test_deferred_admin.py
+DIFF_CHECK=PASS
 EXTENSA_PID_UNCHANGED=PASS
 AGENTS_PID_UNCHANGED=PASS
-=== LAB TEST SHA256 ===
-be27a9bcb7d8a053212dd19d128c0152e200124255a8b01893040f1b5d1e8545  /var/tmp/V87-C-004B-08B-R8V-IbJRiT/source/tests/test_deferred_admin.py
-SOURCE_MODIFIED=0
-TESTS_CREATED_IN_LAB=16
-ADMIN_ISOLATION_PRODUCTION_EXECUTED=0
-AUTOMATIC_ISOLATION_ENABLED=0
+PREVIOUS_TESTS_PASSED=153
+ADMIN_TESTS_PERSISTED=16
+ADMIN_DATABASE_PREFLIGHT_INVENTORY=PASS
+APPLICATION_LOGIC_MODIFIED=0
+PRODUCTION_DATABASE_OPENED=0
 PRODUCTION_DATABASE_MODIFIED=0
+ADMIN_ISOLATION_EXECUTED=0
 DATABASE_MIGRATION=0
 RUNTIME_DEPLOYED=0
 APPLICATION_COMMIT=0
@@ -208,4 +385,4 @@ APPLICATION_PUSH=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_ADMIN_DATABASE_PREFLIGHT
+NEXT_ACTION=HARDEN_ADMIN_DATABASE_OPENING
