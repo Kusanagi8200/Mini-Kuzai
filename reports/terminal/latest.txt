@@ -1,30 +1,40 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T02:19:04Z
-SOURCE_COMMIT=c363c5c9067e1a689f21eeb9ca732250096f000d
+TIMESTAMP_UTC=2027-01-01T02:20:47Z
+SOURCE_COMMIT=c896493296437bf4126df5390332eec6164eb674
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-06B
-DEPLOYMENT_BACKUP=/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh
+STEP_ID=V87-C-004B-06B-R1
+MONITOR_INDEX_BYTES=5119084
+DEPLOYMENT_BACKUP=/root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4
+deploy.original.py: Réussi
+MONITOR_LARGE_FILE_SCOPE=PASS
+RUNTIME_SIZE_LIMIT_UNCHANGED=1
 PRODUCTION_CONTROLLER_SYNTAX=PASS
+PRODUCTION_FILES_PREPARED=10
+SQLITE_BACKUP=PASS
+PRODUCTION_BACKUP_INTEGRITY=PASS
+Job for v87-recovery-canary-r1-1798770040.service failed because the control process exited with error code.
+See "systemctl status v87-recovery-canary-r1-1798770040.service" and "journalctl -xeu v87-recovery-canary-r1-1798770040.service" for details.
+INDEPENDENT_RECOVERY_HOOK=PASS
+Job for v87-production-migration-r1-1798770040.service failed because the control process exited with error code.
+See "systemctl status v87-production-migration-r1-1798770040.service" and "journalctl -xeu v87-production-migration-r1-1798770040.service" for details.
+Starting v87-production-migration-r1-1798770040.service - /usr/bin/python3 -B /root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4/deploy.py apply /root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4...
+V87_AUDIT_ATTEMPT=1
+V87_AUDIT_ATTEMPT=2
+V87_AUDIT_ATTEMPT=3
+PRODUCTION_ROLLBACK=PASS
+AGENTS_RESTORED=PASS
 Traceback (most recent call last):
-  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 451, in <module>
+  File "/root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4/deploy.py", line 563, in <module>
     main()
-  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 437, in main
-    prepare(folder, P(sys.argv[3]), sys.argv[4])
-  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 177, in prepare
-    before = current(dest)
-             ^^^^^^^^^^^^^
-  File "/root/KUZAI-AGENTS-backups/20270101T021904Z-V87-06B-rUM5lh/deploy.py", line 90, in current
-    raw, mode, gid = m.read_file(path)
-                     ^^^^^^^^^^^^^^^^^
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/v87_runtime_migration.py", line 88, in read_file
-    require(info.st_size <= 4 * 1024 * 1024, "FILE_TOO_LARGE")
-  File "/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS/tools/v87_runtime_migration.py", line 34, in require
-    raise ValueError(message)
-ValueError: FILE_TOO_LARGE
-FAILED_STAGE=PRODUCTION_BACKUP
-ERROR_LINE=2986
-STEP_STATUS=FAIL
-NEXT_ACTION=CORRECTION
+  File "/root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4/deploy.py", line 552, in main
+    apply(folder)
+  File "/root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4/deploy.py", line 501, in apply
+    raise RuntimeError("V87_AGENT_AUDIT_FAILED")
+RuntimeError: V87_AGENT_AUDIT_FAILED
+v87-production-migration-r1-1798770040.service: Main process exited, code=exited, status=1/FAILURE
+v87-production-migration-r1-1798770040.service: Failed with result 'exit-code'.
+Failed to start v87-production-migration-r1-1798770040.service - /usr/bin/python3 -B /root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4/deploy.py apply /root/KUZAI-AGENTS-backups/20270101T022040Z-V87-06B-R1-SPbJu4.
+PRODUCTION_DEPLOYMENT=FAIL
