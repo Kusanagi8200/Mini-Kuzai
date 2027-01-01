@@ -1,90 +1,33 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T04:01:33Z
-SOURCE_COMMIT=2443b8a777921d0d1ed7d5a2e02eb9bb7c8b30bf
+TIMESTAMP_UTC=2027-01-01T04:02:09Z
+SOURCE_COMMIT=d1041f3915b301dd3998c94efcf6de9ca3a8f1a9
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R8L
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20270101T040133Z-V87-C-004B-08B-R8L-gHQm0y
-core/flow_lease.py: Réussi
-absent-files.txt: Réussi
-BACKUP_INTEGRITY=PASS
-QUALIFIED_LAB_MATCH=PASS
-SYNTAX_PASS=core/flow_lease.py
-SYNTAX_PASS=tests/test_deferred_expiration.py
-DIFF_CHECK=PASS
-=== EXPIRATION CALLBACK DIFF ===
---- /root/KUZAI-AGENTS-backups/20270101T040133Z-V87-C-004B-08B-R8L-gHQm0y/core/flow_lease.py	2027-01-01 04:49:54.332809402 +0100
-+++ core/flow_lease.py	2027-01-01 05:01:33.050779209 +0100
-@@ -200,3 +200,44 @@
-
-     except (OSError, ValueError, TypeError, KeyError):
-         return False
-+
-+
-+def confirmed_expired(directory, batch_id, now):
-+    """Confirm expiration without treating invalid evidence as expired."""
-+
-+    try:
-+        if type(now) is not int or now < 0:
-+            return False
-+
-+        lease = read(directory, batch_id)
-+
-+        if type(lease) is not dict:
-+            return False
-+
-+        record = lease["record"]
-+
-+        if type(record) is not dict:
-+            return False
-+
-+        issued = record["issued_at"]
-+        expires = record["expires_at"]
-+
-+        if type(issued) is not int:
-+            return False
-+
-+        if type(expires) is not int:
-+            return False
-+
-+        if not 0 <= issued < expires <= now:
-+            return False
-+
-+        if not validate(lease, batch_id, issued):
-+            return False
-+
-+        if read(directory, batch_id) != lease:
-+            return False
-+
-+        return True
-+
-+    except (OSError, ValueError, TypeError, KeyError):
-+        return False
-=== SOURCE SHA256 ===
-76034ce660685d9d0148fe9bca0b62237855c4d8217eba8d5963136fd9558da1  core/flow_lease.py
-efb10a354fdb7d98de3c49f99ba61a43958bad504a498ca39e4dcc0828d3da0b  tests/test_deferred_expiration.py
-=== SERVICES ===
-MainPID=1003
-Id=kuz-tensa.service
-ActiveState=active
-
-MainPID=110856
-Id=kuzai-agents.service
-ActiveState=active
-QUALIFIED_TESTS_PERSISTED=12
-PREVIOUS_TESTS_PASSED=91
-EXPIRATION_CALLBACK_IMPLEMENTED=1
-EXPIRATION_CALLBACK_TESTED=0
-EXPIRATION_WORKER_CONNECTED=0
+STEP_ID=V87-C-004B-08B-R8M
+LAB_PATH=/var/tmp/V87-C-004B-08B-R8M-evgmR4
+Running as unit: v87-expiration-callback-1798776129.service
+Traceback (most recent call last):
+  File "<string>", line 23, in <module>
+RuntimeError: ISOLATION_FAIL
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=1
+Service runtime: 57ms
+CPU time consumed: 57ms
+Memory peak: 512.0K
+Memory swap peak: 0B
+TEST_EXIT_CODE=1
+EXTENSA_PID_UNCHANGED=PASS
+AGENTS_PID_UNCHANGED=PASS
+SOURCE_MODIFIED=0
+TESTS_CREATED_IN_LAB=18
 PRODUCTION_DATABASE_MODIFIED=0
 DATABASE_MIGRATION=0
 RUNTIME_DEPLOYED=0
 APPLICATION_COMMIT=0
 APPLICATION_PUSH=0
-SERVICE_RESTARTED=0
 TRAINING_TRIGGERED=0
 PRODUCTION_GATES_EXECUTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_EXPIRATION_CALLBACK
+STEP_STATUS=FAIL
+NEXT_ACTION=EXPIRATION_CALLBACK_CORRECTION
