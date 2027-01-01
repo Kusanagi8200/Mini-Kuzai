@@ -1,35 +1,37 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T03:41:44Z
-SOURCE_COMMIT=2075cbfc662b730a01332b486287050a4096859a
+TIMESTAMP_UTC=2027-01-01T03:42:03Z
+SOURCE_COMMIT=69626608fa43078da833c4376f1486ab9d67453c
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=V87-C-004B-08B-R3A
-=== SYSTEMD EXIT STATUS ===
-NAME      STATUS CLASS
-NAMESPACE    226 systemd
-=== NAMESPACE ERRORS ===
-2027-01-01T04:41:24+01:00 fhc2 systemd[1]: Started run-u39.service - /usr/bin/python3 -B -m unittest discover -s tests -p "test_deferred*.py" -v.
-2027-01-01T04:41:24+01:00 fhc2 systemd[1]: run-u39.service: Main process exited, code=exited, status=226/NAMESPACE
-2027-01-01T04:41:24+01:00 fhc2 systemd[1]: run-u39.service: Failed with result 'exit-code'.
-=== LAB ACCESS ===
-root:root 755 /var/tmp/V87-C-004B-08B-R3-Sl6p96
-root:root 755 /var/tmp/V87-C-004B-08B-R3-Sl6p96/source
-root:root 775 /var/tmp/V87-C-004B-08B-R3-Sl6p96/source/tests
-=== SYSTEMD VERSION ===
-systemd 255 (255.4-1ubuntu8.18)
-+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified
-=== SERVICES ===
-MainPID=1003
-Id=kuz-tensa.service
-ActiveState=active
-
-MainPID=110856
-Id=kuzai-agents.service
-ActiveState=active
+STEP_ID=V87-C-004B-08B-R3B
+=== SANDBOX PREFLIGHT ===
+Running as unit: v87-sandbox-1798774922.service
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/root/GitHub-Mini-Kuzai'
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=1
+Service runtime: 51ms
+CPU time consumed: 47ms
+Memory peak: 512.0K
+Memory swap peak: 0B
+SANDBOX_EXIT_CODE=1
+=== UNIT JOURNAL ===
+Started v87-sandbox-1798774922.service - /usr/bin/python3 -B -c "\nimport os\nimport socket\nfrom pathlib import Path\n\nassert os.geteuid() != 0\nassert Path(\"/mnt/tests/test_deferred_flow_binding.py\").is_file()\nassert not Path(\"/dev/nvidia0\").exists()\nassert not Path(\"/root/GitHub-Mini-Kuzai\").exists()\nassert not Path(\"/var/lib/kuzai-agents\").exists()\n\ntry:\n    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nexcept OSError:\n    print(\"NETWORK_ISOLATION=PASS\")\nelse:\n    s.close()\n    raise RuntimeError(\"NETWORK_ISOLATION_FAIL\")\n\nprint(\"NON_ROOT=PASS\")\nprint(\"LAB_ACCESS=PASS\")\nprint(\"GPU_ISOLATION=PASS\")\nprint(\"PRODUCTION_ISOLATION=PASS\")\nprint(\"SANDBOX_PREFLIGHT=PASS\")\n".
+v87-sandbox-1798774922.service: Main process exited, code=exited, status=1/FAILURE
+v87-sandbox-1798774922.service: Failed with result 'exit-code'.
+EXTENSA_PID_UNCHANGED=PASS
+AGENTS_PID_UNCHANGED=PASS
 SOURCE_MODIFIED=0
 TRAINING_TRIGGERED=0
 GATES_EXECUTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=CORRECT_TEST_SANDBOX
+APPLICATION_COMMIT=0
+STEP_STATUS=FAIL
+NEXT_ACTION=SANDBOX_CORRECTION
